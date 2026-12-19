@@ -9,7 +9,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -61,13 +61,13 @@ jobs:
             echo "$(echo "$p" | tr - _)=$ref" >> "$GITHUB_OUTPUT"
             echo "$p: ${ref:-this event}"
           done
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {repository: cadence-garden/assistant-base, path: src/assistant-base, ref: '${{ steps.refs.outputs.assistant_base }}', persist-credentials: false}
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {repository: cadence-garden/gardener, path: src/gardener, ref: '${{ steps.refs.outputs.gardener }}', persist-credentials: false}
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {repository: cadence-garden/scrum-core, path: src/scrum-core, ref: '${{ steps.refs.outputs.scrum_core }}', persist-credentials: false}
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {repository: cadence-garden/agentic-scrum, path: src/agentic-scrum, ref: '${{ steps.refs.outputs.agentic_scrum }}', persist-credentials: false}
       - name: Pack all four from source
         run: |
