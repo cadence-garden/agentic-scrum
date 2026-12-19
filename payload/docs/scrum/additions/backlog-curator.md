@@ -52,7 +52,7 @@ Catalog entry **Promote reviewed Spike findings**, v2.
 | --- | --- | --- |
 | Read findings and existing linked work | Backlog Curator | Current source context and existing-item map |
 | Plan foundation work and delivery dependencies | Backlog Curator (`discovery-po-backlog-hierarchy-group`) | Concrete plan with proposed hierarchy, source links and known dependencies |
-| Review the concrete plan | Human reviewer | Approved scoped plan or requested revisions |
+| Review the concrete plan | Human reviewer (Product Owner, where the project has recorded otherwise for this gate) | Approved scoped plan or requested revisions |
 | Create or update the approved work | Backlog Curator through Publisher | Verified references and applied actions |
 | Verify the handoff and resolve the Spike | Backlog Curator (`po-backlog-status-update`) | Source Spike resolution and linked delivery handoff |
 
