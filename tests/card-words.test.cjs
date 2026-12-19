@@ -8,7 +8,8 @@ const path = require('node:path');
 
 const payload = path.resolve(__dirname, '..', 'payload');
 const walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-// Skills that are planned or disabled say so on their card; that is true for every project.
+// These cards say themselves that their Skill is planned or disabled. For the other planned
+// Skills the mark in the core says it.
 const PLANNED = /discovery-arch-|discovery-po-meeting-refinement-resolve|discovery-meeting-prepare/;
 
 test('the opening of a card names no state of our own development', () => {

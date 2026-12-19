@@ -128,6 +128,4 @@ A decomposed Epic stays where it is.
   setting until the owner fixes one.
 - Product Owner resolution `discovery-po-meeting-refinement-resolve` is still planned (parent gap): until it is active,
   items stay `incomplete` after the contributor round.
-- Runtime adoption of the Scrum child Skill by the Refinement Coordinator is not yet
-  verified; this file is a definition, not evidence of a live run.
 

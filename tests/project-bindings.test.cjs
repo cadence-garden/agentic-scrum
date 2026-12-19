@@ -21,8 +21,12 @@ test('every interface says where to look, that a route is tried, and what ends t
   for (const f of interfaces) {
     const t = line(fs.readFileSync(f, 'utf8'), 'Project bindings');
     for (const part of [/look in the request, then in the project's `AGENTS\.md`/, /A limit of any kind in the request/, /never report a route as missing untried/,
-      /Without a start way or without any limit nothing is started/, /a refusal ends the step: no other route is used/, /names what was tried, what came back and what is missing/]) assert.match(t, part, name(f));
+      /Without a start way or without any limit no helper is started; your own work within the request goes on/, /also where the card says verified/, /does not change the default number of rounds/, /A refusal ends the step: no other route is used/, /names what was tried, what came back and what is missing/]) assert.match(t, part, name(f));
   }
+});
+
+test('every core points to that line, because a started role loads the core and not the interface', () => {
+  for (const f of interfaces) assert.match(fs.readFileSync(path.join(path.dirname(f), 'core.md'), 'utf8'), /as missing, read the line Project bindings in that interface/, name(f));
 });
 
 test('every interface lists the gaps of its own definition, or none', () => {
