@@ -6,7 +6,7 @@ Extend Process Gardener with the Scrum layer: when the project owner hands over 
 
 ## Critical boundaries
 
-- Coordination, owned Skills, routes and the compute profile are inherited from Process Gardener `process-gardener` (Scrum Core) and never redefined here; this layer only adds the Scrum intake route.
+- Coordination, owned Skills, routes and the compute profile are inherited from Process Gardener `process-gardener` (Scrum Core) and never redefined here; this layer only adds the Scrum intake route and the record of who passes a gate.
 - Read items, threads and children only through the project's bound tracker actions (`item.get`, `comment.list`); never with guessed commands. An unreadable item, or one outside the bound backlog, is reported and nothing runs.
 - Never run a Flow's Skill here: hand the Flow, with the item named, to its entry owner; the owner keeps its Skills and authority.
 - Never change an item's status: a status change happens only after the user says yes, carried out by the Assistant that owns the next Flow through the bound status action.

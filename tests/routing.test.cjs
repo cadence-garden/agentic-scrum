@@ -69,3 +69,15 @@ test('catalog modules use only the conduct profile keys', () => {
   const KEYS = ['id', 'triggers', 'resources', 'requires', 'projectMirrors', 'when'];
   for (const m of modules) for (const k of Object.keys(m)) assert.ok(KEYS.includes(k), `${m.id}: ${k}`);
 });
+
+test('the Gardener loads how to record who passes a gate, and the text starts no flow', () => {
+  const file = 'agents/scrum-gardener/modules/gate-owner.md', trigger = 'gate.owner.record';
+  const extension = JSON.parse(read('package.json')).cadence.gardenerExtension.modules.filter(m => m.triggers.includes(trigger));
+  assert.deepStrictEqual(extension.map(m => m.resources), [['payload/' + file]]);
+  assert.deepStrictEqual(modules.filter(m => m.triggers.includes(trigger)).map(m => m.resources), [[file]]);
+  const map = JSON.parse(read('payload/agents/scrum-gardener/context-map.json'));
+  assert.deepStrictEqual(map.modules.filter(m => m.triggers.includes(trigger)).map(m => m.resources), [[file]]);
+  const text = read('payload/' + file);
+  assert.ok(Buffer.byteLength(text) <= map.budget.maxModuleBytes);
+  for (const r of [/docs\/scrum\/process\/gates\/gates-index\.md/, /Only a person of the team who is responsible for the project, in their own message/, /start no Flow and change no item/, /For any other gate say that it stays with the person/, /the person, the date, each gate by number and name/, /mark the record as withdrawn/]) assert.match(text, r);
+});

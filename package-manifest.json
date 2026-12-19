@@ -89,6 +89,16 @@
         "requires": []
       },
       {
+        "id": "scrum-gardener.gate-owner",
+        "triggers": [
+          "gate.owner.record"
+        ],
+        "resources": [
+          "agents/scrum-gardener/modules/gate-owner.md"
+        ],
+        "requires": []
+      },
+      {
         "id": "scrum-gardener.intake-routes",
         "triggers": [
           "issue.intake"
@@ -661,17 +671,22 @@
     {
       "path": "agents/scrum-gardener/context-map.json",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "e62a9b443e6a5303ef4db1d35702978cccc57447c4ba2519981a4ab4c05fb2c9"
+      "sha256": "2dd7a1345b18124f707bc7451f374bb8c3fbe5291f2f034db3a8858dedd87838"
     },
     {
       "path": "agents/scrum-gardener/core.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "a508fef3ff6c891952820a0122a6ea73a757ebb74d89a9182528d74f95631fee"
+      "sha256": "b92d81e53ee0c1adcc9193b980bfce815eb7bc7ec11acf89b955245851aecaa2"
     },
     {
       "path": "agents/scrum-gardener/interface.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "d984d30443a757310e8718ef509535dfc73f9b168f12d8f61e0637a8d7b9240c"
+      "sha256": "023fe9d31d8b2780570d3a7c66fe834f886febdfe8c0ae897dbccc6d68badc59"
+    },
+    {
+      "path": "agents/scrum-gardener/modules/gate-owner.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "309b43309fc0787cb81f3cef6a20df3f1c7375cd58de9dd59a34dc29042c9268"
     },
     {
       "path": "agents/scrum-gardener/modules/intake-routes.md",

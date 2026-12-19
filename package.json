@@ -64,6 +64,20 @@
             "payload/agents/scrum-gardener/modules/issue-intake.md",
             "payload/agents/scrum-gardener/modules/intake-routes.md"
           ]
+        },
+        {
+          "id": "scrum.gate-owner",
+          "triggers": [
+            "gate.owner.record"
+          ],
+          "extends": [
+            "gardener.orientation"
+          ],
+          "requires": [],
+          "shared": [],
+          "resources": [
+            "payload/agents/scrum-gardener/modules/gate-owner.md"
+          ]
         }
       ],
       "skills": [],

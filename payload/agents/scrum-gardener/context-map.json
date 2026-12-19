@@ -25,6 +25,16 @@
       "requires": [
         "scrum-gardener.intake-routes"
       ]
+    },
+    {
+      "id": "scrum-gardener.gate-owner",
+      "triggers": [
+        "gate.owner.record"
+      ],
+      "resources": [
+        "agents/scrum-gardener/modules/gate-owner.md"
+      ],
+      "requires": []
     }
   ],
   "budget": {
