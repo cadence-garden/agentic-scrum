@@ -2,7 +2,7 @@ Card: Sprint backlog plan · Ticket contracts · Skill: Sprint backlog plan `del
 
 # Sprint backlog plan · input and output tickets
 
-Receiver: Sprint Planning Coordinator (`sprint-planning-coordinator`), which runs the Skill itself. Until the coordinator's role is registered, the Product Owner receives the card and performs its steps. Callers take this card, fill it, attach the ordered candidate issues, the remaining capacity and the next sprint's existing items, and send card + inputs to Sprint Planning Coordinator. An incomplete card is returned unexecuted with a reason. Read-only: the Skill writes nothing. **Definition only:** no runtime dispatch, schedule or activation is established here.
+Receiver: Sprint Planning Coordinator (`sprint-planning-coordinator`), which runs the Skill itself. Until the coordinator's role is registered, the Product Owner receives the card and performs its steps. Callers take this card, fill it, attach the ordered candidate issues, the remaining capacity and the next sprint's existing items, and send card + inputs to Sprint Planning Coordinator. An incomplete card is returned unexecuted with a reason. Read-only: the Skill writes nothing.
 
 ## What this card is for
 

@@ -28,5 +28,3 @@ their dependent action. Keep detailed procedures in modules/, never inline here.
 
 The parent reads [delegate interface](interface.md). The child reads this core and
 its selected modules from a bounded handoff, never the parent's full history.
-
-Definition authoring alone does not register, activate or publish this assistant.

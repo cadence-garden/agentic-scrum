@@ -4,7 +4,7 @@ Ticket: `discovery-po-backlog-prioritize` card · Skill: `discovery-po-backlog-p
 
 Issue: `discovery-po-backlog-prioritize` card · Receiver: Backlog Curator (agents/backlog-curator/)
 
-The card a caller fills to have the candidates it chose ranked under the Product Owner's priority policy. Send the filled card with the candidates and signals to Backlog Curator. An incomplete card comes back unexecuted with the reason. **Definition only:** no runtime dispatch, schedule or activation is established here.
+The card a caller fills to have the candidates it chose ranked under the Product Owner's priority policy. Send the filled card with the candidates and signals to Backlog Curator. An incomplete card comes back unexecuted with the reason.
 
 ## Request · caller fills (readable part)
 
