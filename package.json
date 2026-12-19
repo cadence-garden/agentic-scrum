@@ -1,0 +1,78 @@
+{
+  "name": "@cadence-garden/agentic-scrum",
+  "version": "0.1.14",
+  "description": "Agentic Scrum: a full Scrum team of AI assistants, part of Cadence.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Cadence",
+  "homepage": "https://github.com/cadence-garden",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cadence-garden/agentic-scrum.git"
+  },
+  "main": "index.cjs",
+  "exports": {
+    ".": "./index.cjs",
+    "./package.json": "./package.json",
+    "./manifest": "./package-manifest.json"
+  },
+  "bin": {
+    "cadence-plant-scrum": "bin/cadence-plant.cjs",
+    "cadence-plant": "bin/cadence-plant.cjs"
+  },
+  "files": [
+    "index.cjs",
+    "bin/",
+    "payload/",
+    "package-manifest.json",
+    "migration-map.json",
+    "migration-map.rollback.json",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dependencies": {
+    "@cadence-garden/scrum-core": "0.1.12"
+  },
+  "peerDependencies": {
+    "@cadence-garden/assistant-base": "^0.1.8",
+    "@cadence-garden/gardener": "^0.1.8"
+  },
+  "cadence": {
+    "gardener": {
+      "minimumVersion": "0.1.8",
+      "requiredCapabilities": [
+        "composed-capability-discovery",
+        "selected-task-context"
+      ]
+    },
+    "gardenerExtension": {
+      "id": "scrum",
+      "modules": [
+        {
+          "id": "scrum.issue-intake",
+          "triggers": [
+            "issue.intake"
+          ],
+          "extends": [
+            "gardener.orientation"
+          ],
+          "requires": [],
+          "shared": [],
+          "resources": [
+            "payload/agents/scrum-gardener/modules/issue-intake.md",
+            "payload/agents/scrum-gardener/modules/intake-routes.md"
+          ]
+        }
+      ],
+      "skills": [],
+      "commands": []
+    },
+    "migrationMap": "migration-map.json"
+  },
+  "scripts": {
+    "build": "node scripts/rehash.cjs",
+    "test": "node --test \"tests/*.test.cjs\""
+  }
+}

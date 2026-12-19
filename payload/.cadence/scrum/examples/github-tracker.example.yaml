@@ -1,0 +1,210 @@
+generated_from: .cadence/deployments/examples/github-tracker.example.yaml
+generation_record: null
+deployment:
+  profile: agile-scrum
+  profile_version: 1.1.0
+  mode: null
+  configured_at: null
+  status: draft
+  implementation_repo: .
+  release_branch: null
+  implementation_repos:
+    default: .
+tracker:
+  provider: github
+  organization: '{org}'
+  repository: '{repo}'
+  default_branch: '{default_branch}'
+  repo_url: https://github.com/{org}/{repo}
+  issues_url: https://github.com/{org}/{repo}/issues
+  cli: gh
+  account: null
+  project:
+    owner: '{org}'
+    number: null
+    id: '{project_id}'
+    title: null
+    url: null
+    fields:
+      status:
+        id: '{field_id}'
+        options:
+          Todo: null
+          Sprint Backlog: null
+          In Progress: null
+          PR: null
+          Ready for QA: null
+          QA: null
+          Returned: null
+          Done: null
+      type:
+        id: '{field_id}'
+        options:
+          Doc: null
+          Spike: null
+          Epic: null
+          Story: null
+          Chore: null
+          Task: null
+          Bug: null
+      sprint:
+        id: null
+      sp:
+        id: null
+work_item_types:
+  spike:
+    template: spike.md
+    title_prefix: ''
+    project_type: Spike
+  epic:
+    template: epic.md
+    title_prefix: ''
+    project_type: Epic
+  user_story:
+    template: story.md
+    title_prefix: ''
+    project_type: Story
+  bug:
+    template: bug.md
+    title_prefix: ''
+    project_type: Bug
+  task:
+    template: task.md
+    title_prefix: ''
+    project_type: Task
+  chore:
+    template: task.md
+    title_prefix: ''
+    project_type: Chore
+  doc:
+    template: doc.md
+    title_prefix: ''
+    project_type: Doc
+  research:
+    template: research.md
+    title_prefix: ''
+    project_type: Doc
+  release:
+    template: release.md
+    title_prefix: ''
+    project_type: Chore
+custom_fields:
+  storage: issue_body
+  sections:
+    initiated_by: '## Initiated By'
+    expected_value: '## Expected Value'
+    open_questions: '## Open Questions'
+    po_recommendation: '## PO Recommendation'
+    acceptance_criteria: '## Acceptance criteria'
+    artifact_link: '## Artifact Link'
+    research_type: '## Research Type'
+    research_brief: '## Research Brief'
+    qa_status: '## QA Status'
+    release_version: '## Release Version'
+lists:
+  meeting_inputs:
+    project_type: Doc
+    intake_label: area/meeting-notes
+    entry_status: In Progress
+    bundle:
+      parent_role: agenda
+      logs_title: Meeting logs
+      summary_title: Meeting summary
+  research_queue:
+    project_type: Doc
+  spikes:
+    project_type: Spike
+    entry_status: In Progress
+  epics:
+    project_type: Epic
+  stories:
+    project_type: Story
+  sprint_tasks:
+    project_type: Task
+  defects:
+    project_type: Bug
+  releases:
+    project_type: Chore
+statuses:
+  source: project_field
+  field: Status
+  closed_states:
+  - Done
+  defaults:
+    spike: Todo
+    spike_gate_label: process/needs-attention
+    epic: Todo
+    user_story: Todo
+    bug: Todo
+    chore: Todo
+    task: Todo
+    doc: Todo
+    research: In Progress
+    release: Todo
+  project_mapping:
+    to-do: Todo
+    needs-refinement: Todo
+    triaged: Todo
+    in-sprint: Sprint Backlog
+    in-dev: In Progress
+    in-research: In Progress
+    open-pr: PR
+    ready-for-qa: Ready for QA
+    in-qa: QA
+    returned: Returned
+    complete: Done
+    cancelled: Done
+  transitions:
+    delivery:
+    - from: PR
+      to: Ready for QA
+      trigger: human merge + manual env verification (MG11)
+    - from: Ready for QA
+      to: QA
+      trigger: validation-story-qa-verify pickup or QA assignee
+    - from: QA
+      to: Done
+      trigger: QA pass
+    - from: QA
+      to: Returned
+      trigger: QA fail; optional Bug issue created
+    - from: Returned
+      to: In Progress
+      trigger: dev rework (delivery-dev-story-ship)
+labels:
+  allowed:
+  - area/meeting-notes
+  - area/spec
+  - process/needs-attention
+  - process/ready-for-dev
+  - process/ready-for-planning
+  - process/ready-for-refinement
+  forbidden_prefixes:
+  - status/
+  - type/
+  - location/
+milestones:
+  current: null
+  link_on_create: false
+  stages: {}
+assignees:
+  default: null
+  resolve_via: gh api user --jq .login
+documentation:
+  home: null
+  structure_owner: product-owner
+base_contract: cadence-resource:@cadence-garden/assistant-base:schemas/tracker.schema.yaml
+process:
+  policy: docs/scrum/policy.md
+  iteration_grouping:
+    field: iteration
+    unassigned: last
+  estimation:
+    unit: SP
+    scale:
+    - 1
+    - 2
+    - 3
+    - 5
+    - 8
+    eligible: confirmed-functional-user-story

@@ -1,0 +1,3 @@
+# Activation, suspension and recovery
+
+Start disabled. An explicit enable activates the bound project and reconciles the current tracker on the next event/wake. Disable stops new dispatch, preserving history and checkpoints. Resume rechecks bindings and pending receipts before accepting new work. Invoke processes one named event. A repeating host wake recovers missed events; the default interval is 60 minutes, independently configurable from the iteration calendar. Event delivery remains immediate. The CLI does not install a service. Use a single durable state directory shared by all local writers of this project. An unresolved interrupted lock needs supervised reconciliation before removal; a waiting worker must never steal a live lease.

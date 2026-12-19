@@ -1,0 +1,53 @@
+---
+name: delivery-sm-sprint-blockers-summarize
+description: >-
+  Scrum Master Assistant — Summarize sprint blockers.
+  Contexts: sprint. Level: L3. Status: planned. Parent flows: none.
+---
+
+# Scrum Master Assistant — scrum master summarize blockers (planned)
+
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| `level` | L3 |
+| `agent` | scrum-master-assistant |
+| `resource_kinds` | sprint |
+| `status` | planned |
+| `parent_flows` | none |
+
+## Before you start
+
+1. The Scrum Master context document from the [agent-context template](cadence-resource:@cadence-garden/assistant-base:docs/instances/templates/agent-context.template.md) (when present)
+2. [agent-status-permissions.md](cadence-resource:@cadence-garden/scrum-core:docs/scrum/process/agent-status-permissions.md)
+3. Deployment yaml when GitHub actions apply
+
+## Preconditions
+
+See parent flow or acting context. Advisory roles: comment-only unless noted.
+
+## Intended steps
+
+1. `item.get` (+ `comment.list` when needed).
+2. Execute the role-specific actions the catalog entry defines; this Skill is planned and has no further steps yet.
+3. Write request to Publisher: `comment.add` with the handoff or advisory summary when applicable; read back the receipt.
+
+## Delegation
+
+| Direction | Skill |
+|-----------|-------|
+| **Called by** | none |
+| **Calls** | L4 primitives only unless delegating create to PO |
+
+## Status transitions
+
+Per [agent-status-permissions.md](cadence-resource:@cadence-garden/scrum-core:docs/scrum/process/agent-status-permissions.md). Advisory roles typically make **no** status changes.
+
+## Checklist
+
+- [ ] Preconditions verified
+- [ ] Every write (including any `item.create`) went to Publisher as a write request
+- [ ] Run summary posted when acting on a task
+
+Context routing: [delivery-sm-sprint-blockers-summarize](cadence-resource:@cadence-garden/agentic-scrum:docs/scrum/sprints/entry.md).

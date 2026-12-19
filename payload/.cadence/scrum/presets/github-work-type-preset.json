@@ -1,0 +1,51 @@
+{
+  "id": "github-work-type",
+  "version": 1,
+  "selection": {
+    "kind": "approved-board-snapshot",
+    "sha256": "0f613d34e4d18d4e3e3a8134c2b2ae73fdee75de012edb78a3494090ad2f51d1"
+  },
+  "name": "Work type",
+  "filterKey": "work-type",
+  "optionAliases": {
+    "User Story": "Story"
+  },
+  "aliasEvidence": ".cadence/profiles/agile-scrum.yaml: user_story has plco_class story",
+  "options": [
+    {
+      "name": "Doc",
+      "color": "PURPLE",
+      "description": ""
+    },
+    {
+      "name": "Spike",
+      "color": "GRAY",
+      "description": ""
+    },
+    {
+      "name": "Epic",
+      "color": "PURPLE",
+      "description": ""
+    },
+    {
+      "name": "Story",
+      "color": "BLUE",
+      "description": ""
+    },
+    {
+      "name": "Chore",
+      "color": "GRAY",
+      "description": ""
+    },
+    {
+      "name": "Task",
+      "color": "YELLOW",
+      "description": ""
+    },
+    {
+      "name": "Bug",
+      "color": "RED",
+      "description": ""
+    }
+  ]
+}

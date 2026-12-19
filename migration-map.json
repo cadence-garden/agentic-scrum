@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "package": "@cadence-garden/agentic-scrum",
+  "from": "0.11.x || 0.12.x || 0.13.x || 1.x",
+  "to": ">=2.0.0 <3.0.0",
+  "entries": [
+    {
+      "old": "refine-backlog-scrum",
+      "new": "refine-backlog-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "Label process/ready-for-refinement on open backlog issues without process/needs-attention, in backlog order, at most five; or named issues",
+      "prerequisites": [
+        "process/ready-for-refinement",
+        "process/needs-attention",
+        "process/ready-for-planning"
+      ],
+      "note": "Refined items swap process/ready-for-refinement for process/ready-for-planning; open questions add process/needs-attention. No Refinement stage is written."
+    },
+    {
+      "old": "answer-questions-scrum",
+      "new": "answer-questions-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "Label process/needs-attention on open backlog issues, in backlog order, at most five; or named issues",
+      "prerequisites": [
+        "process/needs-attention"
+      ],
+      "note": "Completion removes process/needs-attention. The return needs no stage move: the originating Flow selects the issue again by its own label or Status."
+    },
+    {
+      "old": "refine-spikes-scrum",
+      "new": "refine-spikes-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "Work type Spike with Status In Progress (Approved spikes view), without process/needs-attention and without an accepted Resolution; or named Spikes",
+      "prerequisites": [
+        "process/needs-attention"
+      ],
+      "note": "Was selected from the Spike Refinement / Ready stage. Open questions add process/needs-attention; an accepted Resolution leaves the Spike In Progress for Promote Spikes."
+    },
+    {
+      "old": "process-meeting-notes-scrum",
+      "new": "process-meeting-notes-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "Reviewed Meeting Notes from the configured meeting sources (Notes items labelled area/meeting-notes, Status In Progress) with approved, assigned actions that lack a verified return link; or named Notes",
+      "prerequisites": [
+        "area/meeting-notes"
+      ],
+      "note": "Was selected from the Meeting Notes / Ready stage. Completion sets the Notes item Status Done instead of Meeting Notes / Done."
+    },
+    {
+      "old": "summarize-transcripts-scrum",
+      "new": "summarize-transcripts-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "Transcripts discovered in the configured, permitted meeting sources for confirmed meeting occurrences that have no saved Notes from that transcript; or a named transcript or occurrence",
+      "prerequisites": [
+        "area/meeting-notes"
+      ],
+      "note": "Was selected from the Meeting Transcript / Ready stage. The source transcript is not moved; the Notes carry its source link."
+    },
+    {
+      "old": "discovery-meeting-refinement-hold",
+      "new": "discovery-meeting-refinement-hold",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Receives the batch formed by refine-backlog-scrum (label process/ready-for-refinement)",
+      "prerequisites": [
+        "process/ready-for-refinement",
+        "process/needs-attention",
+        "process/ready-for-planning"
+      ],
+      "note": "Still provided by @cadence-garden/scrum-core under the same id. Under the Scrum profile its child Skill discovery-meeting-refinement-hold-scrum in this package applies the Scrum context, and selection lives in Flow refine-backlog-scrum (the 0.11 entry skills/flows/refinement)."
+    },
+    {
+      "old": "po-backlog-issue-update",
+      "new": null,
+      "kind": "skill",
+      "removed": true,
+      "selection": "Named item on a direct request",
+      "prerequisites": [],
+      "note": "Field and body updates: @cadence-garden/scrum-core po-backlog-delegate-publisher-issue-update. Status and process/ label changes: po-backlog-status-update in this package."
+    },
+    {
+      "old": "po-backlog-issue-create",
+      "new": null,
+      "kind": "skill",
+      "removed": true,
+      "selection": "Named request",
+      "prerequisites": [],
+      "note": "Use @cadence-garden/scrum-core po-backlog-delegate-publisher-issue-create."
+    },
+    {
+      "old": "delivery-dev-pr-review",
+      "new": "peer-review-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "PR handed over Ready for review by implement-stories-scrum; or a named PR",
+      "prerequisites": [],
+      "note": "Scrum extension of the old review Skill replaced by Flow peer-review-scrum (legacy-map 170)."
+    },
+    {
+      "old": "delivery-dev-sprint-breakdown",
+      "new": "break-down-stories-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "Current Sprint, assigned to the operator, Status Sprint Backlog, no linked Dev: task; or named issues",
+      "prerequisites": [],
+      "note": "Sprint breakdown is now the Flow break-down-stories-scrum running delivery-technical-breakdown (legacy-map 182)."
+    },
+    {
+      "old": "delivery-dev-sprint-subtasks-update",
+      "new": "delivery-dev-subtasks-update",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Named Dev: task of a current-Sprint item",
+      "prerequisites": [],
+      "note": "The Scrum extension now applies to delivery-dev-subtasks-update."
+    },
+    {
+      "old": "discovery-backlog-questions-resolve",
+      "new": "discovery-backlog-questions-resolve",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Label process/needs-attention on open backlog issues, at most five; or named issues",
+      "prerequisites": [
+        "process/needs-attention"
+      ],
+      "note": "Still provided by @cadence-garden/scrum-core under the same id; Scrum selection lives in Flow answer-questions-scrum (legacy-map 177)."
+    },
+    {
+      "old": "discovery-backlog-spike-refinement",
+      "new": "discovery-backlog-spike-refinement",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Work type Spike with Status In Progress, without process/needs-attention and without an accepted Resolution; or named Spikes",
+      "prerequisites": [
+        "process/needs-attention"
+      ],
+      "note": "Still provided by @cadence-garden/scrum-core under the same id; Scrum selection lives in Flow refine-spikes-scrum (legacy-map 179)."
+    },
+    {
+      "old": "discovery-meeting-notes-process",
+      "new": "discovery-meeting-notes-process",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Transcripts from the configured meeting sources; or a named transcript or occurrence",
+      "prerequisites": [
+        "area/meeting-notes"
+      ],
+      "note": "Still provided by @cadence-garden/scrum-core under the same id; Scrum selection lives in Flow summarize-transcripts-scrum (legacy-map 171)."
+    },
+    {
+      "old": "discovery-backlog-spike-promote",
+      "new": "discovery-backlog-spike-promote",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Spike Status In Progress with an accepted Resolution; or a named Spike",
+      "prerequisites": [
+        "process/ready-for-refinement"
+      ],
+      "note": "Provided by @cadence-garden/scrum-core; Scrum runs Core Flow promote-spikes. Status and label effects use po-backlog-status-update (new child gets process/ready-for-refinement, source Spike Status Done)."
+    },
+    {
+      "old": "discovery-po-meeting-prepare-backlog-research",
+      "new": "discovery-po-meeting-prepare-backlog-research",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Called by discovery-meeting-prepare with preset prepare-backlog-v1",
+      "prerequisites": [
+        "process/needs-attention"
+      ],
+      "note": "Scrum extension dropped; provided by @cadence-garden/scrum-core under the same id."
+    },
+    {
+      "old": "github-labels-validate",
+      "new": null,
+      "kind": "skill",
+      "removed": true,
+      "selection": "Named repository on a direct request",
+      "prerequisites": [
+        "process/needs-attention",
+        "process/ready-for-refinement",
+        "process/ready-for-planning",
+        "process/ready-for-dev"
+      ],
+      "note": "Removed with the GitHub project configurator from @cadence-garden/assistant-base 0.1.32; no owner provides it yet. The Scrum label preset is in @cadence-garden/scrum-core."
+    },
+    {
+      "old": "operations-assistant-request-process",
+      "new": null,
+      "kind": "skill",
+      "removed": true,
+      "selection": "Pending @assistant comments on issues assigned to the operator",
+      "prerequisites": [],
+      "note": "Removed from @cadence-garden/assistant-base 0.1.32: the assistant-requests Flow has no owner yet."
+    },
+    {
+      "old": "process-assistant-requests",
+      "new": null,
+      "kind": "skill",
+      "removed": true,
+      "selection": "Pending @assistant comments on issues assigned to the operator",
+      "prerequisites": [],
+      "note": "Removed from @cadence-garden/assistant-base 0.1.32: the assistant-requests Flow has no owner yet."
+    },
+    {
+      "old": "validation-backlog-bug-file",
+      "new": "validation-backlog-bug-file",
+      "kind": "skill",
+      "removed": false,
+      "selection": "Named symptom or report",
+      "prerequisites": [
+        "process/needs-attention"
+      ],
+      "note": "Scrum extension dropped; provided by @cadence-garden/scrum-core under the same id."
+    },
+    {
+      "old": "po-assistant",
+      "new": null,
+      "kind": "role",
+      "removed": true,
+      "selection": "Not applicable",
+      "prerequisites": [],
+      "note": "Actor of 0.11.x and 0.12.x capabilities. Replaced by the @cadence-garden/scrum-core roles product-owner, backlog-curator, meeting-coordinator and refinement-coordinator."
+    },
+    {
+      "old": "delivery-sprint-planning-commit",
+      "new": "plan-sprint-scrum",
+      "kind": "flow",
+      "removed": false,
+      "selection": "The named Sprint, or the next Sprint in the Sprint field when none is named",
+      "prerequisites": [],
+      "note": "Plan Sprint · Scrum follows the *-scrum Flow id convention; delivery-po-sprint-backlog-plan stays its L3 Skill."
+    },
+    {
+      "old": "process-gardener",
+      "new": "process-gardener",
+      "kind": "role",
+      "removed": false,
+      "selection": "Every garden that adopts Scrum 2.0.0: its Scrum Gardener extends process-gardener, which now comes from @cadence-garden/scrum-core 0.4.0",
+      "prerequisites": [
+        "binding/test-trace-owner"
+      ],
+      "note": "The role moved to @cadence-garden/scrum-core with the same id (legacy map 401). Its route for operations-agent-test and utils-execution-log-demo now names the deployment's test-trace owner as an unbound deployment binding; bind it to the deployment's test-trace owner at adoption, or that route returns the named gap."
+    }
+  ]
+}

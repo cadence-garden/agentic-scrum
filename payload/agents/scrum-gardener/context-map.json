@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "core": [
+    "agents/scrum-gardener/core.md"
+  ],
+  "modules": [
+    {
+      "id": "scrum-gardener.intake-routes",
+      "triggers": [
+        "issue.intake"
+      ],
+      "resources": [
+        "agents/scrum-gardener/modules/intake-routes.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "scrum-gardener.issue-intake",
+      "triggers": [
+        "issue.intake"
+      ],
+      "resources": [
+        "agents/scrum-gardener/modules/issue-intake.md"
+      ],
+      "requires": [
+        "scrum-gardener.intake-routes"
+      ]
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

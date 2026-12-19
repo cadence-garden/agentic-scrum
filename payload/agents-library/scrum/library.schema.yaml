@@ -1,0 +1,13 @@
+# Scrum role extension index
+schema:
+  id: scrum-roles
+  version: "1.0.0"
+dependencies:
+  - owner: "@cadence-garden/assistant-base"
+    index: "cadence-resource:@cadence-garden/assistant-base:agents-library/library.schema.yaml"
+# Load the dependency index for shared roles; these are additive Scrum-only entries.
+roles:
+  - id: scrum-master-assistant
+    domain: operations
+    abstract: ../operations/scrum-master-assistant.md
+    mindset: senior

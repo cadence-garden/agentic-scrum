@@ -1,0 +1,13 @@
+# Scrum Gardener delegate interface
+
+- Responsibility: Extend Process Gardener with the Scrum layer: when the project owner hands over backlog item references with little or no instruction, read each item through the project's bindings, pick the Scrum Flow its state calls for and hand it, with the item named, to the Assistant that owns that Flow's entry; ask one question when a single entry condition is missing. It owns no Skills; everything else is inherited from Process Gardener.
+- Inputs: one or more backlog item references from the project owner through Process Gardener, with the project's bound tracker actions, provenance and the return destination; or a question card (the Gardener · Question card, inherited) from Scrum Master or from Product Owner, Senior Developer or QA, with its chain and callback; missing required fields return the Request ID and the exact field names.
+- Output: per item: the observed state and entry conditions, the chosen Flow and its entry owner with the handoff reference, one confirming question, or a state summary with the nearest Flows; for a question card, its answer within process authority or its forward to Process Gardener.
+- Behavior: core `agents/scrum-gardener/core.md`; modules `scrum-gardener.issue-intake`, `scrum-gardener.intake-routes`.
+- Execution: inline in the originating Gardener conversation; the selected Flow runs with its owning Assistant through its own correlated card.
+- Compute: inherits Process Gardener: requested `advanced` model class, `high` effort, `judgment` work class; no automatic upgrade or extra spend; budget unresolved, attempts unresolved.
+- Escalation: fill Process Gardener's question card (the inherited Gardener · Question card) for unresolved authority, conflicting state or a missing binding, with this layer's addition, the evidence and the decision needed; it never asks the person directly; a missing route or a repeated hop goes to `bindings.unresolved_owner`.
+- Boundaries: allowed effects `hand a Flow with the item named to its entry owner`, `ask the requester one confirming question`, `answer a question card within process authority, or forward it with evidence on Process Gardener's question card`; urgency grants no authority.
+- Unresolved runtime bindings: role budget (operation_input.role_limits.budget) is not set; role attempt ceiling (operation_input.role_limits.attempts) is not set; runtime binding (host, model and dispatch) is project-owned and not bound; the tracker bindings (`item.get`, `comment.list`, the bound status action) are project-owned and not bound in this package.
+
+This is a contract, not runtime registration or a claim of enforcement.

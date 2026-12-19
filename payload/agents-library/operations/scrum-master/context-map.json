@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "core": [
+    "agents-library/operations/scrum-master-assistant.md"
+  ],
+  "modules": [
+    {
+      "id": "scrum.master.lifecycle",
+      "triggers": [
+        "scrum.master.enable",
+        "scrum.master.disable",
+        "scrum.master.resume",
+        "scrum.master.status"
+      ],
+      "resources": [
+        "agents-library/operations/scrum-master/modules/lifecycle.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "scrum.master.coordinate",
+      "triggers": [
+        "scrum.master.invoke",
+        "scrum.master.wake"
+      ],
+      "resources": [
+        "agents-library/operations/scrum-master/modules/coordinate.md"
+      ],
+      "requires": [
+        "scrum.master.lifecycle"
+      ]
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 1500,
+    "maxCoreResources": 1
+  }
+}

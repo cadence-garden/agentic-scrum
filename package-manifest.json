@@ -1,0 +1,977 @@
+{
+  "schemaVersion": 2,
+  "name": "@cadence-garden/agentic-scrum",
+  "version": "0.1.14",
+  "entrypoints": {
+    "agent": "docs/scrum/sprints/entry.md",
+    "discovery": "docs/scrum/sprints/entry.md",
+    "terraforming": "docs/scrum/sprints/terraforming.md",
+    "roles": "agents-library/scrum/library.schema.yaml"
+  },
+  "contextualConduct": {
+    "version": 1,
+    "core": [],
+    "modules": [
+      {
+        "id": "scrum.master.lifecycle",
+        "triggers": [
+          "scrum.master.enable",
+          "scrum.master.disable",
+          "scrum.master.resume",
+          "scrum.master.status"
+        ],
+        "resources": [
+          "agents-library/operations/scrum-master/modules/lifecycle.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "scrum.master.coordinate",
+        "triggers": [
+          "scrum.master.invoke",
+          "scrum.master.wake"
+        ],
+        "resources": [
+          "agents-library/operations/scrum-master/modules/coordinate.md"
+        ],
+        "requires": [
+          "scrum.master.lifecycle"
+        ]
+      },
+      {
+        "id": "scrum.product-owner.sprint-planning",
+        "triggers": [
+          "plan-sprint-scrum",
+          "sprint.next.plan",
+          "iteration.upcoming.plan"
+        ],
+        "resources": [
+          "skills/flows/sprint-planning/SKILL.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "scrum.product-owner.addition",
+        "triggers": [
+          "product-owner.coordinate.requested",
+          "discovery-po-meeting-refinement-resolve",
+          "discovery-open-questions-route"
+        ],
+        "resources": [
+          "docs/scrum/additions/product-owner.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "scrum.backlog-curator.addition",
+        "triggers": [
+          "discovery-po-backlog-hierarchy-group",
+          "discovery-po-backlog-item-classify",
+          "discovery-po-backlog-prioritize",
+          "po-backlog-status-update",
+          "discovery-backlog-spike-promote"
+        ],
+        "resources": [
+          "docs/scrum/additions/backlog-curator.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "scrum.meeting-coordinator.addition",
+        "triggers": [
+          "meeting-coordinator.prepare.requested",
+          "discovery-meeting-prepare",
+          "discovery-meeting-notes-process"
+        ],
+        "resources": [
+          "docs/scrum/additions/meeting-coordinator.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "scrum-gardener.intake-routes",
+        "triggers": [
+          "issue.intake"
+        ],
+        "resources": [
+          "agents/scrum-gardener/modules/intake-routes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "scrum-gardener.issue-intake",
+        "triggers": [
+          "issue.intake"
+        ],
+        "resources": [
+          "agents/scrum-gardener/modules/issue-intake.md"
+        ],
+        "requires": [
+          "scrum-gardener.intake-routes"
+        ]
+      }
+    ]
+  },
+  "baseline": [],
+  "ordinaryContext": [],
+  "roles": [
+    {
+      "id": "scrum-master-assistant",
+      "entry": "agents-library/operations/scrum-master-assistant.md",
+      "domain": "operations",
+      "status": "active",
+      "mindset": "senior",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents-library/operations/scrum-master/interface.md"
+      ],
+      "extends": {
+        "id": "base-assistant",
+        "revision": "sha256:ac1da916338811ae8293352c7dfd416ec396820d67826f9c389e1b1bc05b31a8",
+        "patterns": "installed"
+      }
+    },
+    {
+      "id": "scrum-gardener",
+      "entry": "agents/scrum-gardener/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/scrum-gardener/interface.md"
+      ],
+      "extends": {
+        "id": "process-gardener",
+        "revision": "sha256:b7941c82029ee00f9a887f92f8523039a57a7210912052c576207f1eceb4e561",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "issue.intake"
+          ]
+        },
+        "entry": "agents/scrum-gardener/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/scrum-gardener/interface.md"
+        ],
+        "contextMap": "agents/scrum-gardener/context-map.json"
+      }
+    }
+  ],
+  "roleExtensions": [],
+  "capabilities": [
+    {
+      "id": "plan-sprint-scrum",
+      "description": "Sprint Planning Coordinator plans the next sprint from the ordered candidates the caller delivers on the Sprint planning commit card: takes the team velocity, finds or creates the next sprint, fits the candidates through the Sprint backlog plan card, gets the Product Owner's product decision and one confirmation, then applies and reads back the plan through Publisher.",
+      "actor": "product-owner",
+      "public": true,
+      "status": "active",
+      "entry": "skills/flows/sprint-planning/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum tracker bindings and explicit task authority",
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API"
+      ]
+    },
+    {
+      "id": "delivery-sm-ceremony-facilitate",
+      "description": "Scrum Master Assistant — Facilitate retro or daily ceremony notes. Contexts: retro, daily. Level: L3. Status: planned. Parent flows: plan-sprint-scrum.",
+      "actor": "scrum-master-assistant",
+      "public": false,
+      "status": "planned",
+      "entry": "skills/operations/scrum-master/facilitate-ceremony/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum tracker bindings and explicit task authority",
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API"
+      ]
+    },
+    {
+      "id": "delivery-sm-sprint-blockers-summarize",
+      "description": "Scrum Master Assistant — Summarize sprint blockers. Contexts: sprint. Level: L3. Status: planned. Parent flows: none.",
+      "actor": "scrum-master-assistant",
+      "public": false,
+      "status": "planned",
+      "entry": "skills/operations/scrum-master/summarize-blockers/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum tracker bindings and explicit task authority",
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API"
+      ]
+    },
+    {
+      "id": "sm-docs-maintain",
+      "description": "scrum-master-assistant — maintain the documentation this role owns. Entry point for `docs-role-maintain` with role=scrum-master-assistant. Level: L3. Parent flow: docs-agent-maintain.",
+      "actor": "scrum-master-assistant",
+      "public": false,
+      "status": "active",
+      "entry": "skills/operations/scrum-master-assistant/maintain-docs/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum tracker bindings and explicit task authority",
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API"
+      ]
+    },
+    {
+      "id": "delivery-po-sprint-backlog-plan",
+      "description": "Sprint backlog plan, the fit check of sprint planning — turn the ordered candidates delivered on its card into a sprint admission proposal: skip rules, open-questions check, dependencies and velocity fill. Read-only. Context: story, bug, chore. Level: L3. Parent flow: plan-sprint-scrum.",
+      "actor": "product-owner",
+      "public": false,
+      "status": "active",
+      "entry": "skills/product/plan-sprint/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum tracker bindings and explicit task authority",
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API"
+      ]
+    },
+    {
+      "id": "scrum-master-control",
+      "description": "Control a project-bound Scrum Master and reconcile tracker events through its configured execution adapter.",
+      "actor": "scrum-master-assistant",
+      "public": true,
+      "status": "active",
+      "entry": "skills/scrum/master-control/SKILL.md",
+      "context": [],
+      "prerequisites": [
+        "Explicit project authority and bound tracker/delegation adapter for execution"
+      ]
+    },
+    {
+      "id": "discovery-po-backlog-hierarchy-group",
+      "description": "Turn the admitted Spike findings delivered in one card into a proposed Scrum Epic/Story/Chore hierarchy with blocks edges and prerequisite-first order for the caller's human plan gate; plans only, writes nothing.",
+      "actor": "backlog-curator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/backlog-curator/discovery-po-backlog-hierarchy-group/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-po-backlog-item-classify",
+      "description": "Classify one described need or meeting extract delivered in one card under the declared Scrum type policy (Spike, Epic, Story, Bug, Chore/technical Task, reject or defer) with an evidenced one-line rationale; read-only, no tracker writes.",
+      "actor": "backlog-curator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/backlog-curator/discovery-po-backlog-item-classify/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-po-backlog-prioritize",
+      "description": "Rank the Scrum candidate issues delivered in one card under the Product Owner's declared priority policy, with a rationale per row and a documented dependency order; optionally one authorized dependency-order comment on an Epic, composed by Backlog Curator and handed to Publisher.",
+      "actor": "backlog-curator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/backlog-curator/discovery-po-backlog-prioritize/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "po-backlog-status-update",
+      "description": "Check one requested Scrum workflow change (one Status transition or one process/ label added or removed) against the role permission matrix, the declared Scrum label set and the deployment mapping, and only if permitted have Backlog Curator compose the change and hand it to Publisher; return the read-back Status and labels or the exact denial or gap.",
+      "actor": "backlog-curator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/backlog-curator/po-backlog-status-update/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "answer-questions-scrum",
+      "description": "Scrum variant of the Core Answer Questions Flow that picks up to five open backlog issues carrying the process/needs-attention gate label in backlog priority order, has the Refinement Coordinator run the human-present answering session on the question cards named on their routing receipts, hands each answer to the top Gardener that escalated the card and hands the return to Scrum routing; runs only on the owner's manual request.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": true,
+      "entry": "skills/flows/answer-questions-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "break-down-stories-scrum",
+      "description": "Scrum variant of Break Down Stories that forms the set of current-sprint issues assigned to the operator with no Dev task yet, sends it to the Senior Developer and returns one linked Dev task link per issue; started manually by the owner.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": true,
+      "entry": "skills/flows/break-down-stories-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "implement-stories-scrum",
+      "description": "Scrum variant of Implement Stories that selects current-sprint non-Spike items at Sprint Backlog with a linked Dev task, sends them one at a time to the Senior Developer for delivery and resumes on matching Publisher callbacks; started manually by the owner.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": true,
+      "entry": "skills/flows/implement-stories-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "peer-review-scrum",
+      "description": "Scrum variant of Peer Review that selects one reviewable PR per decision (a named PR, a Story handed over by Implement Stories, or a configured discovery scope), sends the filled review card to the Technical Reviewer and returns the reviewed revision for human promotion; started manually by the owner.",
+      "actor": "technical-reviewer",
+      "status": "active",
+      "public": true,
+      "entry": "skills/flows/peer-review-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "prepare-meeting",
+      "description": "Scrum Flow that, on the owner's request through the Gardener, binds one upcoming discovery meeting occurrence, forms its ordered candidate issues and previous same-context Notes, sends the filled Prepare Meeting card to the Meeting Coordinator and accepts only an agenda whose save was read back.",
+      "actor": "meeting-coordinator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/flows/prepare-meeting/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "process-meeting-notes-scrum",
+      "description": "Scrum variant of the Core Process Meeting Notes Flow that selects reviewed Meeting Notes from the configured meeting sources (or named Notes), binds the Scrum meeting route (approved agenda placements and linked-issue comments with verified return links) to the card sent to Meeting Action Processor, and runs only on the owner's manual request.",
+      "actor": "meeting-action-processor",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/process-meeting-notes-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "refine-backlog-scrum",
+      "description": "Scrum variant of the Core Refine Backlog Flow that picks up to five open backlog issues labelled process/ready-for-refinement in backlog priority order, hands them to the Scrum Refinement Skill through the Refinement Coordinator and runs only on the owner's manual request.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": true,
+      "entry": "skills/flows/refine-backlog-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "refine-spikes-scrum",
+      "description": "Scrum variant of Refine Spikes that selects approved Spikes (Status In Progress, no process/needs-attention, no accepted Resolution) or named Spikes, sends the filled card to the Spike Coordinator and saves either verified investigation evidence or a resumable checkpoint; started manually by the owner.",
+      "actor": "spike-coordinator",
+      "status": "active",
+      "public": true,
+      "entry": "skills/flows/refine-spikes-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "summarize-transcripts-scrum",
+      "description": "Scrum variant of the Core Summarize Transcripts Flow that reads transcripts from the configured meeting sources (or a named transcript), binds the Scrum question routing, backlog classification and board option names to each transcript card sent to Meeting Coordinator, and runs only on the owner's manual request.",
+      "actor": "meeting-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/summarize-transcripts-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-meeting-prepare",
+      "description": "Meeting Coordinator turns one delivered meeting occurrence, its ordered candidate issues and previous same-context Notes into a single audience-grouped agenda through two owner research branches, saves it through Publisher with readback and returns coverage and gaps.",
+      "actor": "meeting-coordinator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/meeting-coordinator/discovery-meeting-prepare/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-meeting-refinement-hold-scrum",
+      "description": "Scrum profile child of the Core Refinement Skill; refines the one to five issues delivered on the shared Refinement ticket with the Scrum context, question routing and exit values, inheriting the base procedure, IN and OUT unchanged.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/refinement-coordinator/discovery-meeting-refinement-hold-scrum/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "issue.intake",
+      "description": "Scrum Gardener reads one item, matches its state to an intake route and offers or starts the routed Flow; it never executes the Flow itself.",
+      "actor": "scrum-gardener",
+      "entry": "agents/scrum-gardener/modules/issue-intake.md",
+      "status": "active",
+      "public": false,
+      "context": [
+        "agents/scrum-gardener/modules/intake-routes.md"
+      ],
+      "prerequisites": [
+        "installed Gardener with the Scrum layer"
+      ],
+      "actorBinding": null
+    }
+  ],
+  "capabilityExtensions": [
+    {
+      "id": "delivery-dev-bug-investigate",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-design-tokens",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "peer-review",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-pr-review-respond",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-pr-verify",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-release-issues-notes",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-release-line-port",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-breakdown-plan",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-subtasks-update",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-story-implement",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-dev-story-ship",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "delivery-technical-breakdown",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "discovery-dev-spike-poc",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "discovery-dev-technical-description-draft",
+      "context": [
+        "docs/scrum/sprints/policy.md"
+      ],
+      "prerequisites": [
+        "Configured Scrum iteration (sprint) binding for current-sprint selection"
+      ]
+    },
+    {
+      "id": "plant",
+      "context": [
+        "docs/scrum/tasks/github-board-setup.md",
+        ".cadence/profiles/agile-scrum.yaml",
+        ".cadence/scrum/presets/github-board-preset.json",
+        ".cadence/scrum/presets/github-work-type-preset.json",
+        "docs/scrum/sprints/terraforming.md",
+        "schemas/scrum-sprint-policy.schema.yaml",
+        ".cadence/scrum/presets/github-work-type-preset.json"
+      ],
+      "prerequisites": [
+        "Confirmed Scrum tracker, preset selection and authority for the requested setup action"
+      ]
+    },
+    {
+      "id": "plant-debug",
+      "context": [
+        "docs/scrum/tasks/github-board-setup.md",
+        ".cadence/profiles/agile-scrum.yaml",
+        ".cadence/scrum/presets/github-board-preset.json",
+        ".cadence/scrum/presets/github-work-type-preset.json",
+        "docs/scrum/sprints/terraforming.md",
+        "schemas/scrum-sprint-policy.schema.yaml",
+        ".cadence/scrum/presets/github-work-type-preset.json"
+      ],
+      "prerequisites": [
+        "Confirmed Scrum tracker, preset selection and authority for the requested setup action"
+      ]
+    }
+  ],
+  "discoveryLinks": [
+    {
+      "owner": "@cadence-garden/assistant-base",
+      "entry": "agents-library/library.schema.yaml",
+      "kind": "role-index"
+    },
+    {
+      "owner": "@cadence-garden/agentic-scrum",
+      "entry": "agents-library/scrum/library.schema.yaml",
+      "kind": "role-index"
+    }
+  ],
+  "files": [
+    {
+      "path": ".cadence/profiles/agile-scrum.yaml",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "fc868754005015a16e481dc01938938e40e8367a4003723fca7c612527be27ef"
+    },
+    {
+      "path": ".cadence/roles/scrum/product-owner-sprint.example.yaml",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "5ce43ff3f0478ed6e76d78506e1aa1114bc82c9547984ac58169df56bb57bbb0"
+    },
+    {
+      "path": ".cadence/scrum/examples/fixture-adapter.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "43528f0cd48e46967d3dda4622ac0a9a4ce8ede30697b0092d7ba2f526951066"
+    },
+    {
+      "path": ".cadence/scrum/examples/github-tracker.example.yaml",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "e0fb6e8d3bcf37ad639aa8d9e7e6a02fdd85aa620ba84ea4481545a5d21995e1"
+    },
+    {
+      "path": ".cadence/scrum/examples/scrum-master.example.json",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "340ca020dfd52a9bf70330f0f534eb6b66695de0093f7849a9cfa76475d2e8a5"
+    },
+    {
+      "path": ".cadence/scrum/presets/github-board-preset.json",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "d5d5f926668ffffb16a33fd14bbc1aa5a1e6c26f7ccf64fb55a9787cc2ff053d"
+    },
+    {
+      "path": ".cadence/scrum/presets/github-work-type-preset.json",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "dd082a1dd8a11339f4dc74121e965f8bf0b25937172205964a6986d7598ed1f9"
+    },
+    {
+      "path": "agents-library/operations/scrum-master-assistant.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "299a59b575ea05463cc676dc56ba5b32319863411913b9e5631f263964902aa6"
+    },
+    {
+      "path": "agents-library/operations/scrum-master/context-map.json",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "488c64ab201b6e037d8bc5c9b5420e86481ed4fd64a1c7f4dbbf6cc562d1868e"
+    },
+    {
+      "path": "agents-library/operations/scrum-master/interface.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "72808b4f42d473026e02961a2a0caf142e765371d04b8f97ada1e4a1643e66aa"
+    },
+    {
+      "path": "agents-library/operations/scrum-master/modules/coordinate.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "62322113a72e916f15a5bab02af17cec7426a756c751b7912ec83a886763e000"
+    },
+    {
+      "path": "agents-library/operations/scrum-master/modules/lifecycle.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "76c8b98833a3875d9513806c5f7c697e40dfc394789d9757c2c0969d6005f326"
+    },
+    {
+      "path": "agents-library/scrum/library.schema.yaml",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "127316ce2dea6a3c6029a774b18bb92a6dd98e39d9bf7048c2d15fd143079f9d"
+    },
+    {
+      "path": "agents/scrum-gardener/context-map.json",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "e62a9b443e6a5303ef4db1d35702978cccc57447c4ba2519981a4ab4c05fb2c9"
+    },
+    {
+      "path": "agents/scrum-gardener/core.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "a508fef3ff6c891952820a0122a6ea73a757ebb74d89a9182528d74f95631fee"
+    },
+    {
+      "path": "agents/scrum-gardener/interface.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "d984d30443a757310e8718ef509535dfc73f9b168f12d8f61e0637a8d7b9240c"
+    },
+    {
+      "path": "agents/scrum-gardener/modules/intake-routes.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "3a75c2794acb4dd2aff7c39cc31c779eb6e17baabff4fd5f4052a5a4fc05bd90"
+    },
+    {
+      "path": "agents/scrum-gardener/modules/issue-intake.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "d9c7ddb76080cad1590f05dfc446bb7af43d3e8f731e483594b6510d21e57892"
+    },
+    {
+      "path": "docs/scrum/additions/backlog-curator.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "38ee39b7cfcea0582449ca577cfd8b687a266971398d95282073de68ed1c7a71"
+    },
+    {
+      "path": "docs/scrum/additions/board-standard.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "9bd0d74d81b4bf62f024c30db1c73bf7f76eea81751024ae631def56cd48f764"
+    },
+    {
+      "path": "docs/scrum/additions/meeting-coordinator.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "d234bbe24666b3cd9fff0c7e7f5cfbd7f500ec87f5ae29bdb0140609b633dd56"
+    },
+    {
+      "path": "docs/scrum/additions/product-owner.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "b96809b48bfb6f76932908552320070731420338092cd522d0c493f8d32d906a"
+    },
+    {
+      "path": "docs/scrum/process/assistants-and-skills.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "be9fa9dee04d65e4e95762e39ed908b79b08ac0c42927be442377365cffbc949"
+    },
+    {
+      "path": "docs/scrum/process/ceremonies/ceremony-definition.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "77d48eff2d81edeafd9c488f64350b9ef1d72561dca43e10489b09a73040d6ae"
+    },
+    {
+      "path": "docs/scrum/process/ceremonies/daily-scrum.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "e9703c822c467b78b35aca88b46fec6174fe2f36a44e770d4e6c1ae77a12c3b2"
+    },
+    {
+      "path": "docs/scrum/process/ceremonies/sprint-planning.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "c9c8ba1c5562282065d06c36ca6b45d3b733de9cf4647460a92cf1d7be034222"
+    },
+    {
+      "path": "docs/scrum/process/ceremonies/sprint-retrospective.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "5ed8c1ffd57d12c7598bf956cb2926f69874d22a79b88eccec2b09b89008a2cc"
+    },
+    {
+      "path": "docs/scrum/process/ceremonies/sprint-review.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "5bd05d87ab5a45df24ac1fc33f1e5d9e6c0b36c5b3855008b8d8c5e2461a9550"
+    },
+    {
+      "path": "docs/scrum/process/flow-schema.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "ba4df8020bfb29ff318697715c188b0f0e3c5cf633127c20a5352c4dbf62a3d0"
+    },
+    {
+      "path": "docs/scrum/process/flow-tree.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "05b75023eca80cf07a99d2f1e5f77f90ee2a2d32dc79d8e73eaba9964522e6b7"
+    },
+    {
+      "path": "docs/scrum/process/schemas/backlog-flow.schema.yaml",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "2c5b199544d47ce463c54213f0c9f5cb0c0701593863dfee62b05366e9fdaff9"
+    },
+    {
+      "path": "docs/scrum/sprints/entry.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "c850871ed0c18f9b3c150d99aaeb39bb5ea4189a864b7a884983ae728cc129b2"
+    },
+    {
+      "path": "docs/scrum/sprints/policy.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "a2de747d2072ff961c96d82ae23879e4a8b8cb8929fd48de1de580d39f5344b8"
+    },
+    {
+      "path": "docs/scrum/sprints/terraforming.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "271eaf6dcc8d423207ef5c47ea602b68271cd18b584ec87f3a2ca05024c468d0"
+    },
+    {
+      "path": "docs/scrum/tasks/github-board-setup.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "f8f8b0c8eed517eb9b8525ab02d125adcdee90461f3e0b887b18089641821986"
+    },
+    {
+      "path": "docs/scrum/tasks/scrum-master.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "f66ca9e929c3ebcae33a3848cad097170ae8ac6137881520f8068498f0b66dc0"
+    },
+    {
+      "path": "schemas/scrum-sprint-policy.schema.yaml",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "ff1cd3d6359a02c0c4955a6fc1115721a29ffc209262a0b5424d7236e56461bb"
+    },
+    {
+      "path": "scripts/scrum/github-board-preset.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "8df98716227a3fef5ff986ee80b4bd6ab32284e4977fd876bde694b11feb4b56"
+    },
+    {
+      "path": "scripts/scrum/github-field-preset.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "03de505887bad6cd698d414e9677e49dee704bf44fc6967fce6e8dc4d50075eb"
+    },
+    {
+      "path": "scripts/scrum/github-view-replacement.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "e51b15b931c73ece3ce952d7c1cd17a4d968b2ec70984520430118bd8b321890"
+    },
+    {
+      "path": "scripts/scrum/github-work-type-preset.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "5e15627d0548e25fd25be49ba3a20efddb46ac145e7e0da554f0fcaa0874b9e4"
+    },
+    {
+      "path": "scripts/scrum/project-iteration-contract.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "8e9197c769a294cdb02430e27bc6ffab514eefd994dd6ff1d21ed9e5f47ac954"
+    },
+    {
+      "path": "scripts/scrum/project-view-contract.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "3feb8af63133e7bb890d8d295f27775649d6646e7187198aa3fb75b672b0bddc"
+    },
+    {
+      "path": "scripts/scrum/scrum-master-runner.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "4ff15cfb67b471b55f7bae1abeaad33acefc268f2cd253267de4e963c7b74be8"
+    },
+    {
+      "path": "scripts/scrum/sprint-planning-contract.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "16fde1d1a2ba9aee2665d9aed049adcef9e71d6b1ab26e70179ad0834d3e4762"
+    },
+    {
+      "path": "scripts/scrum/sprint-planning-coordinator.cjs",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "8e798f5ee6c0f61353e3da02acf6ccef6755c59e7cf932d3bdc59a0e27a71163"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-po-backlog-hierarchy-group/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "7e005d9109f6fec1878205fff08decd07dd6a50de923f3efe93ea9dd863132ed"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-po-backlog-hierarchy-group/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "17edb842927e62f9ea89c61fbc0efae3d5292128617f708653cf946ff85ea394"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-po-backlog-item-classify/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "84b33ebf7cb5aa71d2d822418a6cb19a51e8274a471ee0580b8e1b8d41505040"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-po-backlog-item-classify/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "39b500882fd4f38a9419df30365c2b257518d4cc7f36e9a77a6115464729e9ab"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-po-backlog-prioritize/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "c0bf6b2e4386f5ed4ec6197c01f3c39e5338a19b37db769ff80b415bc11f3fcf"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-po-backlog-prioritize/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "85d48b484a5af0bfee1f21a008c7f9e66a98e81cb3cb418f6ae000a04b2d2afc"
+    },
+    {
+      "path": "skills/backlog-curator/po-backlog-status-update/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "bd2e960b7c79544005120f425a187ff8bea59dfc0259772326cb68eaae73a77c"
+    },
+    {
+      "path": "skills/backlog-curator/po-backlog-status-update/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "29fb8d73c0bd89f34ce7d4e6c89c4eb71ce6cea406e68557d41e05e891c689d7"
+    },
+    {
+      "path": "skills/flows/answer-questions-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "a4f9bd3a1a96f15d2aeac6b48f0febacef5a31d440bbffc144b0e1f0b1261a22"
+    },
+    {
+      "path": "skills/flows/break-down-stories-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "77e2c88f3ce6de13ad3bc8e638cb5fd23f967c0604875ea0bf2d53a3edaaf065"
+    },
+    {
+      "path": "skills/flows/implement-stories-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "077d8c7161879347ddcdbb9b6bb493d93007f8a7b9bcc020428794080318e5b2"
+    },
+    {
+      "path": "skills/flows/peer-review-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "6cf84d4a03f1bf8534a21fcfb62dfb153d1c73c0a9990f53fde3ea0adbaaeb4e"
+    },
+    {
+      "path": "skills/flows/prepare-meeting/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "c11a0f1694d2b2e88bef96a79ddeb1bea1c11f1f9f259cb5d600096bb0069af1"
+    },
+    {
+      "path": "skills/flows/process-meeting-notes-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "f48cc9837b0f75999cf2789eae015eded3d815761f8a2444e36a5f29a685a979"
+    },
+    {
+      "path": "skills/flows/refine-backlog-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "bace5664f2e6c3d0800cab588ab8013f684fa03651d9d520e9cdf9e5214c486b"
+    },
+    {
+      "path": "skills/flows/refine-spikes-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "83ca50d6d82536f347ceccf3e48dcdad44c426bf83148c7f0e996b045c5b6af5"
+    },
+    {
+      "path": "skills/flows/sprint-planning/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "2ba749e36eaf57bbbf6c5235784a46cc98976485e9a790f4aad1beb81e0e255a"
+    },
+    {
+      "path": "skills/flows/sprint-planning/templates.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "c1089ddad5d78bbbc1ee7a938fb6f9e43e8e9c8d94fd7de5b48d7711584d996d"
+    },
+    {
+      "path": "skills/flows/sprint-planning/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "a0107462ae51e0d847bd3555477a6c9fd8b44d68ee7876e576019d8f4dd6e7d0"
+    },
+    {
+      "path": "skills/flows/summarize-transcripts-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "362f062e9b0775f7b4b1f6cf248322ea6ac9ae33ce196f568786faa6e00fb975"
+    },
+    {
+      "path": "skills/meeting-coordinator/discovery-meeting-prepare/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "94cd75697cba7c557e5731e403e2b66011dc0c59382187fe29bdea56065ceaff"
+    },
+    {
+      "path": "skills/meeting-coordinator/discovery-meeting-prepare/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "d8cfa032d081bd1cbb45d9fda4397d77066d7cf1fec13080ff4f985760b9fb63"
+    },
+    {
+      "path": "skills/operations/scrum-master-assistant/maintain-docs/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "65b55e7d5d3d81d5805cf77137aa394a5ccc55c0cc40d4955c0da819e5d1fded"
+    },
+    {
+      "path": "skills/operations/scrum-master/facilitate-ceremony/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "fae62108704c5a127ac594d8402bb8cad0fb46efada466232e47d907b041e112"
+    },
+    {
+      "path": "skills/operations/scrum-master/summarize-blockers/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "e29e79b140ccc4381f2ce21e3f5ce58e3e95bd717ecbe23e2561456de158bbae"
+    },
+    {
+      "path": "skills/product/plan-sprint/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "374c47155d4dfd78c01a3028cbf6bb9caaef0f38f8f4b1b908cbeb4e60632d5e"
+    },
+    {
+      "path": "skills/product/plan-sprint/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "b0d1d79130e009934796acb03a1b9e30c33999cec6931c783676d18871fba77e"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-meeting-refinement-hold-scrum/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "3a63cdb45a22ddf8d29cefe83d0d86a8a862aa020e619408922fec96aab92745"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-meeting-refinement-hold-scrum/ticket.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "4ff636b4c38d5e9ada3091c783dbba7251df83d14735f817ff6b5a8a4038dd71"
+    },
+    {
+      "path": "skills/scrum/master-control/SKILL.md",
+      "owner": "@cadence-garden/agentic-scrum",
+      "sha256": "10e6f3b7a2f36adf79de821627fa3018e5e48ea6e40877114d45f9487e9d4fdd"
+    }
+  ]
+}

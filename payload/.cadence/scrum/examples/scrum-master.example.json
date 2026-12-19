@@ -1,0 +1,14 @@
+{
+  "projectId": "demo-project",
+  "recoveryMinutes": 60,
+  "refinementBatch": 5,
+  "maxActionsPerWake": 3,
+  "tracker": "fixture-board",
+  "po": "product-owner",
+  "specialists": {
+    "delivery": "fullstack-developer",
+    "review": "qa"
+  },
+  "adapter": "./fixture-adapter.cjs",
+  "stateDirectory": "./state"
+}

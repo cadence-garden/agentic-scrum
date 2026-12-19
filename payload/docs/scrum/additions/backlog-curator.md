@@ -1,0 +1,96 @@
+# Backlog Curator · Scrum addition
+
+Doc: Backlog Curator · Scrum addition · Extends: Backlog Curator (agents/backlog-curator/)
+
+This is the Scrum layer's addition to the process-neutral Backlog Curator card. It applies only when the selected profile is Scrum. Read the Core card first; nothing here overrides it. It names the Scrum Skills the Curator runs for grouping, classification, ordering and status, and the presets the Curator owns for them, so that every Scrum call reaches the right Skill and card.
+
+Backlog Curator executes every Skill below. Every write goes through Publisher ([Patterns 13 · Write through the Publisher](https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md)): the Curator composes the content and hands it over. Scrum runs manually: a run starts on the owner's request through the Gardener.
+
+## Scrum Skills the Curator runs
+
+| Case | Skill | Card | What it does | Invoked by |
+| --- | --- | --- | --- | --- |
+| Group hierarchy | [discovery-po-backlog-hierarchy-group](../../../skills/backlog-curator/discovery-po-backlog-hierarchy-group/SKILL.md) | [ticket](../../../skills/backlog-curator/discovery-po-backlog-hierarchy-group/ticket.md) | Proposes Scrum Epic/Story grouping; no tracker writes | Curator running Promote Spikes `discovery-backlog-spike-promote` step 3 (`promote-hierarchy-plan-v1`); Curator (`hierarchy-group-direct-v1`); Product Owner (`po-curation-request-v1`); manual via the Gardener |
+| Classify item | [discovery-po-backlog-item-classify](../../../skills/backlog-curator/discovery-po-backlog-item-classify/SKILL.md) | [ticket](../../../skills/backlog-curator/discovery-po-backlog-item-classify/ticket.md) | Classifies a proposed Scrum backlog item | Meeting Coordinator at Notes (`notes-classification-scrum-v1`); Product Owner (`po-curation-request-v1`); Curator (`manual-classification-v1`) |
+| Order backlog | [discovery-po-backlog-prioritize](../../../skills/backlog-curator/discovery-po-backlog-prioritize/SKILL.md) | [ticket](../../../skills/backlog-curator/discovery-po-backlog-prioritize/ticket.md) | Proposes a Scrum order under the PO's priority policy | Sprint Planning Coordinator during planning, optional and before Sprint planning commit (`plan-sprint-prioritize-v1`); Curator (`prioritize-direct-v1`); Product Owner (`po-curation-request-v1`); manual via the Gardener |
+| Status change | [po-backlog-status-update](../../../skills/backlog-curator/po-backlog-status-update/SKILL.md) | [ticket](../../../skills/backlog-curator/po-backlog-status-update/ticket.md) | Checks and applies one permitted Scrum Status transition or one `process/…` label change, with read-back. It is also the Scrum profile's routing Skill (see [Scrum routing](#scrum-routing)) | Curator running `discovery-backlog-spike-promote` (`promotion-status-v1`); Sprint Planning Coordinator (`po-status-request-v1`); Curator for a Scrum route (`scrum-route-v1`); Curator (status direct request); manual via the Gardener |
+
+The sprint fit check, Sprint backlog plan, is not here: Sprint Planning Coordinator owns it and runs it itself while it executes Sprint planning commit.
+
+## Scrum presets
+
+The Curator owns and fills the presets it sends. Incoming presets owned by other callers keep a one-line reference here.
+
+| Preset | Target · card | Instance input and expected return |
+| --- | --- | --- |
+| `hierarchy-group-direct-v1` | `discovery-po-backlog-hierarchy-group` card | Spikes or items to group. Returns the Epic/Story hierarchy plan; no tracker writes. |
+| `prioritize-direct-v1` | `discovery-po-backlog-prioritize` card | Items to rank and the PO's priority decisions. Returns the proposed Scrum order. |
+| `manual-classification-v1` | `discovery-po-backlog-item-classify` card | The Curator's own direct classification call (a manual request through the Gardener is recorded as provenance): the need or source extract, intended outcome, Scrum type policy, existing item or explicit none, finite bounds, immediate return. Returns the classification OUT; no tracker writes. |
+| Status direct request | `po-backlog-status-update` card | One item, expected and target status, authority, finite bounds, immediate return. Returns the read-back status. |
+| `scrum-route-v1` (Scrum) | `po-backlog-status-update` card | One accepted Flow return and the matching row of [Scrum routing](#scrum-routing): item, the current Status and labels read from the board, the one Status transition or `process/…` label change from the row, the Flow's acceptance as authority, finite bounds, immediate return to the Gardener request. For `process/needs-attention` (v2): the top Gardener's escalation or clear request and the card IDs it names (`question_cards[]`), checked under [Status permissions](#status-permissions). Returns the read-back Status and labels and the routing receipt. |
+| `promote-hierarchy-plan-v1` (Scrum) | `discovery-po-backlog-hierarchy-group` card | Before the promotion plan gate: the accepted Resolution, proposed children and existing hierarchy. Returns the hierarchy plan and `deliveryGraph` prerequisite edges. |
+| `promotion-status-v1` (Scrum) | `po-backlog-status-update` card | New child: add the label `process/ready-for-refinement` (its Status stays the deployment default, `Todo`); source Spike: Status `In Progress` → `Done` after every action verifies. One change per call. Returns the read-back Status and labels. |
+| `notes-classification-scrum-v1` (incoming) | `discovery-po-backlog-item-classify` card | Owned and filled by Meeting Coordinator; full preset in Meeting Coordinator · Scrum addition. |
+| `po-curation-request-v1` (incoming) | `discovery-po-backlog-hierarchy-group` / `discovery-po-backlog-item-classify` / `discovery-po-backlog-prioritize` | Owned and filled by the Product Owner; full preset in [Product Owner · Scrum addition](product-owner.md). |
+| `plan-sprint-prioritize-v1`, `po-status-request-v1` (incoming) | `discovery-po-backlog-prioritize` card; `po-backlog-status-update` card | Owned and filled by Sprint Planning Coordinator. Ranking is optional and comes before Sprint planning commit, which does no ranking itself. Sprint planning commit sets the in-sprint status of planned issues through Publisher in its step 6; `po-status-request-v1` carries any other status change backed by the Product Owner's decision. |
+
+**Ordering comment.** While running `discovery-po-backlog-prioritize` the Curator may compose one optional dependency-order comment on the Epic named in the card and hand it to Publisher. `promote-prioritize-v1` is not adopted: promotion never prioritizes as a side effect.
+
+## Promote Spikes · Scrum notes
+
+Promote Spikes `discovery-backlog-spike-promote` (skills/backlog-curator/discovery-backlog-spike-promote/) keeps only the process-neutral procedure. Scrum runs Promote Spikes as its Core Flow Promote Spikes (skills/flows/promote-spikes) with no variant file; the earlier Promote Spikes · Scrum wrapper is retired. The status Skill that Promote Spikes expects from the profile is declared here, and it is reachable because this addition loads as contextual module `scrum.backlog-curator.addition` whenever `discovery-backlog-spike-promote` runs. In Scrum, step 3 runs `discovery-po-backlog-hierarchy-group` with its card (`promote-hierarchy-plan-v1`), and both board effects (new child gets the label `process/ready-for-refinement`, source Spike Status `In Progress` → `Done`) run `po-backlog-status-update` with its card (`promotion-status-v1`).
+
+**Scrum selection for Promote Spikes.** A Spike of work type Spike at Status `In Progress` with a Resolution the Product Owner accepted, without `process/needs-attention`, in board order; or a Spike the owner names ("run on ITEM-41"), which still passes the same checks. The claim is the run's checkpoint; the Status is already `In Progress` and is not rewritten. If `process/needs-attention` is not bound in the deployment, or the Status field has no `In Progress`/`Done` option, the pass stops with `blocked: <label or status> unbound` and writes nothing. This is Scrum's declaration under the Core profile selection binding (Core 0.2.11 or later) of Promote Spikes: `Spike Promotion / Ready` and `/ Done` are only the process-neutral default. Scrum runs Promote Spikes as its Core Flow, so the declaration lives in this addition instead of a variant file.
+
+### Scrum behavior
+
+Set the source Spike's Status to **Done** after verifying the accepted Resolution’s actions. Read back each linked child, document and directed relationship. A new backlog child gets the label `process/ready-for-refinement`. An explicitly empty list can complete. Unfinished actions retain their checkpoints.
+
+Catalog entry **Promote reviewed Spike findings**, v2.
+
+| Step | Actor | Result |
+| --- | --- | --- |
+| Read findings and existing linked work | Backlog Curator | Current source context and existing-item map |
+| Plan foundation work and delivery dependencies | Backlog Curator (`discovery-po-backlog-hierarchy-group`) | Concrete plan with proposed hierarchy, source links and known dependencies |
+| Review the concrete plan | Human reviewer | Approved scoped plan or requested revisions |
+| Create or update the approved work | Backlog Curator through Publisher | Verified references and applied actions |
+| Verify the handoff and resolve the Spike | Backlog Curator (`po-backlog-status-update`) | Source Spike resolution and linked delivery handoff |
+
+The Actor column names the current owner (Backlog Curator, under Product Owner as participant for planning approved work and verifying relationships) in place of the retired owner name in the moved table.
+
+## Scrum routing
+
+Scrum runs on a classic Scrum board: a Scrum Flow variant selects by the profile's `process/…` labels (declared in [agile-scrum.yaml](../../../.cadence/profiles/agile-scrum.yaml) `tags.catalog`), the project Status field and the Sprint iteration. Cadence framework stages (the Project "Flow" field, values like `Delivery / Ready`) are never required, read or written in Scrum. Core Flows leave the next move to "the selected profile's routing Flow or Skill" (Break Down Stories, Technical Breakdown `delivery-technical-breakdown`, Refine Spikes, Spike refinement `discovery-backlog-spike-refinement` and Answer Questions `discovery-backlog-questions-resolve`). Core's neutral router contract, Route Issues, has no definition yet. In Scrum the routing Skill is [po-backlog-status-update](../../../skills/backlog-curator/po-backlog-status-update/SKILL.md), run by the Curator with preset `scrum-route-v1`, and the table below is the routing rule.
+
+**When it runs.** After a Scrum Flow variant accepts a return, as the next step of the same manual request through the Gardener; for `process/needs-attention` in v2, on the top Gardener's escalation or clear request (see [Status permissions](#status-permissions)). The Flow that produced the return never starts it and never writes the change itself. One row, one item, one Status transition or one label change per call (a row with two changes is two calls, in the order given); each change is checked against the permission matrix and read back. A row whose route is None makes no Skill call; for a return that lists `question_cards[]` the Curator still records the routing receipt (item, checkpoint, `question_cards[]`) with no write. A label outside the declared set, an unbound Status or a denied move leaves the item where it is and reports the gap; a move is never simulated.
+
+| After (Flow · Scrum) | Accepted result | Route | Next |
+| --- | --- | --- | --- |
+| [Refine Backlog · Scrum](../../../skills/flows/refine-backlog-scrum/SKILL.md) | Refined, no open questions | Remove `process/ready-for-refinement`, then add `process/ready-for-planning` | Sprint planning (Plan Sprint · Scrum) selects it by `process/ready-for-planning` |
+| Refine Backlog · Scrum | Held: the Refinement Coordinator filed each question still open at the hold as a question card (Core question cards for open questions); the return lists `items[].question_cards[]` | None: no label; the routing receipt records the IDs on `question_cards[]`; `process/ready-for-refinement` stays | The run resumes once from its checkpoint when every waited card has an answer; a card the top Gardener escalates to the person reaches [Answer Questions · Scrum](../../../skills/flows/answer-questions-scrum/SKILL.md) |
+| [Break Down Stories · Scrum](../../../skills/flows/break-down-stories-scrum/SKILL.md) | One linked `Dev:` task read back | None; the Story stays in the current Sprint at Status `Sprint Backlog` | [Implement Stories · Scrum](../../../skills/flows/implement-stories-scrum/SKILL.md) selects it by its linked `Dev:` task on a later request |
+| Break Down Stories · Scrum | Breakdown held for a question beyond Senior Developer's authority: it filed question cards (Core question cards for open questions); the accepted return lists `question_cards[]`; no questions comment is written | None: no label; the routing receipt records the IDs on `question_cards[]` with the Story and the breakdown checkpoint | The held breakdown resumes once from its checkpoint when every waited card has an answer, without reselection; a card escalated to the person reaches Answer Questions · Scrum |
+| [Refine Spikes · Scrum](../../../skills/flows/refine-spikes-scrum/SKILL.md) | Investigation evidence returned with open decision questions, filed as question cards; the return lists `question_cards[]` | None: no label; the routing receipt records the IDs on `question_cards[]`; Status stays `In Progress` | A card escalated to the person reaches Answer Questions · Scrum |
+| Refine Spikes · Scrum | A Resolution the Product Owner accepted | None; the Spike stays `In Progress` with the accepted Resolution recorded | Promote Spikes through this addition; its `promotion-status-v1` sets the Spike `Done` |
+| Answer Questions · Scrum, v2 | A person answer to an escalated question card | Hand each person answer to the top Gardener that escalated the card; it records the answer and sends it down the chain (the Gardener card callback). The label is cleared through this route on the top Gardener's clear request once no linked card is open (answered, returned unexecuted or closed unanswered), and read back | The asker resumes its held step once from the card's checkpoint; no reselection |
+| Answer Questions · Scrum, v1 (deprecated) | An item whose label came from a v1 receipt, answered on the v1 path (answers comment read back); any origin | Remove `process/needs-attention`, the v1 receipt as authority (see [Status permissions](#status-permissions)) | The originating Flow selects the issue again by its own label or Status: Refine Backlog · Scrum by `process/ready-for-refinement` (its saved checkpoint resumes; the "already started" skip rule does not apply), Break Down Stories · Scrum by the current Sprint (held breakdown resumes), Refine Spikes · Scrum by `In Progress` (an answer never replaces an accepted Resolution), sprint planning by `process/ready-for-planning` |
+| [Process Meeting Notes · Scrum](../../../skills/flows/process-meeting-notes-scrum/SKILL.md) | Every required approved action verified with its return link | Notes item Status `In Progress` → `Done` | None |
+
+An item whose origin is unknown is not routed; it is reported to the owner with its answers.
+
+**Question cards travel with the route, not in a comment.** In v2 a routing call on `process/needs-attention` carries only the card IDs (`question_cards[]`, the Core question card reference shape) and the top Gardener's request. Each card already holds its question, area, `sources_checked`, origin session and checkpoint; level and state are read from the card at check time. The receipt never stores question text, level or area, and Answer Questions · Scrum reads the cards by the IDs on the receipt. The label stays a rendering of open cards; it is never the question store.
+
+v1 (deprecated; v1 and v2 never mix on one item). No row adds the label on a Flow return any more, so no new v1 receipt is written: a call carrying `open_questions` returns `invalid_input:question_cards`. Receipts written earlier with `open_questions` stay readable by the v1 Answer Questions path until the release that retires v1, when core refuses v1 input (`discovery-backlog-questions-resolve` `questions`); that path reads them from the receipt, never from a comment.
+
+## Status permissions
+
+Scrum's own permission overlay for Backlog Curator, read together with the Scrum core role permission matrix ([agent-status-permissions.md](cadence-resource:@cadence-garden/scrum-core:docs/scrum/process/agent-status-permissions.md)). That matrix covers Status transitions only and leaves additions to the composing process; it is not edited here. This section loads with the addition (`scrum.backlog-curator.addition`) and is enforced before any write:
+
+1. **Gate label** (Scrum routing by question card IDs). Before [po-backlog-status-update](../../../skills/backlog-curator/po-backlog-status-update/SKILL.md) adds or removes `process/needs-attention`, check the row below (its step 3). A change the row does not permit returns `denied`; nothing is written.
+
+| Role · route | Label | Permission |
+| --- | --- | --- |
+| Backlog Curator via `scrum-route-v1` | `process/needs-attention` | May add it only on the top Gardener's escalation request with mark `process/needs-attention` for a linked open card; may remove it only on the top Gardener's clear request when no linked card is open |
+
+The check reads the request, not the card's `human_escalation`: the top Gardener records that only after this write reads back (the Gardener card callback), so a valid request is accepted although the card has none yet. The route is the Scrum execution of the top Gardener's Publisher mark request: in Scrum `bindings.attention_mark` is the label `process/needs-attention` written through this route, so one escalation is one label write with one Publisher receipt and one readback, and there is no second write path. The human mark is the top Gardener's alone (question escalation card, the Gardener attention authority). Scrum's attention binding is label-only (`bindings.attention_mark` as `{tracker, values}` with a red value only; a missing mark or failed readback is recorded as a gap on the card), so the label marks red only: a yellow card sets no label (the Gardener reports `no-yellow-mark` and sends no request); its yellow answer goes down as usual and the person is told in the active chat. Denied: no escalation request for a linked open card, a yellow card, and a change Backlog Curator asks for on its own. One v1 exception remains until the release that retires v1: an item whose label came from a v1 receipt has no card to clear, so the v1 Answer Questions row may remove it after the answered v1 return, with that receipt as authority. Core never removes a gate label that is also the attention mark (`discovery-backlog-questions-resolve` `label` mode), and in Scrum `process/needs-attention` is both. The core primitive `validate_status_transition` reads only the core schema, so this row is checked by the Skill's local check, not by that primitive.
+

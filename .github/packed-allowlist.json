@@ -1,0 +1,62 @@
+{
+  "note": "Exact strings exempt from the packed leak class (scripts/packed-leak-check.cjs), per packed file, with the exact number of occurrences. Add only reviewed, exact strings.",
+  "files": {
+    "payload/docs/scrum/additions/backlog-curator.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/docs/scrum/additions/meeting-coordinator.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/docs/scrum/additions/product-owner.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/docs/scrum/process/assistants-and-skills.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/backlog-curator/discovery-po-backlog-hierarchy-group/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/backlog-curator/discovery-po-backlog-prioritize/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/backlog-curator/po-backlog-status-update/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/backlog-curator/po-backlog-status-update/ticket.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/answer-questions-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/break-down-stories-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/implement-stories-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/peer-review-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/prepare-meeting/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/process-meeting-notes-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/refine-backlog-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/refine-spikes-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/flows/summarize-transcripts-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/meeting-coordinator/discovery-meeting-prepare/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    },
+    "payload/skills/refinement-coordinator/discovery-meeting-refinement-hold-scrum/SKILL.md": {
+      "https://github.com/ufleming/cadence-patterns/blob/main/patterns/13-write-through-the-publisher.md": 1
+    }
+  }
+}

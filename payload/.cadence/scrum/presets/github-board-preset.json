@@ -1,0 +1,347 @@
+{
+  "id": "github-board",
+  "version": 2,
+  "views": [
+    {
+      "key": "bugs",
+      "name": "Bugs",
+      "filter": "is:open $type.bug",
+      "layout": "table",
+      "visibleFields": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    },
+    {
+      "key": "backlog",
+      "name": "Backlog",
+      "filter": "(is:open OR (sprint:@current OR sprint:@previous)) -$type.epic",
+      "layout": "table",
+      "visibleFields": [
+        "Work type",
+        "Title",
+        "Repository",
+        "Status",
+        "Labels",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Status",
+        "Labels",
+        "Linked pull requests",
+        "Repository",
+        "Sub-issues progress",
+        "Work type"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    },
+    {
+      "key": "spikes",
+      "name": "Spikes",
+      "filter": "$type.spike",
+      "layout": "table",
+      "visibleFields": [
+        "Title",
+        "Repository",
+        "Status",
+        "SP",
+        "Labels",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Status",
+        "Labels",
+        "Linked pull requests",
+        "Repository",
+        "Sub-issues progress",
+        "SP"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    },
+    {
+      "key": "approved-spikes",
+      "name": "Approved spikes",
+      "filter": "$type.spike $status.inProgress",
+      "layout": "table",
+      "visibleFields": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    },
+    {
+      "key": "epics",
+      "name": "Epics",
+      "filter": "$type.epic",
+      "layout": "table",
+      "visibleFields": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    },
+    {
+      "key": "refinement",
+      "name": "Refinement",
+      "filter": "label:process/ready-for-refinement",
+      "layout": "table",
+      "visibleFields": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    },
+    {
+      "key": "planning",
+      "name": "Planning",
+      "filter": "label:process/ready-for-planning",
+      "layout": "table",
+      "visibleFields": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    },
+    {
+      "key": "needs-attention",
+      "name": "Needs attention",
+      "filter": "label:process/needs-attention",
+      "layout": "table",
+      "visibleFields": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "fieldOrder": [
+        "Title",
+        "Assignees",
+        "Status",
+        "Linked pull requests",
+        "Sub-issues progress"
+      ],
+      "presentation": {
+        "groupByFields": [],
+        "verticalGroupByFields": [],
+        "sortByFields": []
+      }
+    }
+  ],
+  "sprintPolicy": {
+    "durationDays": 14,
+    "startDay": 2,
+    "anchor": "most-recent-start-day",
+    "preserveExisting": true
+  },
+  "backlogPresentation": [
+    "current",
+    "previous",
+    "unassigned"
+  ],
+  "selection": {
+    "kind": "approved-board-snapshot",
+    "sha256": "0f613d34e4d18d4e3e3a8134c2b2ae73fdee75de012edb78a3494090ad2f51d1"
+  },
+  "fields": [
+    {
+      "name": "Title",
+      "dataType": "TITLE"
+    },
+    {
+      "name": "Assignees",
+      "dataType": "ASSIGNEES"
+    },
+    {
+      "name": "Status",
+      "dataType": "SINGLE_SELECT",
+      "options": [
+        {
+          "name": "Todo",
+          "color": "GRAY",
+          "description": ""
+        },
+        {
+          "name": "Sprint Backlog",
+          "color": "GREEN",
+          "description": ""
+        },
+        {
+          "name": "In Progress",
+          "color": "BLUE",
+          "description": ""
+        },
+        {
+          "name": "PR",
+          "color": "GRAY",
+          "description": ""
+        },
+        {
+          "name": "Ready for QA",
+          "color": "YELLOW",
+          "description": ""
+        },
+        {
+          "name": "QA",
+          "color": "ORANGE",
+          "description": ""
+        },
+        {
+          "name": "Returned",
+          "color": "RED",
+          "description": ""
+        },
+        {
+          "name": "Done",
+          "color": "GREEN",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Labels",
+      "dataType": "LABELS"
+    },
+    {
+      "name": "Linked pull requests",
+      "dataType": "LINKED_PULL_REQUESTS"
+    },
+    {
+      "name": "Milestone",
+      "dataType": "MILESTONE"
+    },
+    {
+      "name": "Repository",
+      "dataType": "REPOSITORY"
+    },
+    {
+      "name": "Reviewers",
+      "dataType": "REVIEWERS"
+    },
+    {
+      "name": "Parent issue",
+      "dataType": "PARENT_ISSUE"
+    },
+    {
+      "name": "Sub-issues progress",
+      "dataType": "SUB_ISSUES_PROGRESS"
+    },
+    {
+      "name": "Created",
+      "dataType": "CREATED"
+    },
+    {
+      "name": "Updated",
+      "dataType": "UPDATED"
+    },
+    {
+      "name": "Closed",
+      "dataType": "CLOSED"
+    },
+    {
+      "name": "Work type",
+      "dataType": "SINGLE_SELECT",
+      "presetRef": "github-work-type-preset.json"
+    },
+    {
+      "name": "SP",
+      "dataType": "NUMBER"
+    },
+    {
+      "name": "Sprint",
+      "dataType": "ITERATION"
+    }
+  ],
+  "unobservedControls": [
+    "column widths and row heights",
+    "collapsed groups and group order",
+    "unassigned-last position",
+    "slices",
+    "workflows and charts",
+    "private unsaved settings",
+    "tab-position property beyond returned connection order/number"
+  ]
+}

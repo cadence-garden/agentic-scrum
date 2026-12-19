@@ -1,0 +1,522 @@
+# Agile-Scrum — Tracker Project Profile (provider-agnostic)
+# Product Lifecycle Organization (PLO) aligned configuration
+# Version: 1.1.0
+
+profile:
+  id: agile-scrum
+  name: Agile-Scrum
+  version: "1.1.0"
+  description: >
+    Scrum-oriented tracker setup mapped to PLO agents and workflows.
+    Supports discovery/research, product backlog (spikes/epics/stories),
+    sprint delivery, QA gate, and release tracking.
+    Provider bindings live in .cadence/deployments/*.yaml
+  plco_compatible: true
+
+workspace:
+  name: Product Lifecycle
+  description: AI-driven Product Lifecycle Organization workspace
+
+folders:
+  - id: discovery
+    name: Discovery & Research
+    purpose: Meeting intake, research queue, and research artifacts
+    lists:
+      - id: meeting-inputs
+        name: Meeting Inputs
+        purpose: Raw meeting notes and transcripts awaiting research triage
+        default_type_label: document
+      - id: research-queue
+        name: Research Queue
+        purpose: Active and completed research work from Researcher agent
+        default_type_label: research
+      - id: research-archive
+        name: Research Archive
+        purpose: Completed research reports for reference
+        default_type_label: document
+
+  - id: product-backlog
+    name: Product Backlog
+    purpose: PO-managed backlog — spikes, epics, stories, deferred items
+    lists:
+      - id: spikes
+        name: Spikes
+        purpose: Time-boxed investigations from Spike Producer
+        default_type_label: spike
+      - id: epics
+        name: Epics
+        purpose: Validated multi-story outcomes from PO Assistant
+        default_type_label: epic
+      - id: milestones
+        name: Milestones
+        purpose: PLO product evolution stages (Stage 0, 0.5, 1, 2, 3); groups spikes/epics/stories
+        default_type_label: milestone
+      - id: stories
+        name: Stories
+        purpose: Refined user stories ready for sprint planning
+        default_type_label: user_story
+      - id: icebox
+        name: Icebox
+        purpose: Deferred or low-priority items; rejected ideas with audit trail
+        default_type_label: user_story
+
+  - id: delivery
+    name: Delivery
+    purpose: Sprint execution and active development
+    lists:
+      - id: sprint-backlog
+        name: Sprint Backlog
+        purpose: Current sprint committed work (stories and tasks)
+        default_type_label: user_story
+      - id: sprint-tasks
+        name: Sprint Tasks
+        purpose: Implementation tasks decomposed from stories
+        default_type_label: task
+
+  - id: quality
+    name: Quality Assurance
+    purpose: QA workflow from implementation-to-qa
+    lists:
+      - id: qa-queue
+        name: QA Queue
+        purpose: Items ready for or in testing
+        default_type_label: user_story
+      - id: defects
+        name: Defects
+        purpose: Bugs found during QA or production
+        default_type_label: bug
+
+  - id: releases
+    name: Releases & Operations
+    purpose: Release tracking and operational items
+    lists:
+      - id: releases
+        name: Releases
+        purpose: Release candidates and shipped versions
+        default_type_label: release
+      - id: ops
+        name: Operations
+        purpose: Scrum Master and documentation follow-ups
+        default_type_label: task
+
+task_types:
+  - id: research
+    name: Research
+    plco_class: research_artifact
+    used_in_lists: [research-queue]
+    description: Market, competitor, or technical research from Researcher
+
+  - id: document
+    name: Document
+    plco_class: artifact_container
+    used_in_lists: [meeting-inputs, research-archive]
+    description: Meeting notes, transcripts, research report storage
+
+  - id: spike
+    name: Spike
+    plco_class: spike
+    used_in_lists: [spikes]
+    description: Time-boxed investigation per Spike Producer template
+
+  - id: epic
+    name: Epic
+    plco_class: epic
+    used_in_lists: [epics]
+    description: Validated bet spanning multiple stories
+
+  - id: user_story
+    name: User Story
+    plco_class: story
+    used_in_lists: [stories, icebox, sprint-backlog, qa-queue]
+    description: Deliverable increment with acceptance criteria
+
+  - id: task
+    name: Task
+    plco_class: task
+    used_in_lists: [sprint-tasks, ops]
+    description: Implementation or operational work unit
+
+  - id: bug
+    name: Bug
+    plco_class: defect
+    used_in_lists: [defects]
+    description: Defect requiring fix and regression
+
+  - id: release
+    name: Release
+    plco_class: release
+    used_in_lists: [releases]
+    description: Release package for qa-to-release workflow
+
+custom_fields:
+  shared:
+    - name: PLO Agent Source
+      type: drop_down
+      scope: all_lists
+      options: [Researcher, PO Assistant, Spike Producer, Architect, Solution Designer, Implementation Planner, QA Assistant, Release Manager, Manual]
+
+    - name: PLO Workflow
+      type: drop_down
+      scope: all_lists
+      options:
+        - meeting-to-research
+        - research-to-spikes
+        - spikes-to-epics
+        - epics-to-stories
+        - stories-to-tasks
+        - implementation-to-qa
+        - qa-to-release
+
+    - name: Confidence
+      type: drop_down
+      scope: [research-queue, spikes, epics, stories, icebox]
+      options: [High, Medium, Low]
+
+    - name: Business Value
+      type: drop_down
+      scope: [spikes, epics, stories, sprint-backlog]
+      options: [Critical, High, Medium, Low, None]
+
+    - name: Risk Level
+      type: drop_down
+      scope: [research-queue, spikes, epics, stories]
+      options: [High, Medium, Low]
+
+    - name: Artifact Link
+      type: url
+      scope: all_lists
+
+    - name: ROI Summary
+      type: short_text
+      scope: [spikes, epics]
+
+  research:
+    - name: Research Type
+      type: drop_down
+      scope: [research-queue, research-archive]
+      options: [Market, Competitor, Technical, Mixed]
+
+    - name: Research Brief
+      type: text
+      scope: [research-queue]
+
+    - name: Handoff to PO
+      type: checkbox
+      scope: [research-queue, research-archive]
+
+  spike:
+    - name: Initiated By
+      type: short_text
+      scope: [spikes]
+
+    - name: Expected Value
+      type: text
+      scope: [spikes]
+
+    - name: Time Box
+      type: short_text
+      scope: [spikes]
+
+    - name: Spike Outcome
+      type: drop_down
+      scope: [spikes]
+      options: [Pending, Reasonable, Needs Review, Reject]
+
+    - name: Open Questions
+      type: text
+      scope: [spikes]
+
+    - name: Suggested Next Step
+      type: text
+      scope: [spikes]
+
+  product:
+    - name: PO Recommendation
+      type: drop_down
+      scope: [spikes, epics, stories, icebox]
+      options: [Spike, Epic, Story, Reject, Defer]
+
+    - name: Priority Rank
+      type: number
+      scope: [spikes, epics, stories, sprint-backlog]
+
+    - name: Epic Link
+      type: tasks
+      scope: [stories, sprint-backlog, qa-queue]
+
+    - name: Source Spike
+      type: tasks
+      scope: [epics, stories]
+
+  delivery:
+    - name: Story Points
+      type: number
+      scope: [stories, sprint-backlog]
+
+    - name: Sprint
+      type: short_text
+      scope: [sprint-backlog, sprint-tasks]
+
+    - name: Definition of Done Met
+      type: checkbox
+      scope: [sprint-backlog, qa-queue]
+
+  qa:
+    - name: QA Status
+      type: drop_down
+      scope: [qa-queue, defects]
+      options: [Not Started, In Testing, Failed, Passed, Signed Off]
+
+    - name: Regression Required
+      type: checkbox
+      scope: [qa-queue, defects]
+
+  release:
+    - name: Release Version
+      type: short_text
+      scope: [releases]
+
+    - name: Release Date
+      type: date
+      scope: [releases]
+
+    - name: Release Readiness
+      type: drop_down
+      scope: [releases]
+      options: [Planning, Ready, Shipped, Rolled Back]
+
+statuses:
+  meeting-inputs:
+    - { name: New, type: open }
+    - { name: "Needs Refinement", type: custom }
+    - { name: Triaged, type: custom }
+    - { name: Sent to Research, type: custom }
+    - { name: Closed, type: closed }
+
+  research-queue:
+    - { name: Backlog, type: open }
+    - { name: In Research, type: custom }
+    - { name: Review, type: custom }
+    - { name: Handed to PO, type: custom }
+    - { name: Complete, type: done }
+    - { name: Cancelled, type: closed }
+
+  research-archive:
+    - { name: Archived, type: done }
+
+  spikes:
+    - { name: Proposed, type: open }
+    - { name: PO Approved, type: custom }
+    - { name: In Progress, type: custom }
+    - { name: "Outcome — Reasonable", type: custom }
+    - { name: "Outcome — Needs Review", type: custom }
+    - { name: "Outcome — Reject", type: custom }
+    - { name: Done, type: done }
+
+  epics:
+    - { name: Idea, type: open }
+    - { name: Validated, type: custom }
+    - { name: Refined, type: custom }
+    - { name: In Progress, type: custom }
+    - { name: Done, type: done }
+    - { name: Archived, type: closed }
+
+  stories:
+    - { name: Backlog, type: open }
+    - { name: Ready, type: custom }
+    - { name: In Sprint, type: custom }
+    - { name: Done, type: done }
+
+  icebox:
+    - { name: Deferred, type: open }
+    - { name: Rejected, type: closed }
+
+  sprint-backlog:
+    - { name: To Do, type: open }
+    - { name: In Development, type: custom }
+    - { name: In Review, type: custom }
+    - { name: Done, type: done }
+
+  sprint-tasks:
+    - { name: To Do, type: open }
+    - { name: In Progress, type: custom }
+    - { name: Blocked, type: custom }
+    - { name: Done, type: done }
+
+  qa-queue:
+    - { name: Ready for QA, type: open }
+    - { name: Testing, type: custom }
+    - { name: Failed, type: custom }
+    - { name: Passed, type: custom }
+    - { name: Signed Off, type: done }
+
+  defects:
+    - { name: New, type: open }
+    - { name: Confirmed, type: custom }
+    - { name: In Fix, type: custom }
+    - { name: Retest, type: custom }
+    - { name: Closed, type: done }
+
+  releases:
+    - { name: Planning, type: open }
+    - { name: Staging, type: custom }
+    - { name: Ready to Ship, type: custom }
+    - { name: Shipped, type: done }
+    - { name: Rolled Back, type: closed }
+
+  ops:
+    - { name: Open, type: open }
+    - { name: In Progress, type: custom }
+    - { name: Done, type: done }
+
+tags:
+  # Provider label taxonomy is deployment-owned — see deployment `labels.allowed`
+  # and `labels.forbidden_prefixes`. The profile defines only the abstract
+  # intake marker and process gates every deployment must bind:
+  catalog:
+    - area/meeting-notes         # document category: meeting notes
+    - area/spec                  # document category: specifications
+    - process/needs-attention    # gate: awaiting human attention
+    - process/ready-for-refinement
+    - process/ready-for-planning
+    - process/ready-for-dev
+
+views:
+  - name: PO Prioritization Board
+    type: board
+    list: stories
+    group_by: status
+    sort: Priority Rank
+
+  - name: Spike Outcomes
+    type: board
+    list: spikes
+    group_by: Spike Outcome
+
+  - name: Research Pipeline
+    type: list
+    folder: discovery
+
+  - name: Sprint Board
+    type: board
+    list: sprint-backlog
+    group_by: status
+
+  - name: QA Gate
+    type: board
+    list: qa-queue
+    group_by: QA Status
+
+  - name: Epic Timeline
+    type: timeline
+    list: epics
+
+  - name: Release Calendar
+    type: calendar
+    list: releases
+    date_field: Release Date
+
+agent_mappings:
+  Researcher:
+    primary_lists: [meeting-inputs, research-queue, research-archive]
+    task_types: [research, document]
+    sets_fields: [PLO Agent Source, Research Type, Research Brief, Confidence, Risk Level, Handoff to PO, Artifact Link]
+
+  PO Assistant:
+    primary_lists: [spikes, epics, stories, icebox]
+    task_types: [spike, epic, user_story]
+    sets_fields: [PO Recommendation, Business Value, Priority Rank, Confidence]
+
+  Spike Producer:
+    primary_lists: [spikes]
+    task_types: [spike]
+    sets_fields: [Initiated By, Expected Value, Time Box, Open Questions, Suggested Next Step, ROI Summary, PLO Agent Source]
+    initial_status: Proposed
+
+  QA Assistant:
+    primary_lists: [qa-queue, defects]
+    sets_fields: [QA Status, Regression Required, Definition of Done Met]
+
+  Release Manager:
+    primary_lists: [releases]
+    task_types: [release]
+    sets_fields: [Release Version, Release Date, Release Readiness]
+
+workflow_mappings:
+  meeting-to-research:
+    entry_list: meeting-inputs
+    exit_list: research-queue
+    exit_status: Handed to PO
+
+  research-to-spikes:
+    entry_list: research-queue
+    exit_list: spikes
+    exit_status: PO Approved
+
+  spikes-to-epics:
+    entry_list: spikes
+    entry_status: "Outcome — Reasonable"
+    exit_list: epics
+    exit_status: Validated
+
+  epics-to-stories:
+    entry_list: epics
+    entry_status: Refined
+    exit_list: stories
+    exit_status: Ready
+
+  stories-to-tasks:
+    entry_list: stories
+    exit_list: sprint-backlog
+
+  implementation-to-qa:
+    entry_list: sprint-backlog
+    entry_status: Done
+    exit_list: qa-queue
+    exit_status: Ready for QA
+
+  qa-to-release:
+    entry_list: qa-queue
+    exit_status: Signed Off
+    exit_list: releases
+
+description_templates:
+  spike_producer_standard: |
+    # Spike: {{title}}
+
+    Initiated By:
+    {{field:Initiated By}}
+
+    The Idea:
+    {{description}}
+
+    Makes Sense As:
+    Spike
+
+    Taken As:
+    {{field:Spike Outcome}}
+
+    Expected Value:
+    {{field:Expected Value}}
+
+    ROI:
+    {{field:ROI Summary}}
+
+    Open Questions:
+    {{field:Open Questions}}
+
+    Suggested Next Step:
+    {{field:Suggested Next Step}}
+
+validation:
+  required_lists: 12
+  required_task_types: 8
+  test_scenarios:
+    - name: Research handoff
+      steps: Create Document in Meeting Inputs, Research in Research Queue, status Handed to PO
+    - name: Spike lifecycle
+      steps: Create Spike, PO Approved, In Progress, Outcome Reasonable
+    - name: Backlog traceability
+      steps: Epic linked to Story via Epic Link field
+    - name: Delivery to QA
+      steps: Sprint Backlog Done to QA Queue Ready for QA

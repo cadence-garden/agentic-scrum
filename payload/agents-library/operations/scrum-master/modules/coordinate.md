@@ -1,0 +1,7 @@
+# Event admission and handoff
+
+Planning the upcoming iteration belongs to the Product Owner (`plan-sprint-scrum`); the Scrum Master reads the upcoming slot but never plans it.
+
+Read authoritative iteration identities and scoped tracker items on each event. The default permits one active and one upcoming iteration. A project may bind multiple named lines in its trusted configuration. Each line has one current slot and one successor slot. Verify every tracker ID belongs to exactly one declared slot, and address each proposal to its own line and successor. Resolve a missing slot by asking the PO planning flow to propose it. Overlap or duplicate slots stop dependent actions. Keep existing Epic parents and sprint commitments. Invoke the PO for priority confirmation before applying a changed order. A valid decision must bind to the current proposal revision. Delegate at most five eligible refinement items per batch, observing human review gates. Route eligible active work to the configured specialist and record returned receipts. An event or recovery wake never authorizes spending, a new resource grant or an unconfirmed planning mutation.
+
+Checkpoint before each external call; require idempotent dispatch and readback by the same operation key after interruption. An unavailable binding, plan limit or ambiguous receipt leaves a resumable checkpoint. Preserve actual quota evidence and avoid guessing reset times. Do not mark a child complete from an accepted assignment.

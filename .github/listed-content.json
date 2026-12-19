@@ -1,0 +1,32 @@
+{
+  "roots": [
+    ".gitattributes",
+    ".github/dependabot.yml",
+    ".github/identity.json",
+    ".github/listed-content.json",
+    ".github/packed-allowlist.json",
+    ".github/workflows/ci.yml",
+    ".github/workflows/publish.yml",
+    ".gitignore",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "bin/",
+    "index.cjs",
+    "migration-map.json",
+    "migration-map.rollback.json",
+    "package-manifest.json",
+    "package.json",
+    "payload/",
+    "scripts/",
+    "tests/*",
+    "tests/smoke/"
+  ],
+  "packages": [
+    "agentic-scrum",
+    "assistant-base",
+    "gardener",
+    "scrum-core"
+  ]
+}

@@ -1,0 +1,31 @@
+# Scrum sprint-layer settings of the Product Owner (Product Owner · Scrum addition).
+# Extends the Product Owner (Scrum Core, agents/product-owner/) through the Scrum addition
+# docs/scrum/additions/product-owner.md. The Product Owner owns planning in Scrum: it forms the
+# candidates and sends the Sprint planning commit card (preset po-plan-sprint-direct-v1) to
+# Sprint Planning Coordinator, which plans, gets the Product Owner's product decision and the
+# operator's one yes, and has Publisher write. Until the coordinator's role is registered, the
+# Product Owner performs its steps.
+# Copy to the project as .cadence/roles/product-owner/sprint.yaml and fill every null.
+# Writes go through Publisher; nothing here grants a direct write.
+role: product-owner
+profile: Scrum
+addition: cadence-resource:@cadence-garden/agentic-scrum:docs/scrum/additions/product-owner.md
+process_policy: cadence-resource:@cadence-garden/agentic-scrum:docs/scrum/sprints/policy.md
+sprint_planning:
+  # Saved board view the Product Owner reads the candidates from (top of the view first).
+  backlog_view: null
+  # Label that marks an item as refined and ready for planning.
+  ready_label: process/ready-for-planning
+  velocity:
+    # Where the team velocity is read from (for example a board field or a velocity report).
+    source: null
+    # Number of past sprints averaged into the planning velocity.
+    window: 5
+  # Default assignee of planned items; null keeps the item's own assignee.
+  assignee: null
+  # The Product Owner's product decision and one operator confirmation before any board write.
+  confirmation: required
+launch:
+  # Scrum runs manually: no start-system caller, no schedule.
+  mode: manual
+  via: Gardener

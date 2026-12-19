@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "package": "@cadence-garden/agentic-scrum",
+  "from": ">=2.0.0 <3.0.0",
+  "to": "1.x",
+  "entries": [
+    {
+      "old": "plan-sprint-scrum",
+      "new": "delivery-sprint-planning-commit",
+      "kind": "flow",
+      "removed": false,
+      "selection": "The named Sprint, or the next Sprint in the Sprint field when none is named",
+      "prerequisites": [],
+      "note": "Rollback of the SC-13 rename."
+    }
+  ]
+}

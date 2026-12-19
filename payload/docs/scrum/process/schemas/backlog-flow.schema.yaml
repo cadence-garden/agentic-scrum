@@ -1,0 +1,726 @@
+# Legacy notation: plco-* labels here are historical; deployment labels.allowed governs.
+# See docs/process/deployment-bindings.md in @cadence-garden/assistant-base.
+# Backlog issue flow schema
+# Machine-readable graph: nodes, transitions, branches, exceptions
+# Human view: ../flow-schema.md
+# Version: 1.0.0
+
+schema:
+  id: backlog-flow
+  version: "1.0.0"
+  parent_doc: ../flow-schema.md
+  status_source: ../status-workflow.md
+
+product_phases:
+  - id: ideation
+    name: Ideation
+    exit_signal: meeting_script_or_research_brief
+  - id: discovery
+    name: Discovery
+    exit_signal: story_ready_for_dev
+  - id: delivery
+    name: Delivery
+    exit_signal: pr_merged_ready_for_qa
+  - id: validation
+    name: Validation
+    exit_signal: story_complete_or_validated
+
+work_item_types:
+  - id: meeting_notes
+    tracker_location: meeting_inputs
+    type_label: type/chore
+    labels: [meeting-notes]
+  - id: spike
+    tracker_location: spikes
+    type_label: type/spike
+    labels: [plco-spike]
+  - id: epic
+    tracker_location: epics
+    type_label: type/epic
+    labels: [plco-epic]
+  - id: user_story
+    tracker_location: epics_subtask
+    type_label: type/feature
+    labels: [plco-story]
+  - id: bug
+    tracker_location: defects
+    type_label: type/bug
+    labels: [plco-bug]
+  - id: subtask
+    parent: user_story
+    type_label: type/chore
+  - id: research_task
+    tracker_location: meeting_inputs_or_research
+    type_label: type/chore
+
+statuses:
+  terminal: [complete, cancelled]
+  pause: [on_hold]
+  active:
+    - to_do
+    - needs_refinement
+    - ready_for_refinement
+    - ready_for_dev
+    - in_sprint
+    - in_dev
+    - open_pr
+    - verify_dev
+    - ready_for_qa
+    - in_qa
+    - returned
+
+# ---------------------------------------------------------------------------
+# Decision points — each branch_id maps to edges below
+# ---------------------------------------------------------------------------
+
+decisions:
+  - id: D_IDEATION_ENTRY
+    phase: ideation
+    question: How does work enter the pipeline?
+    branches:
+      - id: discovery_meeting
+        label: Discovery meeting → meeting script
+        to_node: N_MEETING_SCRIPT
+      - id: stakeholder_sync
+        label: Stakeholder sync → prioritization notes
+        to_node: N_STAKEHOLDER_SYNC
+      - id: direct_create
+        label: Direct Create Issue (skip ideation)
+        to_node: N_CLASSIFY_ITEM
+
+  - id: D_RESEARCH_COMMISSION
+    phase: ideation
+    question: Does the script need research before spikes?
+    human_gate: G-I3
+    branches:
+      - id: yes_research
+        label: Commission research
+        to_node: N_RESEARCH_EXECUTE
+      - id: no_research
+        label: Skip to meeting intake
+        to_node: N_MEETING_NOTES_CREATE
+
+  - id: D_MEETING_NOTES_SKIM
+    phase: discovery
+    question: PO confirms Meeting Notes accuracy?
+    human_gate: G1
+    optional_at_mvp: true
+    branches:
+      - id: confirmed
+        label: Proceed to Notes to Spike
+        to_node: N_NOTES_TO_SPIKE
+      - id: revise
+        label: Revise Meeting Notes
+        to_node: N_MEETING_NOTES_CREATE
+
+  - id: D_PO_CLASSIFY
+    phase: discovery
+    question: PO classifies intake item
+    human_gate: implicit
+    branches:
+      - id: spike
+        label: Spike
+        to_node: N_SPIKE_CREATE
+      - id: epic
+        label: Epic
+        to_node: N_EPIC_CREATE
+      - id: story
+        label: Story (skip spike)
+        to_node: N_STORY_CREATE
+      - id: reject
+        label: Reject
+        to_node: N_ICEBOX
+      - id: defer
+        label: Defer
+        to_node: N_ON_HOLD
+
+  - id: D_SPIKE_REVIEW
+    phase: discovery
+    question: Human reviews spike in needs refinement
+    human_gate: G2
+    branches:
+      - id: approve_investigate
+        label: Approve → investigate
+        to_node: N_SPIKE_INVESTIGATE
+      - id: approve_promote
+        label: Approve → promote (skip investigation)
+        to_node: N_SPIKE_APPROVE
+      - id: request_changes
+        label: Request changes
+        to_node: N_SPIKE_NEEDS_REFINEMENT
+      - id: reject
+        label: Reject spike
+        to_node: N_SPIKE_CANCELLED
+
+  - id: D_SPIKE_OUTCOME
+    phase: discovery
+    question: Spike investigation outcome
+    branches:
+      - id: reasonable
+        label: Reasonable — promote
+        to_node: N_SPIKE_APPROVE
+      - id: needs_review
+        label: Needs review — PO decides
+        to_node: D_SPIKE_REVIEW
+      - id: reject
+        label: Reject outcome
+        to_node: N_SPIKE_CANCELLED
+
+  - id: D_SPIKE_PROMOTE
+    phase: discovery
+    question: PO confirms epic/story promotion?
+    human_gate: G3
+    branches:
+      - id: yes
+        label: Run Spike Approve
+        to_node: N_SPIKE_APPROVE
+      - id: no
+        label: Hold or revise spike
+        to_node: N_SPIKE_NEEDS_REFINEMENT
+
+  - id: D_REFINEMENT_RESOLVE
+    phase: discovery
+    question: PO reads refinement comments — DoR met?
+    human_gate: G4
+    branches:
+      - id: accept
+        label: Accept → ready for dev
+        to_node: N_STORY_READY_FOR_DEV
+      - id: minor_fix
+        label: Minor AC fix — re-refine
+        to_node: N_STORY_READY_FOR_REFINEMENT
+      - id: new_spike
+        label: New spike needed
+        to_node: N_SPIKE_CREATE
+        side_effects: [story_on_hold]
+      - id: split_story
+        label: Split story
+        to_node: N_STORY_SPLIT
+      - id: defer
+        label: Defer / icebox
+        to_node: N_STORY_CANCELLED
+
+  - id: D_SPRINT_COMMIT
+    phase: delivery
+    question: Team commits story to sprint?
+    human_gate: G5
+    branches:
+      - id: commit
+        label: Pull to sprint
+        to_node: N_STORY_IN_SPRINT
+      - id: defer_sprint
+        label: Stay in backlog
+        to_node: N_STORY_READY_FOR_DEV
+
+  - id: D_DEV_PLAN_AGREE
+    phase: delivery
+    question: Dev + QA agree on plan?
+    human_gate: G6
+    branches:
+      - id: yes
+        label: Start dev
+        to_node: N_STORY_IN_DEV
+      - id: no
+        label: Revise plan
+        to_node: N_DEV_PLANNING
+
+  - id: D_PR_MERGE
+    phase: delivery
+    question: PR approved and merged?
+    human_gate: G8
+    branches:
+      - id: merge
+        label: Merge → ready for QA
+        to_node: N_STORY_READY_FOR_QA
+      - id: changes_requested
+        label: Changes requested
+        to_node: N_STORY_IN_DEV
+      - id: reject_pr
+        label: Close PR — rework
+        to_node: N_STORY_IN_DEV
+
+  - id: D_QA_VERDICT
+    phase: validation
+    question: Test plan result?
+    human_gate: G9
+    branches:
+      - id: pass
+        label: QA pass
+        to_node: N_STORY_COMPLETE
+      - id: fail
+        label: QA fail → bug + returned
+        to_node: N_BUG_CREATE
+      - id: conditional_pass
+        label: Conditional pass (document gaps)
+        to_node: N_STORY_COMPLETE
+        exception: release_manager_decision
+
+  - id: D_SPRINT_REVIEW
+    phase: validation
+    question: Stakeholder accepts increment?
+    human_gate: G-V1
+    branches:
+      - id: accept
+        label: Accepted
+        to_node: N_KNOWLEDGE_PRESERVE
+      - id: change_request
+        label: Change requests
+        to_node: N_CLASSIFY_ITEM
+
+# ---------------------------------------------------------------------------
+# Nodes — steps and state holders
+# ---------------------------------------------------------------------------
+
+nodes:
+  # Ideation
+  - id: N_STAKEHOLDER_SYNC
+    phase: ideation
+    type: ceremony
+    ref: meetings/stakeholder-sync.md
+  - id: N_MEETING_SCRIPT
+    phase: ideation
+    type: artifact
+    artifact: meeting_script
+  - id: N_RESEARCH_EXECUTE
+    phase: ideation
+    type: workflow
+    workflow: meeting-to-research
+    work_item: research_task
+    status: needs_refinement
+
+  # Discovery intake
+  - id: N_MEETING_NOTES_CREATE
+    phase: discovery
+    type: step
+    work_item: meeting_notes
+    status: needs_refinement
+    skill: create_issue
+  - id: N_NOTES_TO_SPIKE
+    phase: discovery
+    type: step
+    skill: notes_to_spike
+  - id: N_CLASSIFY_ITEM
+    phase: discovery
+    type: decision
+    decision: D_PO_CLASSIFY
+  - id: N_SPIKE_CREATE
+    phase: discovery
+    type: step
+    work_item: spike
+    status: needs_refinement
+    skill: create_issue
+  - id: N_EPIC_CREATE
+    phase: discovery
+    type: step
+    work_item: epic
+    status: to_do
+    skill: create_issue
+  - id: N_STORY_CREATE
+    phase: discovery
+    type: step
+    work_item: user_story
+    status: ready_for_refinement
+    skill: create_issue
+    note: skip_spike_path
+
+  # Spike lifecycle
+  - id: N_SPIKE_NEEDS_REFINEMENT
+    phase: discovery
+    type: state
+    work_item: spike
+    status: needs_refinement
+  - id: N_SPIKE_INVESTIGATE
+    phase: discovery
+    type: step
+    work_item: spike
+    status: in_dev
+    skill: spike_execute
+  - id: N_SPIKE_APPROVE
+    phase: discovery
+    type: step
+    skill: spike_approve
+    outcomes:
+      - spike_status: complete
+      - creates: [epic, user_story]
+      - story_status: ready_for_refinement
+
+  # Refinement
+  - id: N_REFINEMENT_MEETING
+    phase: discovery
+    type: ceremony
+    ref: ceremonies/backlog-refinement.md
+    work_item: user_story
+    status: ready_for_refinement
+  - id: N_STORY_READY_FOR_REFINEMENT
+    phase: discovery
+    type: state
+    work_item: user_story
+    status: ready_for_refinement
+  - id: N_STORY_READY_FOR_DEV
+    phase: discovery
+    type: state
+    work_item: user_story
+    status: ready_for_dev
+    phase_exit: discovery
+
+  # Delivery
+  - id: N_SPRINT_PLANNING
+    phase: delivery
+    type: ceremony
+    ref: ceremonies/sprint-planning.md
+  - id: N_STORY_IN_SPRINT
+    phase: delivery
+    type: state
+    work_item: user_story
+    status: in_sprint
+  - id: N_DEV_PLANNING
+    phase: delivery
+    type: meeting
+    ref: meetings/dev-planning-meeting.md
+  - id: N_STORY_IN_DEV
+    phase: delivery
+    type: state
+    work_item: user_story
+    status: in_dev
+  - id: N_IMPLEMENT
+    phase: delivery
+    type: step
+    skill: delivery-dev-story-ship
+    note: Internal planning; optional plan review only when requested
+  - id: N_AUTHOR_VERIFY
+    phase: delivery
+    type: step
+    skill: delivery-dev-pr-verify
+    note: Before commit/push/PR; full QA-derived plan, independent evidence, repair and rerun
+  - id: N_OPEN_PR
+    phase: delivery
+    type: step
+    work_item: user_story
+    status: open_pr
+    skill: publication-execute
+    actor: publisher
+    context: development-ship
+    note: Prepared draft, provided screenshots and full separate Test Plan comment; Dev decides the status change and Publisher applies it
+  - id: N_STORY_READY_FOR_QA
+    phase: delivery
+    type: state
+    work_item: user_story
+    status: ready_for_qa
+    phase_exit: delivery
+
+  # Validation
+  - id: N_QA_EXECUTE
+    phase: validation
+    type: step
+    work_item: user_story
+    status: in_qa
+    skill: qa_verify
+  - id: N_BUG_CREATE
+    phase: validation
+    type: step
+    work_item: bug
+    status: to_do
+    skill: create_issue
+    side_effects: [story_returned]
+  - id: N_STORY_RETURNED
+    phase: validation
+    type: state
+    work_item: user_story
+    status: returned
+    loop_to: N_STORY_IN_DEV
+    loop_phase: delivery
+  - id: N_STORY_COMPLETE
+    phase: validation
+    type: terminal
+    work_item: user_story
+    status: complete
+  - id: N_SPRINT_REVIEW
+    phase: validation
+    type: ceremony
+    ref: ceremonies/sprint-review.md
+  - id: N_KNOWLEDGE_PRESERVE
+    phase: validation
+    type: workflow
+    workflow: qa-to-release
+    phase_2: true
+
+  # Terminals / parking
+  - id: N_SPIKE_CANCELLED
+    phase: discovery
+    type: terminal
+    work_item: spike
+    status: cancelled
+  - id: N_STORY_CANCELLED
+    phase: discovery
+    type: terminal
+    work_item: user_story
+    status: cancelled
+  - id: N_STORY_SPLIT
+    phase: discovery
+    type: step
+    creates: user_story
+    side_effects: [original_on_hold_or_cancelled]
+  - id: N_ON_HOLD
+    type: parking
+    status: on_hold
+  - id: N_ICEBOX
+    type: parking
+    list: icebox
+
+# ---------------------------------------------------------------------------
+# Edges — directed transitions (main path + branches)
+# ---------------------------------------------------------------------------
+
+edges:
+  # Ideation entry
+  - from: START
+    to: D_IDEATION_ENTRY
+  - from: N_STAKEHOLDER_SYNC
+    to: N_MEETING_SCRIPT
+  - from: N_MEETING_SCRIPT
+    to: D_RESEARCH_COMMISSION
+  - from: N_RESEARCH_EXECUTE
+    to: N_CLASSIFY_ITEM
+    condition: research_dod_met
+  - from: D_RESEARCH_COMMISSION
+    to: N_MEETING_NOTES_CREATE
+    branch: no_research
+  - from: D_RESEARCH_COMMISSION
+    to: N_RESEARCH_EXECUTE
+    branch: yes_research
+
+  # Discovery intake
+  - from: N_MEETING_NOTES_CREATE
+    to: D_MEETING_NOTES_SKIM
+  - from: D_MEETING_NOTES_SKIM
+    to: N_NOTES_TO_SPIKE
+    branch: confirmed
+  - from: D_MEETING_NOTES_SKIM
+    to: N_MEETING_NOTES_CREATE
+    branch: revise
+  - from: N_NOTES_TO_SPIKE
+    to: N_SPIKE_CREATE
+  - from: N_MEETING_NOTES_CREATE
+    to: N_SPIKE_NEEDS_REFINEMENT
+    condition: meeting_notes_closed
+
+  # Direct create shortcuts
+  - from: D_IDEATION_ENTRY
+    to: N_CLASSIFY_ITEM
+    branch: direct_create
+  - from: N_CLASSIFY_ITEM
+    to: N_SPIKE_CREATE
+    branch: spike
+  - from: N_CLASSIFY_ITEM
+    to: N_EPIC_CREATE
+    branch: epic
+  - from: N_CLASSIFY_ITEM
+    to: N_STORY_CREATE
+    branch: story
+  - from: N_CLASSIFY_ITEM
+    to: N_ICEBOX
+    branch: reject
+  - from: N_CLASSIFY_ITEM
+    to: N_ON_HOLD
+    branch: defer
+  - from: N_STORY_CREATE
+    to: N_REFINEMENT_MEETING
+
+  # Spike lifecycle
+  - from: N_SPIKE_CREATE
+    to: N_SPIKE_NEEDS_REFINEMENT
+  - from: N_SPIKE_NEEDS_REFINEMENT
+    to: D_SPIKE_REVIEW
+  - from: D_SPIKE_REVIEW
+    to: N_SPIKE_INVESTIGATE
+    branch: approve_investigate
+  - from: D_SPIKE_REVIEW
+    to: N_SPIKE_APPROVE
+    branch: approve_promote
+  - from: D_SPIKE_REVIEW
+    to: N_SPIKE_NEEDS_REFINEMENT
+    branch: request_changes
+  - from: D_SPIKE_REVIEW
+    to: N_SPIKE_CANCELLED
+    branch: reject
+  - from: N_SPIKE_INVESTIGATE
+    to: D_SPIKE_OUTCOME
+  - from: D_SPIKE_OUTCOME
+    to: N_SPIKE_APPROVE
+    branch: reasonable
+  - from: D_SPIKE_OUTCOME
+    to: D_SPIKE_REVIEW
+    branch: needs_review
+  - from: D_SPIKE_OUTCOME
+    to: N_SPIKE_CANCELLED
+    branch: reject
+  - from: N_SPIKE_APPROVE
+    to: N_REFINEMENT_MEETING
+
+  # Refinement
+  - from: N_REFINEMENT_MEETING
+    to: D_REFINEMENT_RESOLVE
+  - from: D_REFINEMENT_RESOLVE
+    to: N_STORY_READY_FOR_DEV
+    branch: accept
+  - from: D_REFINEMENT_RESOLVE
+    to: N_STORY_READY_FOR_REFINEMENT
+    branch: minor_fix
+  - from: D_REFINEMENT_RESOLVE
+    to: N_SPIKE_CREATE
+    branch: new_spike
+  - from: D_REFINEMENT_RESOLVE
+    to: N_STORY_SPLIT
+    branch: split_story
+  - from: D_REFINEMENT_RESOLVE
+    to: N_STORY_CANCELLED
+    branch: defer
+  - from: N_STORY_READY_FOR_REFINEMENT
+    to: N_REFINEMENT_MEETING
+    loop: refinement_cycle
+
+  # Delivery
+  - from: N_STORY_READY_FOR_DEV
+    to: N_SPRINT_PLANNING
+  - from: N_SPRINT_PLANNING
+    to: D_SPRINT_COMMIT
+  - from: D_SPRINT_COMMIT
+    to: N_STORY_IN_SPRINT
+    branch: commit
+  - from: D_SPRINT_COMMIT
+    to: N_STORY_READY_FOR_DEV
+    branch: defer_sprint
+  - from: N_STORY_IN_SPRINT
+    to: N_DEV_PLANNING
+  - from: N_DEV_PLANNING
+    to: D_DEV_PLAN_AGREE
+  - from: D_DEV_PLAN_AGREE
+    to: N_STORY_IN_DEV
+    branch: yes
+  - from: D_DEV_PLAN_AGREE
+    to: N_DEV_PLANNING
+    branch: no
+  - from: N_STORY_IN_DEV
+    to: N_IMPLEMENT
+  - from: N_IMPLEMENT
+    to: N_AUTHOR_VERIFY
+  - from: N_AUTHOR_VERIFY
+    to: N_IMPLEMENT
+    condition: product_failure
+  - from: N_AUTHOR_VERIFY
+    to: N_OPEN_PR
+    condition: passed_or_documented_external_gaps_after_attempt
+  - from: N_OPEN_PR
+    to: D_PR_MERGE
+  - from: D_PR_MERGE
+    to: N_STORY_READY_FOR_QA
+    branch: merge
+  - from: D_PR_MERGE
+    to: N_STORY_IN_DEV
+    branch: changes_requested
+  - from: D_PR_MERGE
+    to: N_STORY_IN_DEV
+    branch: reject_pr
+
+  # Validation
+  - from: N_STORY_READY_FOR_QA
+    to: N_QA_EXECUTE
+  - from: N_QA_EXECUTE
+    to: D_QA_VERDICT
+  - from: D_QA_VERDICT
+    to: N_STORY_COMPLETE
+    branch: pass
+  - from: D_QA_VERDICT
+    to: N_STORY_COMPLETE
+    branch: conditional_pass
+  - from: D_QA_VERDICT
+    to: N_BUG_CREATE
+    branch: fail
+  - from: N_BUG_CREATE
+    to: N_STORY_RETURNED
+  - from: N_STORY_RETURNED
+    to: N_STORY_IN_DEV
+    loop: qa_rework
+  - from: N_BUG_CREATE
+    to: N_STORY_IN_DEV
+    condition: dev_starts_fix
+  - from: N_STORY_COMPLETE
+    to: N_SPRINT_REVIEW
+  - from: N_SPRINT_REVIEW
+    to: D_SPRINT_REVIEW
+  - from: D_SPRINT_REVIEW
+    to: N_KNOWLEDGE_PRESERVE
+    branch: accept
+  - from: D_SPRINT_REVIEW
+    to: N_CLASSIFY_ITEM
+    branch: change_request
+
+# ---------------------------------------------------------------------------
+# Exception paths — documented shortcuts outside main graph
+# ---------------------------------------------------------------------------
+
+exception_paths:
+  - id: skip_research
+    from: N_MEETING_SCRIPT
+    to: N_MEETING_NOTES_CREATE
+    condition: po_documents_sufficient_evidence
+    ref: process-overview.md#exceptions-and-escalation
+
+  - id: skip_spike
+    from: N_NOTES_TO_SPIKE
+    to: N_STORY_CREATE
+    condition: unknowns_low_and_ac_testable
+    ref: process-overview.md#exceptions-and-escalation
+
+  - id: skip_meeting_intake
+    from: START
+    to: N_CLASSIFY_ITEM
+    condition: direct_create_issue
+    skill: create_issue
+
+  - id: hotfix
+    from: START
+    to: N_STORY_IN_DEV
+    condition: production_hotfix
+    bypasses: [spike, refinement, sprint_planning]
+    note: release_dod_still_applies; post_release_debt_story
+
+  - id: epic_without_spike
+    from: N_CLASSIFY_ITEM
+    to: N_EPIC_CREATE
+    branch: epic
+    then: N_STORY_CREATE
+
+  - id: bug_from_anywhere
+    from: ANY
+    to: N_BUG_CREATE
+    condition: defect_found_outside_qa
+
+# ---------------------------------------------------------------------------
+# Loops summary
+# ---------------------------------------------------------------------------
+
+loops:
+  - id: refinement_cycle
+    nodes: [N_STORY_READY_FOR_REFINEMENT, N_REFINEMENT_MEETING, D_REFINEMENT_RESOLVE]
+    exit: N_STORY_READY_FOR_DEV
+
+  - id: spike_revision
+    nodes: [N_SPIKE_NEEDS_REFINEMENT, D_SPIKE_REVIEW]
+    exit: [N_SPIKE_INVESTIGATE, N_SPIKE_APPROVE, N_SPIKE_CANCELLED]
+
+  - id: qa_rework
+    nodes: [N_STORY_RETURNED, N_STORY_IN_DEV, N_IMPLEMENT, N_AUTHOR_VERIFY, N_OPEN_PR, N_STORY_READY_FOR_QA, N_QA_EXECUTE]
+    exit: N_STORY_COMPLETE
+
+  - id: pr_revision
+    nodes: [N_OPEN_PR, D_PR_MERGE, N_STORY_IN_DEV]
+    exit: N_STORY_READY_FOR_QA
+
+  - id: dev_plan_revision
+    nodes: [N_DEV_PLANNING, D_DEV_PLAN_AGREE]
+    exit: N_STORY_IN_DEV
+
+  - id: validation_to_discovery
+    nodes: [D_SPRINT_REVIEW, N_CLASSIFY_ITEM]
+    trigger: change_request_after_demo

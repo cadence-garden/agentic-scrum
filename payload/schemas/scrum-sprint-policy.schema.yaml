@@ -1,0 +1,12 @@
+schema:
+  id: scrum-sprint-policy
+  version: "1.0.0"
+  description: Sprint layer process declarations added on top of the Scrum core policy; bindings remain project-owned.
+base: cadence-resource:@cadence-garden/scrum-core:schemas/scrum-policy.schema.yaml
+process:
+  profile: agile-scrum
+  admission: sprint-commitment
+  admission_status: in_sprint
+  required_for:
+    sprint_planning: [iteration, backlog_priority, velocity, plan_approval]
+    engineering: [iteration.current]
