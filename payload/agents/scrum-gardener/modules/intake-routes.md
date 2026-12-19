@@ -18,7 +18,7 @@ Take the first row whose state matches. Each Route names the Scrum Flow whose en
 | Open backlog item (not a Spike) with `process/ready-for-refinement` and no `process/needs-attention` | `refine-backlog-scrum` with the issue named | `refinement-coordinator` |
 | Spike at Status `In Progress`, no `process/needs-attention`, no accepted Resolution | `refine-spikes-scrum` with the Spike named | `spike-coordinator` |
 | Spike labelled `process/ready-for-refinement` that is not `In Progress` yet | `refine-spikes-scrum`, likely: one question whether the Spike is approved | `spike-coordinator` |
-| Spike in the promotion entry state | `promote-spikes` (Core Flow; Scrum has no variant), likely: it needs the human-approved plan | `backlog-curator` |
+| Spike in the promotion entry state | `promote-spikes` (Core Flow; Scrum has no variant), likely: it needs the plan with its human approval (Product Owner's, where the project has recorded otherwise for this gate) | `backlog-curator` |
 | `process/needs-attention` with unanswered open questions | `answer-questions-scrum` with the issue named; it runs with the user | `refinement-coordinator` |
 | A bug with no Dev investigation comment yet | none: offer the Senior Developer Skill `delivery-dev-bug-investigate` (`trigger: named-bug`); it runs only on request | `senior-developer` |
 | Ready for QA | none: QA verification is manual in Scrum; name the item for the owner | none |

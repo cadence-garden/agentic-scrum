@@ -676,7 +676,7 @@
     {
       "path": "agents/scrum-gardener/modules/intake-routes.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "3a75c2794acb4dd2aff7c39cc31c779eb6e17baabff4fd5f4052a5a4fc05bd90"
+      "sha256": "f6a5fbe3071ded4e07acf5cf4790ad679a386e34ade28fab3a4747f74e0f0c0b"
     },
     {
       "path": "agents/scrum-gardener/modules/issue-intake.md",
@@ -686,7 +686,7 @@
     {
       "path": "docs/scrum/additions/backlog-curator.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "38ee39b7cfcea0582449ca577cfd8b687a266971398d95282073de68ed1c7a71"
+      "sha256": "2082ddece0580c114e9aadeae4a924d85bd266509836d12b3c859bf3f7669b62"
     },
     {
       "path": "docs/scrum/additions/board-standard.md",
