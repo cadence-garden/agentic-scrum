@@ -1,6 +1,6 @@
 {
   "name": "@cadence-garden/agentic-scrum",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Agentic Scrum: a full Scrum team of AI assistants, part of Cadence.",
   "license": "Apache-2.0",
   "engines": {
@@ -33,7 +33,7 @@
     "NOTICE"
   ],
   "dependencies": {
-    "@cadence-garden/scrum-core": "0.1.12"
+    "@cadence-garden/scrum-core": "0.1.13"
   },
   "peerDependencies": {
     "@cadence-garden/assistant-base": "^0.1.8",
