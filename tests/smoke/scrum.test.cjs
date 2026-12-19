@@ -37,7 +37,7 @@ test('the refusing programs are found first and note the call', {skip}, () => {
 });
 
 test('identity: the person talks to the Gardener', {skip}, () => {
-  const role = run(['role', 'gardener']).json;
+  const role = run(['role', 'gardener', '--full']).json;
   assert.deepStrictEqual([role.ok, role.role, role.activated], [true, 'gardener', false]);
   const conduct = run(['conduct']).json;
   assert.strictEqual(conduct.ok, true);
@@ -103,7 +103,7 @@ test('unattended mode: conduct reports it, and the router parks instead of askin
 for (const [roleId, skill] of [['product-owner', 'plan-sprint-scrum'], ['scrum-master-assistant', 'scrum-master-control'], ['senior-developer', 'delivery-dev-story-ship'], ['qa', 'validation-backlog-bug-file']]) {
   test(`${roleId} resolves with its skill, nothing activated or written`, {skip}, () => {
     const before = snapshot(root), fx = guardedPrograms();
-    const r = run(['role', roleId, '--skill', skill], {env: fx.env}).json;
+    const r = run(['role', roleId, '--skill', skill, '--full'], {env: fx.env}).json;
     assert.strictEqual(r.ok, true, JSON.stringify(r).slice(0, 400));
     assert.deepStrictEqual([r.role.id, r.capability.id], [roleId, skill]);
     assert.strictEqual(r.activated, false);
