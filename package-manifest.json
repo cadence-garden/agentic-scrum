@@ -676,7 +676,7 @@
     {
       "path": "agents/scrum-gardener/modules/intake-routes.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "f6a5fbe3071ded4e07acf5cf4790ad679a386e34ade28fab3a4747f74e0f0c0b"
+      "sha256": "e92aa395317a9f7680e3371d1e48ad19fa0d5d4e9369631b5e5453cc4d020da5"
     },
     {
       "path": "agents/scrum-gardener/modules/issue-intake.md",
