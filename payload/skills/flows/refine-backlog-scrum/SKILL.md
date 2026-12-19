@@ -127,5 +127,5 @@ A decomposed Epic stays where it is.
 - The cap on active work across runs has no recorded value; it stays a deployment
   setting until the owner fixes one.
 - Product Owner resolution `discovery-po-meeting-refinement-resolve` is still planned (parent gap): until it is active,
-  items stay `incomplete` after the contributor round.
+  Product Owner decides directly on the recommendation of the Refinement Coordinator, as the parent says.
 
