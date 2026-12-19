@@ -79,5 +79,5 @@ test('the Gardener loads how to record who passes a gate, and the text starts no
   assert.deepStrictEqual(map.modules.filter(m => m.triggers.includes(trigger)).map(m => m.resources), [[file]]);
   const text = read('payload/' + file);
   assert.ok(Buffer.byteLength(text) <= map.budget.maxModuleBytes);
-  for (const r of [/docs\/scrum\/process\/gates\/gates-index\.md/, /Only a person of the team who is responsible for the project, in their own message/, /start no Flow and change no item/, /For any other gate say that it stays with the person/, /the person, the date, each gate by number and name/, /mark the record as withdrawn/]) assert.match(text, r);
+  for (const r of [/docs\/scrum\/process\/gates\/gates-index\.md/, /Only a person of the team who is responsible for the project, in their own message/, /start no Flow and change no item/, /only to the role that the rule names for it\. For any other gate or role say that it stays with the person/, /the person, the date, each gate by number and name/, /mark the record as withdrawn/]) assert.match(text, r);
 });
