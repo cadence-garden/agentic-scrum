@@ -681,7 +681,7 @@
     {
       "path": "agents/scrum-gardener/interface.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "023fe9d31d8b2780570d3a7c66fe834f886febdfe8c0ae897dbccc6d68badc59"
+      "sha256": "5892d2501af848204bec36859237757901c4201cc17676b3adcdc2f430a24f50"
     },
     {
       "path": "agents/scrum-gardener/modules/gate-owner.md",
