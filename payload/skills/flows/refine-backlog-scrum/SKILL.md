@@ -84,10 +84,11 @@ belongs to the Core Flow family; this variant fills it with:
 
 ## Completion
 
-Parent completion applies unchanged; no stage is written. An item refined in this
-profile records either its `question_cards[]` (the question cards the Refinement
-Coordinator filed for questions still open at the hold, Core question cards for open questions; may be empty) or its
-planning eligibility, and
+Parent completion applies unchanged; what follows Product Owner's decision stands in the
+[refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#what-follows-product-owners-decision).
+The planning label is the completion state here; no stage is written. A refined item
+records its planning eligibility, a held one its `question_cards[]` (the question cards the Refinement
+Coordinator filed for questions still open at the hold, Core question cards for open questions; may be empty), and
 [Scrum routing](../../../docs/scrum/additions/backlog-curator.md#scrum-routing)
 applies the labels: planning eligibility swaps `process/ready-for-refinement` for
 `process/ready-for-planning`; a hold with cards adds no label, records the card IDs on the
