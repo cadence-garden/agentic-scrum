@@ -39,7 +39,7 @@ declares them here:
 | Unbound | `process/ready-for-refinement`, `process/needs-attention` or `process/ready-for-planning` not bound in the deployment (`labels.allowed`) or absent from the repository: the pass stops with `blocked: unbound:<label>` before any claim or write |
 | Order | Backlog priority / sort order as configured on the board |
 | Limit | At most five issues per run, numbered as one fixed batch; nothing outside the batch is picked up during the pass |
-| Already started | Before claiming, read each candidate's comments. An issue that already carries a refinement round from an earlier pass is skipped with no writes, unless a later round of the [refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#re-refinement-after-questions) is due, or it was returned after Answer Questions · Scrum removed its gate label: then its saved checkpoint resumes. A skipped slot is never refilled in the same run |
+| Already started | Before claiming, read each candidate's comments. An issue that already carries a refinement round from an earlier pass is skipped with no writes, unless a later round is due by the [refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#re-refinement-after-questions). A skipped slot is never refilled in the same run |
 | Claimed elsewhere | Not selected (Core rule) |
 | Counts | Report the total and remaining queue size only after the whole queue was read; otherwise report them as unknown |
 | Bookmark | The position reached in the ordered queue is stored with the checkpoint, so the next manual run continues from there |
@@ -92,9 +92,9 @@ Coordinator filed for questions still open at the hold, Core question cards for 
 [Scrum routing](../../../docs/scrum/additions/backlog-curator.md#scrum-routing)
 applies the labels: planning eligibility swaps `process/ready-for-refinement` for
 `process/ready-for-planning`; a hold with cards adds no label, records the card IDs on the
-routing receipt and keeps `process/ready-for-refinement`. The run of a revised item
-resumes once from its checkpoint when every waited card has an answer, as the later round of the
-[refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#re-refinement-after-questions); a card the top Gardener escalates
+routing receipt and keeps `process/ready-for-refinement`. The
+[refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#re-refinement-after-questions)
+says when a held item comes back; a card the top Gardener escalates
 to the person reaches [Answer Questions · Scrum](../answer-questions-scrum/SKILL.md). A questions comment is only a rendering of the filed cards under the profile's
 `questions_comment` option (Refinement · Ticket contracts, default `none`).
 A decomposed Epic stays where it is.
