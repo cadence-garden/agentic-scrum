@@ -104,5 +104,5 @@ or null with reason, status write and checkpoint), with the Scrum context preser
 | --- | --- |
 | Executor | Refinement Coordinator; model and effort as in `discovery-meeting-refinement-hold` |
 | Batch | One to five issues per call, as delivered |
-| Readiness | Planned: runtime adoption by the Coordinator is not yet verified |
+| Readiness | Active. |
 
