@@ -30,7 +30,7 @@ keeps final product acceptance.
 | `process_profile` | `Scrum` |
 | Context | The selected sprint and the Scrum backlog |
 | Question routing | Under `discovery-open-questions-route`: name the respondent and the nearest suitable calendar occurrence; keep the alternatives and verified agenda links |
-| Exit | A verified item records its open questions or its planning eligibility; no stage is written. Scrum's [routing](../../../docs/scrum/additions/backlog-curator.md#scrum-routing) (in place of Route Issues) then applies the declared labels: `process/ready-for-planning` for eligible items; open questions are filed as question cards and get no label (only the top Gardener requests `process/needs-attention`). A decomposed Epic stays in place. An incomplete item keeps its checkpoint |
+| Exit | What follows Product Owner's decision stands in the [refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#what-follows-product-owners-decision). The planning label is the completion state here; no stage is written. Scrum's [routing](../../../docs/scrum/additions/backlog-curator.md#scrum-routing) (in place of Route Issues) then applies the declared labels: `process/ready-for-planning` for eligible items; open questions are filed as question cards and get no label (only the top Gardener requests `process/needs-attention`). A decomposed Epic stays in place. An incomplete item keeps its checkpoint |
 
 **Scrum contribution expectations** (retained profile behavior; the contributors
 still work under their own Core Skills and tickets):
@@ -104,5 +104,5 @@ or null with reason, status write and checkpoint), with the Scrum context preser
 | --- | --- |
 | Executor | Refinement Coordinator; model and effort as in `discovery-meeting-refinement-hold` |
 | Batch | One to five issues per call, as delivered |
-| Readiness | Planned: runtime adoption by the Coordinator is not yet verified |
+| Readiness | Active. Runtime adoption by the Coordinator is not yet verified |
 
