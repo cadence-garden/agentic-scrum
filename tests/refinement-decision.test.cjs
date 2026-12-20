@@ -53,5 +53,10 @@ test('the flow schema leads each decision to the state that Scrum Core names', (
 
 test('a revised or deferred item can be selected again', () => {
   assert.match(read('skills/flows/refine-backlog-scrum/SKILL.md'), /\| Already started \|.*unless a later round of the \[refinement policy\]/);
-  assert.match(read('docs/scrum/additions/backlog-curator.md'), /Held after a revise or a defer.*`process\/ready-for-refinement` stays.*later round is due/);
+  assert.match(read('docs/scrum/additions/backlog-curator.md'), /Held after a defer, or after a revise without an open question card.*`process\/ready-for-refinement` stays.*later round is due/);
+});
+
+test('answered question cards bring only a revised item back, as its later round', () => {
+  for (const p of ['skills/flows/refine-backlog-scrum/SKILL.md', 'docs/scrum/additions/backlog-curator.md']) assert.match(read(p).replace(/\s+/g, ' '), /resumes once from its checkpoint when every waited card has an answer, as the later round of the \[refinement policy\]/, p);
+  assert.doesNotMatch(read('skills/flows/refine-backlog-scrum/SKILL.md').replace(/\s+/g, ' '), /held run resumes/i);
 });

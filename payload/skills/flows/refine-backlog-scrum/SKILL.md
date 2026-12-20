@@ -92,8 +92,9 @@ Coordinator filed for questions still open at the hold, Core question cards for 
 [Scrum routing](../../../docs/scrum/additions/backlog-curator.md#scrum-routing)
 applies the labels: planning eligibility swaps `process/ready-for-refinement` for
 `process/ready-for-planning`; a hold with cards adds no label, records the card IDs on the
-routing receipt and keeps `process/ready-for-refinement`. The held run resumes once from
-its checkpoint when every waited card has an answer; a card the top Gardener escalates
+routing receipt and keeps `process/ready-for-refinement`. The run of a revised item
+resumes once from its checkpoint when every waited card has an answer, as the later round of the
+[refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#re-refinement-after-questions); a card the top Gardener escalates
 to the person reaches [Answer Questions · Scrum](../answer-questions-scrum/SKILL.md). A questions comment is only a rendering of the filed cards under the profile's
 `questions_comment` option (Refinement · Ticket contracts, default `none`).
 A decomposed Epic stays where it is.

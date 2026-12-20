@@ -701,7 +701,7 @@
     {
       "path": "docs/scrum/additions/backlog-curator.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "6621c07dcdc0b9bc5b054a15f9a003503ce8556ac1d7f7ec67f2527f164ed0d6"
+      "sha256": "f8481290873f9d58e5539a8bdcb3bd048a6b7675d54da056c0f05db044dc8d3b"
     },
     {
       "path": "docs/scrum/additions/board-standard.md",
@@ -911,7 +911,7 @@
     {
       "path": "skills/flows/refine-backlog-scrum/SKILL.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "fae62899702834a97b2366b4f1e353f14f899874091a4a446cc80a4171950544"
+      "sha256": "83f3a159c4d3579baf0068fd4aee91e62eb7e8cf06a397cc2cecf591a9d8b6fc"
     },
     {
       "path": "skills/flows/refine-spikes-scrum/SKILL.md",
