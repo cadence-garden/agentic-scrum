@@ -135,7 +135,5 @@ approved Spike at Status `In Progress`.
 
 ## Known gaps
 
-- Production Publisher bindings for agenda placement and runtime adoption of the
-  Processor are not verified (parent gaps).
 - Which calendars count as configured occurrences for Scrum is a deployment setting.
 

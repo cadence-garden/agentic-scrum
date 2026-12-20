@@ -4,7 +4,7 @@ Ticket: `po-backlog-status-update` card · Skill: `po-backlog-status-update` ([S
 
 Issue: `po-backlog-status-update` card · Receiver: Backlog Curator (agents/backlog-curator/)
 
-The card a caller fills to have one permitted Scrum change (one Status transition, or one `process/…` label added or removed) applied to one item and read back. Cadence framework stages are never a target. Send the filled card with the item to Backlog Curator. An incomplete card comes back unexecuted with the reason. **Definition only:** the executor and the Publisher status route must be verified before a real run.
+The card a caller fills to have one permitted Scrum change (one Status transition, or one `process/…` label added or removed) applied to one item and read back. Cadence framework stages are never a target. Send the filled card with the item to Backlog Curator. An incomplete card comes back unexecuted with the reason.
 
 ## Request · caller fills (readable part)
 

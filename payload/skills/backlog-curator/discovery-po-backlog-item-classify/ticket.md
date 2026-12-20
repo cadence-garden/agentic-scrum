@@ -4,7 +4,7 @@ Ticket: `discovery-po-backlog-item-classify` card · Skill: `discovery-po-backlo
 
 Issue: `discovery-po-backlog-item-classify` card · Receiver: Backlog Curator (agents/backlog-curator/)
 
-The card a caller fills to get a read-only, evidenced classification of one described need under the Scrum policy. Send the filled card with the need or meeting extract and its sources to Backlog Curator. An incomplete card comes back unexecuted with the reason. **Definition only:** no runtime readiness or new authority is established here.
+The card a caller fills to get a read-only, evidenced classification of one described need under the Scrum policy. Send the filled card with the need or meeting extract and its sources to Backlog Curator. An incomplete card comes back unexecuted with the reason.
 
 ## Request · caller fills (readable part)
 
