@@ -60,6 +60,7 @@ statuses:
     - to_do
     - needs_refinement
     - ready_for_refinement
+    - refined
     - ready_for_dev
     - in_sprint
     - in_dev
@@ -180,25 +181,18 @@ decisions:
 
   - id: D_REFINEMENT_RESOLVE
     phase: discovery
-    question: PO reads refinement comments — DoR met?
-    human_gate: G4
+    question: What does Product Owner decide after the refinement comments?
+    # What follows each decision stands in the Scrum Core text docs/scrum/tasks/refinement.md.
     branches:
       - id: accept
-        label: Accept → ready for dev
-        to_node: N_STORY_READY_FOR_DEV
-      - id: minor_fix
-        label: Minor AC fix — re-refine
+        label: Accept
+        to_node: N_STORY_REFINED
+      - id: revise
+        label: Revise
         to_node: N_STORY_READY_FOR_REFINEMENT
-      - id: new_spike
-        label: New spike needed
-        to_node: N_SPIKE_CREATE
-        side_effects: [story_on_hold]
-      - id: split_story
-        label: Split story
-        to_node: N_STORY_SPLIT
       - id: defer
-        label: Defer / icebox
-        to_node: N_STORY_CANCELLED
+        label: Defer
+        to_node: N_STORY_READY_FOR_REFINEMENT
 
   - id: D_SPRINT_COMMIT
     phase: delivery
@@ -356,6 +350,11 @@ nodes:
     type: state
     work_item: user_story
     status: ready_for_refinement
+  - id: N_STORY_REFINED
+    phase: discovery
+    type: state
+    work_item: user_story
+    status: refined
   - id: N_STORY_READY_FOR_DEV
     phase: discovery
     type: state
@@ -459,7 +458,7 @@ nodes:
     phase: discovery
     type: step
     creates: user_story
-    side_effects: [original_on_hold_or_cancelled]
+    side_effects: [original_stays_in_refinement]
   - id: N_ON_HOLD
     type: parking
     status: on_hold
@@ -561,20 +560,27 @@ edges:
   - from: N_REFINEMENT_MEETING
     to: D_REFINEMENT_RESOLVE
   - from: D_REFINEMENT_RESOLVE
-    to: N_STORY_READY_FOR_DEV
+    to: N_STORY_REFINED
     branch: accept
   - from: D_REFINEMENT_RESOLVE
     to: N_STORY_READY_FOR_REFINEMENT
-    branch: minor_fix
+    branch: revise
   - from: D_REFINEMENT_RESOLVE
-    to: N_SPIKE_CREATE
-    branch: new_spike
-  - from: D_REFINEMENT_RESOLVE
-    to: N_STORY_SPLIT
-    branch: split_story
-  - from: D_REFINEMENT_RESOLVE
-    to: N_STORY_CANCELLED
+    to: N_STORY_READY_FOR_REFINEMENT
     branch: defer
+  - from: N_STORY_REFINED
+    to: N_STORY_READY_FOR_DEV
+    human_gate: G4
+  - from: N_STORY_READY_FOR_REFINEMENT
+    to: N_SPIKE_CREATE
+    condition: revise_names_a_new_spike
+  - from: N_STORY_READY_FOR_REFINEMENT
+    to: N_STORY_SPLIT
+    condition: revise_names_a_split
+  - from: N_STORY_READY_FOR_REFINEMENT
+    to: N_STORY_CANCELLED
+    condition: story_withdrawn
+    note: Closed as not planned through Publisher, with a link to the evidence that it was withdrawn
   - from: N_STORY_READY_FOR_REFINEMENT
     to: N_REFINEMENT_MEETING
     loop: refinement_cycle
@@ -703,7 +709,7 @@ exception_paths:
 loops:
   - id: refinement_cycle
     nodes: [N_STORY_READY_FOR_REFINEMENT, N_REFINEMENT_MEETING, D_REFINEMENT_RESOLVE]
-    exit: N_STORY_READY_FOR_DEV
+    exit: N_STORY_REFINED
 
   - id: spike_revision
     nodes: [N_SPIKE_NEEDS_REFINEMENT, D_SPIKE_REVIEW]
