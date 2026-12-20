@@ -68,12 +68,14 @@ flowchart TB
   STORY_CR --> REF_MTG
 
   REF_MTG --> D_REF{D_REFINEMENT_RESOLVE}
-  D_REF -->|accept| RFD[ready for dev]
-  D_REF -->|minor fix| RFR[ready for refinement]
+  D_REF -->|accept| REFD[refined]
+  REFD -->|G4 approval| RFD[ready for dev]
+  D_REF -->|revise| RFR[ready for refinement]
+  D_REF -->|defer| RFR
   RFR --> REF_MTG
-  D_REF -->|new spike| SPIKE_CREATE
-  D_REF -->|split story| SPLIT[Story split]
-  D_REF -->|defer| STORY_X[Story cancelled]
+  RFR -.->|revise names a new Spike| SPIKE_CREATE
+  RFR -.->|revise names a split| SPLIT[Story split]
+  RFR -.->|withdrawn, closed as not planned| STORY_X[Story cancelled]
 
   RFD --> SPRINT[Sprint planning]
   SPRINT --> D_COMMIT{D_SPRINT_COMMIT}
@@ -118,7 +120,7 @@ flowchart TB
 | `D_SPIKE_REVIEW` | Discovery | Approve spike? | investigate · promote · **request changes** · **reject** |
 | `D_SPIKE_OUTCOME` | Discovery | Investigation result? | reasonable · **needs review** (loop) · **reject** |
 | `D_SPIKE_PROMOTE` | Discovery | Confirm promotion? | yes · **hold/revise** |
-| `D_REFINEMENT_RESOLVE` | Discovery | DoR met after comments? | accept · **minor fix** · **new spike** · **split** · **defer** |
+| `D_REFINEMENT_RESOLVE` | Discovery | What does Product Owner decide after the comments? | accept · **revise** · **defer**; what follows stands in the [refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#what-follows-product-owners-decision) |
 | `D_SPRINT_COMMIT` | Delivery | Commit to sprint? | commit · **defer sprint** |
 | `D_DEV_PLAN_AGREE` | Delivery | Dev+QA agree plan? | yes · **revise plan** (loop) |
 | Optional plan review | Delivery | Requested by the user? | approve · revise; no mandatory separate entry |
@@ -130,7 +132,7 @@ flowchart TB
 
 | Loop | Entry | Exit | Max typical cycles |
 |------|-------|------|-------------------|
-| **refinement_cycle** | `ready for refinement` | `ready for dev` | 2–3 |
+| **refinement_cycle** | `ready for refinement` | refined | 2–3 |
 | **spike_revision** | spike `needs refinement` | investigate / promote / cancelled | 1–2 |
 | **dev_plan_revision** | dev planning | `in dev` | 1 |
 | **optional_plan_revision** | User-requested internal plan review | `in dev` | As requested |
@@ -185,9 +187,10 @@ stateDiagram-v2
 stateDiagram-v2
   [*] --> ready_for_refinement: Create / Spike Approve
   ready_for_refinement --> ready_for_refinement: Refinement meeting
-  ready_for_refinement --> ready_for_dev: Accept
-  ready_for_refinement --> on_hold: New spike branch
-  ready_for_refinement --> cancelled: Defer
+  ready_for_refinement --> ready_for_refinement: Revise or defer
+  ready_for_refinement --> refined: Accept
+  ready_for_refinement --> cancelled: Withdrawn, closed as not planned
+  refined --> ready_for_dev: G4 approval
   ready_for_dev --> in_sprint: Sprint commit
   ready_for_dev --> ready_for_dev: Defer sprint
   in_sprint --> in_dev: Dev planning
@@ -224,7 +227,7 @@ stateDiagram-v2
 **Cross-phase re-entry:**
 - `returned` → Delivery (qa_rework loop)
 - `change_request` at sprint review → Discovery (classify)
-- `new_spike` at refinement → Discovery (spike create)
+- a new Spike that a revise names at refinement → Discovery (spike create)
 
 ## Human gates on branches
 
@@ -233,7 +236,7 @@ stateDiagram-v2
 | G1 | `D_MEETING_NOTES_SKIM` | confirm (optional MVP) |
 | G2 | `D_SPIKE_REVIEW` | all except auto-reject |
 | G3 | `D_SPIKE_PROMOTE` | yes |
-| G4 | `D_REFINEMENT_RESOLVE` | accept + all loop paths |
+| G4 | The step from refined to `ready for dev` | approval |
 | G5 | `D_SPRINT_COMMIT` | commit |
 | G6 | `D_DEV_PLAN_AGREE` | yes |
 | G7 (optional) | User-requested internal plan review | approve |
@@ -247,10 +250,9 @@ stateDiagram-v2
 **Example check:**
 ```yaml
 # Story at ready_for_refinement — allowed next statuses from schema:
-- ready_for_dev # D_REFINEMENT_RESOLVE → accept
-- ready_for_refinement # D_REFINEMENT_RESOLVE → minor_fix (loop)
-- on_hold # new_spike side effect
-- cancelled # defer
+- refined # D_REFINEMENT_RESOLVE → accept
+- ready_for_refinement # D_REFINEMENT_RESOLVE → revise or defer
+- cancelled # withdrawn: closed as not planned, with a link to the evidence
 ```
 
 **Planned:** `validate-flow-transition.ps1` script reading the YAML schema.

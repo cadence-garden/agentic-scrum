@@ -2,7 +2,7 @@ Card: Sprint planning commit · Ticket contracts · Skill: Sprint planning commi
 
 # Sprint planning commit · input and output tickets
 
-Receiver: Sprint Planning Coordinator (`sprint-planning-coordinator`). Callers take this card, fill it, attach the ordered candidate issues they formed and the target sprint or planning window, and send card + inputs to Sprint Planning Coordinator. An incomplete card is returned unexecuted with a reason. **Definition only:** no runtime dispatch, schedule or activation is established here. Until the coordinator's role is registered, the Product Owner receives the card and performs its steps (see [SKILL.md](SKILL.md)).
+Receiver: Sprint Planning Coordinator (`sprint-planning-coordinator`). Callers take this card, fill it, attach the ordered candidate issues they formed and the target sprint or planning window, and send card + inputs to Sprint Planning Coordinator. An incomplete card is returned unexecuted with a reason. Until the coordinator's role is registered, the Product Owner receives the card and performs its steps (see [SKILL.md](SKILL.md)).
 
 ## What this card is for
 
