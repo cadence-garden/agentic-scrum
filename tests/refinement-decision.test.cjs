@@ -50,3 +50,8 @@ test('the flow schema leads each decision to the state that Scrum Core names', (
   const known = new Set([...nodes.keys(), ...items('decisions', '\n# ---').map(d => d.id), 'START', 'ANY']);
   assert.deepStrictEqual(edges.flatMap(e => [e.from, e.to]).filter(id => id && !known.has(id)), []);
 });
+
+test('a revised or deferred item can be selected again', () => {
+  assert.match(read('skills/flows/refine-backlog-scrum/SKILL.md'), /\| Already started \|.*unless a later round of the \[refinement policy\]/);
+  assert.match(read('docs/scrum/additions/backlog-curator.md'), /Held after a revise or a defer.*`process\/ready-for-refinement` stays.*later round is due/);
+});

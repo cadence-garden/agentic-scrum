@@ -39,7 +39,7 @@ declares them here:
 | Unbound | `process/ready-for-refinement`, `process/needs-attention` or `process/ready-for-planning` not bound in the deployment (`labels.allowed`) or absent from the repository: the pass stops with `blocked: unbound:<label>` before any claim or write |
 | Order | Backlog priority / sort order as configured on the board |
 | Limit | At most five issues per run, numbered as one fixed batch; nothing outside the batch is picked up during the pass |
-| Already started | Before claiming, read each candidate's comments. An issue that already carries a refinement round from an earlier pass is skipped with no writes, unless it was returned after Answer Questions · Scrum removed its gate label: then its saved checkpoint resumes. A skipped slot is never refilled in the same run |
+| Already started | Before claiming, read each candidate's comments. An issue that already carries a refinement round from an earlier pass is skipped with no writes, unless a later round of the [refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#re-refinement-after-questions) is due, or it was returned after Answer Questions · Scrum removed its gate label: then its saved checkpoint resumes. A skipped slot is never refilled in the same run |
 | Claimed elsewhere | Not selected (Core rule) |
 | Counts | Report the total and remaining queue size only after the whole queue was read; otherwise report them as unknown |
 | Bookmark | The position reached in the ordered queue is stored with the checkpoint, so the next manual run continues from there |
@@ -65,7 +65,7 @@ Parent steps 1 to 4 apply. Scrum changes only these points:
 | --- | --- |
 | 1 Select | Apply the selection table above; skip already-started issues before claiming; store the bookmark |
 | 2 Fill and send | Fill the preset below; target the Scrum child Skill `discovery-meeting-refinement-hold-scrum`; attach the batch |
-| 4 Accept the return | Besides the parent acceptance, check that the returned context is still `Scrum`; then record per item what Plan Sprint needs: planning eligibility, or `items[].question_cards[]` (card `request_id`s, may be empty) for questions still open at the hold |
+| 4 Accept the return | Besides the parent acceptance, check that the returned context is still `Scrum`; then record per item what Plan Sprint needs: planning eligibility for a refined item, and `items[].question_cards[]` (card `request_id`s, may be empty) for questions still open at the hold |
 | End of pass | Give the human reviewer one summary: selected, processed, skipped and partial counts, estimate and field outcomes, flags and items needing attention |
 
 ## Ticket preset values this variant sets
@@ -87,7 +87,7 @@ belongs to the Core Flow family; this variant fills it with:
 Parent completion applies unchanged; what follows Product Owner's decision stands in the
 [refinement policy](cadence-resource:@cadence-garden/scrum-core:docs/scrum/tasks/refinement.md#what-follows-product-owners-decision).
 The planning label is the completion state here; no stage is written. A refined item
-records its planning eligibility, a held one its `question_cards[]` (the question cards the Refinement
+records its planning eligibility, and every item its `question_cards[]` (the question cards the Refinement
 Coordinator filed for questions still open at the hold, Core question cards for open questions; may be empty), and
 [Scrum routing](../../../docs/scrum/additions/backlog-curator.md#scrum-routing)
 applies the labels: planning eligibility swaps `process/ready-for-refinement` for

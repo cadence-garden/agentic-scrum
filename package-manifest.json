@@ -701,7 +701,7 @@
     {
       "path": "docs/scrum/additions/backlog-curator.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "a08e2d92d8460f7edac29562bf8b0f00b469e575f20e7bb2858d8d32e9d2d03e"
+      "sha256": "6621c07dcdc0b9bc5b054a15f9a003503ce8556ac1d7f7ec67f2527f164ed0d6"
     },
     {
       "path": "docs/scrum/additions/board-standard.md",
@@ -911,7 +911,7 @@
     {
       "path": "skills/flows/refine-backlog-scrum/SKILL.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "1381c1ab6ffc59af5eeae4833de141684b1b80d6e5a989987846932d760ca8a6"
+      "sha256": "fae62899702834a97b2366b4f1e353f14f899874091a4a446cc80a4171950544"
     },
     {
       "path": "skills/flows/refine-spikes-scrum/SKILL.md",
@@ -976,7 +976,7 @@
     {
       "path": "skills/refinement-coordinator/discovery-meeting-refinement-hold-scrum/SKILL.md",
       "owner": "@cadence-garden/agentic-scrum",
-      "sha256": "70722fb2a52bee90d14374fa40e1ded05054781fe7f1a2e2af169ce1251c17ca"
+      "sha256": "52b51b62192d5be8183d01f64dfe0c124ad5c909a39ec8b357d17742fae2422f"
     },
     {
       "path": "skills/refinement-coordinator/discovery-meeting-refinement-hold-scrum/ticket.md",
