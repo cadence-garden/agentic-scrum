@@ -101,7 +101,11 @@ test('unattended mode: conduct reports it, and the router parks instead of askin
 });
 
 for (const [roleId, skill] of [['product-owner', 'plan-sprint-scrum'], ['scrum-master-assistant', 'scrum-master-control'], ['senior-developer', 'delivery-dev-story-ship'], ['qa', 'validation-backlog-bug-file']]) {
-  test(`${roleId} resolves with its skill, nothing activated or written`, {skip}, () => {
+  test(`${roleId} resolves with its skill, nothing activated or written`, {skip}, t => {
+    // The garden has an entry file, as a person's garden does.
+    const entry = path.join(root, 'AGENTS.md');
+    fs.writeFileSync(entry, '# Garden\n', {flag: 'wx'});
+    t.after(() => fs.rmSync(entry));
     const before = snapshot(root), fx = guardedPrograms();
     const r = run(['role', roleId, '--skill', skill, '--full'], {env: fx.env}).json;
     assert.strictEqual(r.ok, true, JSON.stringify(r).slice(0, 400));
