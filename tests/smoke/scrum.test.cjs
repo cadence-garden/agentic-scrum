@@ -101,14 +101,22 @@ test('unattended mode: conduct reports it, and the router parks instead of askin
 });
 
 for (const [roleId, skill] of [['product-owner', 'plan-sprint-scrum'], ['scrum-master-assistant', 'scrum-master-control'], ['senior-developer', 'delivery-dev-story-ship'], ['qa', 'validation-backlog-bug-file']]) {
-  test(`${roleId} resolves with its skill, nothing activated or written`, {skip}, () => {
+  test(`${roleId} resolves with its skill, nothing activated or written`, {skip}, t => {
+    // The garden has an entry file, as a person's garden does.
+    const entry = path.join(root, 'AGENTS.md');
+    fs.writeFileSync(entry, '# Garden\n', {flag: 'wx'});
+    t.after(() => fs.rmSync(entry));
     const before = snapshot(root), fx = guardedPrograms();
     const r = run(['role', roleId, '--skill', skill, '--full'], {env: fx.env}).json;
     assert.strictEqual(r.ok, true, JSON.stringify(r).slice(0, 400));
     assert.deepStrictEqual([r.role.id, r.capability.id], [roleId, skill]);
     assert.strictEqual(r.activated, false);
     assert.ok(r.resources.length > 0);
-    for (const res of r.resources) assert.ok(res.absolute.startsWith(path.join(root, 'node_modules')) && fs.existsSync(res.absolute), `missing resource ${res.path}`);
+    // Every text comes from an installed package; only the garden's laws come from its own entry file.
+    for (const res of r.resources) {
+      assert.ok(res.absolute.startsWith(path.join(root, 'node_modules')) || res.absolute === path.join(root, 'AGENTS.md'), `${res.path} is neither a text of a package nor the garden's entry file`);
+      assert.ok(fs.existsSync(res.absolute), `missing resource ${res.path}`);
+    }
     assert.strictEqual(run(['context', skill]).json.ok, true);
     assert.deepStrictEqual(fx.calls(), []);
     assert.deepStrictEqual(changed(before, snapshot(root)), []);

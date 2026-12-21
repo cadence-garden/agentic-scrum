@@ -4,7 +4,7 @@ Ticket: `discovery-po-backlog-hierarchy-group` card · Skill: `discovery-po-back
 
 Issue: `discovery-po-backlog-hierarchy-group` card · Receiver: Backlog Curator (agents/backlog-curator/)
 
-The card a caller fills to get a proposed Epic/Story/Chore hierarchy for Spikes it has already admitted. Send the filled card with the Spikes, their evidence and the existing hierarchy to Backlog Curator. An incomplete card comes back unexecuted with the reason. **Definition only:** no runtime dispatch, schedule or activation is established here.
+The card a caller fills to get a proposed Epic/Story/Chore hierarchy for Spikes it has already admitted. Send the filled card with the Spikes, their evidence and the existing hierarchy to Backlog Curator. An incomplete card comes back unexecuted with the reason.
 
 ## Request · caller fills (readable part)
 
