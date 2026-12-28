@@ -16,7 +16,7 @@ you.
 Start with Agentic Scrum in one step:
 
 ```
-npx -y @cadence-garden/gardener@0.1.12 prepare --dest my-garden --create --plant 0.1.15 --plant-package @cadence-garden/agentic-scrum --install
+npx -y @cadence-garden/gardener@0.1.12 prepare --dest my-garden --create --plant 0.1.16 --plant-package @cadence-garden/agentic-scrum --install
 cd my-garden
 npx cadence-gardener bootstrap
 npx cadence-gardener doctor
@@ -78,7 +78,7 @@ layout, may change in any release.
 **How a plant fits with the Gardener.** A plant such as this one declares the Gardener
 and the Assistant Base as peer dependencies, never as its own dependencies, so a garden
 always has exactly one copy of each. The range goes from the oldest release the plant
-works with to the last minor version it was tested with (for example `>=0.1.8 <0.3.0`).
+works with to the last minor version it was tested with (for example `>=0.1.8 <0.4.0`).
 Under the compatibility rule above, a Gardener or Assistant Base patch needs no plant
 re-release, while a minor version that is not tested yet stops the install with a peer
 conflict instead of silently nesting a second copy.
