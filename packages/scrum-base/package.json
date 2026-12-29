@@ -28,8 +28,8 @@
     "NOTICE"
   ],
   "peerDependencies": {
-    "@cadence-garden/assistant-base": "^0.3.1",
-    "@cadence-garden/gardener": "^0.1.30",
+    "@cadence-garden/assistant-base": "^0.4.0",
+    "@cadence-garden/gardener": "^0.2.0",
     "@cadence-garden/architect": "^0.1.0",
     "@cadence-garden/backend-dev": "^0.1.0",
     "@cadence-garden/business-analyst": "^0.1.0",
