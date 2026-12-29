@@ -33,11 +33,17 @@ for (const name of ['agentic-scrum', 'sprintless-scrum']) test(name + ' has exac
 test('each process has its own tag, and Sprintless Scrum is refused with the reason', () => {
   const agentic = read('packages/agentic-scrum/package.json'), noSprints = read('packages/sprintless-scrum/package.json');
   const tag = p => `refs/tags/${p.name.split('/')[1]}-v${p.version}`;
-  const ask = ref => spawnSync(process.execPath, [path.join(root, 'scripts/ci-check.cjs'), 'tag'], {encoding: 'utf8', env: {...process.env, GITHUB_REF: ref, GITHUB_EVENT_NAME: 'workflow_dispatch'}});
+  const name = p => tag(p).slice('refs/tags/'.length);
+  const ask = (ref, event = 'workflow_dispatch', released = '') => spawnSync(process.execPath, [path.join(root, 'scripts/ci-check.cjs'), 'tag'], {encoding: 'utf8', env: {...process.env, GITHUB_REF: ref, GITHUB_EVENT_NAME: event, RELEASE_TAG: released}});
   const yes = ask(tag(agentic)), no = ask(tag(noSprints));
   assert.deepEqual([yes.status, yes.stdout], [0, 'agentic-scrum\n'], yes.stderr);
   assert.deepEqual([no.status, no.stdout, no.stderr], [1, '', '@cadence-garden/sprintless-scrum is not released: it has no Flows of its own yet\n']);
-  assert.equal(target(tag(noSprints), undefined, [agentic, {...noSprints, private: undefined}]), 'sprintless-scrum');
+  assert.equal(target(tag(noSprints), name(noSprints), [agentic, {...noSprints, private: undefined}]), 'sprintless-scrum');
+  // A release run also compares the tag of the release with the tag it runs on.
+  const right = ask(tag(agentic), 'release', name(agentic)), wrong = ask(tag(agentic), 'release', 'agentic-scrum-v0.1.0');
+  assert.deepEqual([right.status, right.stdout], [0, 'agentic-scrum\n'], right.stderr);
+  assert.deepEqual([wrong.status, wrong.stdout], [1, '']);
+  assert.match(wrong.stderr, /refs\/tags\/agentic-scrum-v0\.1\.0/);
   for (const ref of ['refs/tags/scrum-base-v0.0.0', 'refs/tags/agentic-scrum-v0.1.0', 'refs/heads/main']) assert.throws(() => target(ref), /Expected the tag of a process package/);
 });
 

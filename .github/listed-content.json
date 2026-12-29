@@ -1,7 +1,6 @@
 {
   "roots": [
     ".gitattributes",
-    ".github/dependabot.yml",
     ".github/identity.json",
     ".github/listed-content.json",
     ".github/packed-allowlist.json",
