@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "core": [
+    "agents/spike-coordinator/core.md"
+  ],
+  "modules": [
+    {
+      "id": "spike-coordinator.body-shape",
+      "triggers": [
+        "discovery-spike-backlog-body-shape"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/body-shape.md"
+      ],
+      "requires": [
+        "spike-coordinator.entry-presets"
+      ]
+    },
+    {
+      "id": "spike-coordinator.contribution-presets",
+      "triggers": [
+        "discovery-backlog-spike-refinement",
+        "discovery-spike-backlog-spike-investigate",
+        "spike-coordinator.investigate.requested"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/contribution-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "spike-coordinator.docs-maintain",
+      "triggers": [
+        "spike-docs-maintain"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "spike-coordinator.entry-presets",
+      "triggers": [
+        "discovery-spike-backlog-spike-create",
+        "discovery-spike-backlog-body-shape",
+        "discovery-spike-meeting-handoff-post",
+        "spike-coordinator.shape.requested"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/entry-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "spike-coordinator.followup-presets",
+      "triggers": [
+        "discovery-backlog-spike-refinement",
+        "spike-coordinator.investigate.requested"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/followup-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "spike-coordinator.handoff-post",
+      "triggers": [
+        "discovery-spike-meeting-handoff-post"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/handoff-post.md"
+      ],
+      "requires": [
+        "spike-coordinator.entry-presets"
+      ]
+    },
+    {
+      "id": "spike-coordinator.investigate-requested",
+      "triggers": [
+        "spike-coordinator.investigate.requested"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/investigate-requested.md"
+      ],
+      "requires": [
+        "spike-coordinator.source-research-presets",
+        "spike-coordinator.contribution-presets",
+        "spike-coordinator.optional-action-presets",
+        "spike-coordinator.followup-presets"
+      ]
+    },
+    {
+      "id": "spike-coordinator.optional-action-presets",
+      "triggers": [
+        "discovery-backlog-spike-refinement",
+        "spike-coordinator.investigate.requested"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/optional-action-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "spike-coordinator.shape-requested",
+      "triggers": [
+        "spike-coordinator.shape.requested"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/shape-requested.md"
+      ],
+      "requires": [
+        "spike-coordinator.entry-presets"
+      ]
+    },
+    {
+      "id": "spike-coordinator.source-research-presets",
+      "triggers": [
+        "discovery-backlog-spike-refinement",
+        "spike-coordinator.investigate.requested"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/source-research-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "spike-coordinator.spike-create",
+      "triggers": [
+        "discovery-spike-backlog-spike-create"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/spike-create.md"
+      ],
+      "requires": [
+        "spike-coordinator.entry-presets"
+      ]
+    },
+    {
+      "id": "spike-coordinator.spike-investigate",
+      "triggers": [
+        "discovery-spike-backlog-spike-investigate"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/spike-investigate.md"
+      ],
+      "requires": [
+        "spike-coordinator.contribution-presets"
+      ]
+    },
+    {
+      "id": "spike-coordinator.spike-refinement",
+      "triggers": [
+        "discovery-backlog-spike-refinement"
+      ],
+      "resources": [
+        "agents/spike-coordinator/modules/spike-refinement.md"
+      ],
+      "requires": [
+        "spike-coordinator.source-research-presets",
+        "spike-coordinator.contribution-presets",
+        "spike-coordinator.optional-action-presets",
+        "spike-coordinator.followup-presets"
+      ]
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

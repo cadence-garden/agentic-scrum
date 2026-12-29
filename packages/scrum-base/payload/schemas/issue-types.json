@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "description": "Scrum work-item types for crud-issue (run only by Publisher): required description headings, parent rule and exemplar per logical type. Provider identities (Issue Type option IDs, board, auto-add, automation fields) are never stored here; they come from the deployment's target binding. A deployment may add types (for example Cadence authoring types) through binding.issueTypes[<type>].row.",
+  "headingMatch": "A required heading is present when a line is a Markdown heading (#..######) or a bold line (**Name**) whose text starts with the heading name, case-insensitive.",
+  "types": {
+    "spike": {
+      "name": "Spike",
+      "requiredHeadings": [
+        "Research question",
+        "Scope and sources",
+        "Findings",
+        "Resolution"
+      ],
+      "parent": {
+        "mode": "none"
+      },
+      "template": "skills/spike-coordinator/discovery-spike-backlog-body-shape/spike-issue-template.md"
+    },
+    "epic": {
+      "name": "Epic",
+      "requiredHeadings": [
+        "Outcome",
+        "Scope",
+        "Child Stories",
+        "Completion criteria"
+      ],
+      "parent": {
+        "mode": "optional",
+        "types": []
+      }
+    },
+    "story": {
+      "name": "Story",
+      "requiredHeadings": [
+        "User outcome",
+        "Acceptance criteria",
+        "Scope and dependencies"
+      ],
+      "conditionalHeadings": {
+        "Delivery plan": "once the Story has owned Tasks"
+      },
+      "parent": {
+        "mode": "optional",
+        "types": [
+          "epic"
+        ]
+      }
+    },
+    "task": {
+      "name": "Task",
+      "requiredHeadings": [
+        "Parent and contribution",
+        "Implementation steps",
+        "Verification"
+      ],
+      "parent": {
+        "mode": "required",
+        "types": [
+          "story",
+          "bug"
+        ]
+      }
+    },
+    "bug": {
+      "name": "Bug",
+      "requiredHeadings": [
+        "Observed behavior",
+        "Expected behavior",
+        "Reproduction",
+        "Fix criteria"
+      ],
+      "parent": {
+        "mode": "optional",
+        "types": [
+          "story"
+        ]
+      }
+    },
+    "chore": {
+      "name": "Chore",
+      "requiredHeadings": [],
+      "parent": {
+        "mode": "optional",
+        "types": []
+      },
+      "note": "No Chore template is published; only the base reading order applies."
+    },
+    "doc": {
+      "name": "Doc",
+      "requiredHeadings": [],
+      "parent": {
+        "mode": "optional",
+        "types": []
+      },
+      "note": "Base reading order: a Reference line, the purpose first, the caller's content sections and the Maintenance block."
+    },
+    "meeting-notes": {
+      "name": "Meeting Notes",
+      "requiredHeadings": [
+        "Source",
+        "Decisions",
+        "Open questions",
+        "Follow-up"
+      ],
+      "parent": {
+        "mode": "none"
+      }
+    },
+    "transcript": {
+      "name": "Transcript",
+      "requiredHeadings": [
+        "Meeting and source",
+        "Transcript"
+      ],
+      "parent": {
+        "mode": "none"
+      }
+    }
+  },
+  "binding": {
+    "issueTypes": "binding.issueTypes[<type>].option: the provider option for the Issue Type field; .row: a deployment-declared type row (same shape as types.<type>)",
+    "fields": "binding.fields.issueType, .system, .flow, .status, .attention: provider field identities",
+    "attention": "binding.attention: {\"red\": option, \"yellow\": option, \"green\": option}",
+    "board": "binding.board: {autoAdd: boolean, automationFields: [field keys an automation may flip once after a write]}",
+    "labels": "binding.labels: the labels that exist in the target; a label outside it is a configuration gap"
+  }
+}

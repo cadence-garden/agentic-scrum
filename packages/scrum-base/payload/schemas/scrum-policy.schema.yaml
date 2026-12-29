@@ -1,0 +1,17 @@
+schema:
+  id: scrum-policy
+  version: "1.0.0"
+  description: Conditional Scrum Base process declarations (no timebox requirements); bindings remain project-owned.
+process:
+  work_item_types: [spike, epic, user_story, bug, task, chore, doc, meeting_notes, transcript]
+  required_for:
+    tracker_work: [work_item_types, statuses, labels]
+    refinement: [lists.refinement, labels.attention, discussion_complete]
+    engineering: [delivery_selection, assignee.current, dev_task_binding, dependency_evidence]
+  estimate:
+    unit: SP
+    scale: [1, 2, 3, 5, 8]
+    eligible: confirmed-functional-user-story
+    field_write: optional-existing-supported
+  human_gate: process/needs-attention
+  planning_readiness: process/ready-for-planning

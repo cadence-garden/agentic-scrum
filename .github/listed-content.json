@@ -12,21 +12,32 @@
     "LICENSE",
     "NOTICE",
     "README.md",
-    "bin/",
-    "index.cjs",
-    "migration-map.json",
-    "migration-map.rollback.json",
-    "package-manifest.json",
     "package.json",
-    "payload/",
-    "scripts/",
-    "tests/*",
-    "tests/smoke/"
+    "packages/agentic-scrum/",
+    "packages/scrum-base/",
+    "packages/sprintless-scrum/",
+    "profession-parents.json",
+    "scripts/*",
+    "tests/*"
   ],
   "packages": [
     "agentic-scrum",
+    "agentic-scrum-workspace",
+    "architect",
     "assistant-base",
+    "assistants",
+    "backend-dev",
+    "business-analyst",
+    "code-reviewer",
+    "developer",
+    "devops-engineer",
+    "frontend-dev",
     "gardener",
-    "scrum-core"
+    "product-manager",
+    "project-manager",
+    "qa-engineer",
+    "scrum-base",
+    "scrum-core",
+    "sprintless-scrum"
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "core": [
+    "agents/technical-reviewer/core.md"
+  ],
+  "modules": [
+    {
+      "id": "technical-reviewer.approve",
+      "triggers": [
+        "delivery-reviewer-pr-approve",
+        "technical-reviewer.decision.requested"
+      ],
+      "resources": [
+        "agents/technical-reviewer/modules/approve.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "technical-reviewer.changes",
+      "triggers": [
+        "delivery-reviewer-pr-changes-request",
+        "technical-reviewer.decision.requested"
+      ],
+      "resources": [
+        "agents/technical-reviewer/modules/changes.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "technical-reviewer.docs-maintain",
+      "triggers": [
+        "reviewer-docs-maintain"
+      ],
+      "resources": [
+        "agents/technical-reviewer/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "technical-reviewer.review",
+      "triggers": [
+        "delivery-reviewer-pr-review",
+        "technical-reviewer.review.requested"
+      ],
+      "resources": [
+        "agents/technical-reviewer/modules/review.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4608,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

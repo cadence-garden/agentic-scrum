@@ -1,0 +1,40 @@
+{
+  "roots": [
+    ".gitattributes",
+    ".github/identity.json",
+    ".github/listed-content.json",
+    ".github/packed-allowlist.json",
+    ".gitignore",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "bin/",
+    "index.cjs",
+    "migration-map.json",
+    "migration-map.rollback.json",
+    "package-manifest.json",
+    "package.json",
+    "payload/",
+    "scripts/",
+    "tests/*",
+    "tests/smoke/"
+  ],
+  "packages": [
+    "agentic-scrum",
+    "architect",
+    "assistant-base",
+    "assistants",
+    "backend-dev",
+    "business-analyst",
+    "code-reviewer",
+    "developer",
+    "frontend-dev",
+    "gardener",
+    "product-manager",
+    "project-manager",
+    "qa-engineer",
+    "scrum-base",
+    "scrum-core"
+  ]
+}

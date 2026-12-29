@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "core": [
+    "agents/meeting-communications-researcher/core.md"
+  ],
+  "modules": [
+    {
+      "id": "meeting-communications-researcher.notes",
+      "triggers": [
+        "discovery-po-meeting-communications-research",
+        "research.communications.notes.requested"
+      ],
+      "resources": [
+        "agents/meeting-communications-researcher/modules/notes.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-communications-researcher.self-call",
+      "triggers": [
+        "research.communications.manual.requested"
+      ],
+      "resources": [
+        "agents/meeting-communications-researcher/modules/self-call.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-communications-researcher.source-acquisition",
+      "triggers": [
+        "research.communications.source.acquire"
+      ],
+      "resources": [
+        "agents/meeting-communications-researcher/modules/source-acquisition.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-communications-researcher.spike",
+      "triggers": [
+        "discovery-po-spike-communications-research",
+        "research.communications.spike.requested"
+      ],
+      "resources": [
+        "agents/meeting-communications-researcher/modules/spike.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4608,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

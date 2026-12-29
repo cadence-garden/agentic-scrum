@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "core": [
+    "agents/backend-developer/core.md"
+  ],
+  "modules": [
+    {
+      "id": "backend-developer.delivery-pr",
+      "triggers": [
+        "backend-developer.delivery-pr.assigned"
+      ],
+      "resources": [
+        "agents/backend-developer/modules/delivery-pr.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backend-developer.docs-maintain",
+      "triggers": [
+        "backend-docs-maintain"
+      ],
+      "resources": [
+        "agents/backend-developer/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backend-developer.refinement-assessment",
+      "triggers": [
+        "backend-developer.refinement.requested"
+      ],
+      "resources": [
+        "agents/backend-developer/modules/refinement-assessment.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backend-developer.repository-knowledge",
+      "triggers": [
+        "backend-developer.repository-knowledge.maintain"
+      ],
+      "resources": [
+        "agents/backend-developer/modules/repository-knowledge.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backend-developer.server-assignment",
+      "triggers": [
+        "backend-developer.assignment.requested"
+      ],
+      "resources": [
+        "agents/backend-developer/modules/server-assignment.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

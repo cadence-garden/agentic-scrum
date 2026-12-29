@@ -1,0 +1,54 @@
+{
+  "id": "github-labels",
+  "version": 2,
+  "selection": {
+    "kind": "approved-live-label-inventory",
+    "sha256": "f230710e4a887d2954e03eb9cbe11be39f94cddac873dc88fdc4599c4b5e87ef"
+  },
+  "renames": [
+    {
+      "from": "meeting-notes",
+      "to": "area/meeting-notes"
+    },
+    {
+      "from": "process/meeting-notes",
+      "to": "area/meeting-notes"
+    }
+  ],
+  "labels": [
+    {
+      "name": "area/meeting-notes",
+      "color": "7e2750",
+      "description": "Meeting notes and records; document classification remains in the Work type field."
+    },
+    {
+      "name": "area/spec",
+      "color": "1d76db",
+      "description": "Specifications and acceptance requirements; independent of the item's Work type."
+    },
+    {
+      "name": "process/needs-attention",
+      "color": "d20d08",
+      "description": "Human review or a decision is required before automated workflow progression."
+    },
+    {
+      "name": "process/ready-for-dev",
+      "color": "1d6f35",
+      "description": "Legacy Plant readiness gate; preserve until ready-for-planning is adopted in consumer bindings."
+    },
+    {
+      "name": "process/ready-for-planning",
+      "color": "0a4abb",
+      "description": "Target planning gate; removal at delivery admission requires adopted consumer bindings."
+    },
+    {
+      "name": "process/ready-for-refinement",
+      "color": "9e590c",
+      "description": "Eligible for refinement under the project's adopted entry gates."
+    }
+  ],
+  "descriptionPolicy": {
+    "authority": "Scrum system label meanings",
+    "selection": "Explicit canonical description completion; retain approved reference colors"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "core": [
+    "agents/architect/core.md"
+  ],
+  "modules": [
+    {
+      "id": "architect.advisory-story-preset",
+      "triggers": [
+        "discovery-arch-story-comment"
+      ],
+      "resources": [
+        "agents/architect/modules/advisory-story-preset.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.direct-presets",
+      "triggers": [
+        "architect.docs-maintain.requested",
+        "architect.spike-propose.requested",
+        "architect.story-comment.requested",
+        "architect.epic-review.requested"
+      ],
+      "resources": [
+        "agents/architect/modules/direct-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.docs-maintain",
+      "triggers": [
+        "arch-docs-maintain"
+      ],
+      "resources": [
+        "agents/architect/modules/docs-maintain.md"
+      ],
+      "requires": [
+        "architect.docs-role-maintain-preset"
+      ]
+    },
+    {
+      "id": "architect.docs-maintain-requested",
+      "triggers": [
+        "architect.docs-maintain.requested"
+      ],
+      "resources": [
+        "agents/architect/modules/docs-maintain-requested.md"
+      ],
+      "requires": [
+        "architect.docs-maintain",
+        "architect.direct-presets"
+      ]
+    },
+    {
+      "id": "architect.docs-role-maintain-preset",
+      "triggers": [
+        "arch-docs-maintain"
+      ],
+      "resources": [
+        "agents/architect/modules/docs-role-maintain-preset.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.epic-review",
+      "triggers": [
+        "discovery-arch-epic-review"
+      ],
+      "resources": [
+        "agents/architect/modules/epic-review.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.epic-review-requested",
+      "triggers": [
+        "architect.epic-review.requested"
+      ],
+      "resources": [
+        "agents/architect/modules/epic-review-requested.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.followup-issue-create-preset",
+      "triggers": [
+        "discovery-arch-epic-review"
+      ],
+      "resources": [
+        "agents/architect/modules/followup-issue-create-preset.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.publisher-writes-preset",
+      "triggers": [
+        "discovery-arch-spike-propose"
+      ],
+      "resources": [
+        "agents/architect/modules/publisher-writes-preset.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.question-card",
+      "triggers": [
+        "question.answer",
+        "question.escalate"
+      ],
+      "resources": [
+        "agents/architect/modules/question-card.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "architect.spike-propose",
+      "triggers": [
+        "discovery-arch-spike-propose"
+      ],
+      "resources": [
+        "agents/architect/modules/spike-propose.md"
+      ],
+      "requires": [
+        "architect.publisher-writes-preset"
+      ]
+    },
+    {
+      "id": "architect.spike-propose-requested",
+      "triggers": [
+        "architect.spike-propose.requested"
+      ],
+      "resources": [
+        "agents/architect/modules/spike-propose-requested.md"
+      ],
+      "requires": [
+        "architect.spike-propose",
+        "architect.direct-presets"
+      ]
+    },
+    {
+      "id": "architect.story-comment",
+      "triggers": [
+        "discovery-arch-story-comment"
+      ],
+      "resources": [
+        "agents/architect/modules/story-comment.md"
+      ],
+      "requires": [
+        "architect.advisory-story-preset"
+      ]
+    },
+    {
+      "id": "architect.story-comment-requested",
+      "triggers": [
+        "architect.story-comment.requested"
+      ],
+      "resources": [
+        "agents/architect/modules/story-comment-requested.md"
+      ],
+      "requires": [
+        "architect.story-comment",
+        "architect.direct-presets"
+      ]
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 6144,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

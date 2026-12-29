@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "core": [
+    "agents/backlog-curator/core.md"
+  ],
+  "modules": [
+    {
+      "id": "backlog-curator.issue-create",
+      "triggers": [
+        "po-backlog-delegate-publisher-issue-create"
+      ],
+      "resources": [
+        "agents/backlog-curator/modules/issue-create.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backlog-curator.issue-update",
+      "triggers": [
+        "po-backlog-delegate-publisher-issue-update"
+      ],
+      "resources": [
+        "agents/backlog-curator/modules/issue-update.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backlog-curator.spike-promote",
+      "triggers": [
+        "discovery-backlog-spike-promote"
+      ],
+      "resources": [
+        "agents/backlog-curator/modules/spike-promote.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 5120,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

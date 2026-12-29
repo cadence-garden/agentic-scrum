@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "core": [
+    "agents/fullstack-developer/core.md"
+  ],
+  "modules": [
+    {
+      "id": "fullstack-developer.cross-stack-assignment",
+      "triggers": [
+        "fullstack-developer.assignment.requested"
+      ],
+      "resources": [
+        "agents/fullstack-developer/modules/cross-stack-assignment.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "fullstack-developer.delivery-pr",
+      "triggers": [
+        "fullstack-developer.delivery-pr.assigned"
+      ],
+      "resources": [
+        "agents/fullstack-developer/modules/delivery-pr.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "fullstack-developer.docs-maintain",
+      "triggers": [
+        "fullstack-docs-maintain"
+      ],
+      "resources": [
+        "agents/fullstack-developer/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "fullstack-developer.refinement-assessment",
+      "triggers": [
+        "fullstack-developer.refinement.requested"
+      ],
+      "resources": [
+        "agents/fullstack-developer/modules/refinement-assessment.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "fullstack-developer.repository-knowledge",
+      "triggers": [
+        "fullstack-developer.repository-knowledge.maintain"
+      ],
+      "resources": [
+        "agents/fullstack-developer/modules/repository-knowledge.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

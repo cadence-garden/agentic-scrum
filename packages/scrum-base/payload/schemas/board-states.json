@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "description": "The one logical board-state model of scrum-base: each state is a Flow (stage) and a Status. Provider fields and options come from the deployment's binding (binding.fields.flow/status and their option names). A move between Flows (a Done state to the next Flow's Ready) belongs to the selected profile's routing, not to a scrum-base Skill.",
+  "statuses": ["Ready", "In Progress", "Evaluation", "Done"],
+  "flows": {
+    "Meeting Transcript": {"statuses": ["Ready", "In Progress", "Done"], "types": ["transcript"], "flow": "summarize-transcripts"},
+    "Meeting Notes": {"statuses": ["Ready", "In Progress", "Done"], "types": ["meeting-notes"], "flow": "process-meeting-notes"},
+    "Spike Refinement": {"statuses": ["Ready", "In Progress", "Done"], "types": ["spike"], "flow": "refine-spikes"},
+    "Questions": {"statuses": ["Ready", "In Progress", "Done"], "types": ["spike", "epic", "story", "task", "bug", "chore", "doc"], "flow": "answer-questions"},
+    "Spike Promotion": {"statuses": ["Ready", "In Progress", "Done"], "types": ["spike"], "flow": "promote-spikes"},
+    "Refinement": {"statuses": ["Ready", "In Progress", "Done"], "types": ["epic", "story", "task", "bug", "chore", "doc"], "flow": "refine-backlog"},
+    "Technical Breakdown": {"statuses": ["Ready", "In Progress", "Done"], "types": ["story"], "flow": "break-down-stories"},
+    "Delivery": {"statuses": ["Ready", "In Progress", "Evaluation", "Done"], "types": ["story", "task", "bug", "chore"], "flow": "implement-stories"}
+  },
+  "entry": {
+    "rule": "A created item enters at the Ready status of a Flow whose types include its type; the caller freezes the entry state and Publisher writes it through crud-issue.",
+    "capabilities": ["crud-issue", "discovery-spike-backlog-spike-create", "po-backlog-delegate-publisher-issue-create", "discovery-backlog-spike-promote", "process-approved-meeting-notes-actions", "validation-qa-backlog-bug-create"]
+  },
+  "transitions": [
+    {"flow": "Meeting Transcript", "from": "Ready", "to": "In Progress", "role": "meeting-coordinator", "capabilities": ["summarize-transcripts"], "note": "claim"},
+    {"flow": "Meeting Transcript", "from": "In Progress", "to": "Done", "role": "meeting-coordinator", "capabilities": ["summarize-transcripts"], "note": "after the accepted OUT, through the authorized source adapter"},
+    {"flow": "Meeting Notes", "from": "Ready", "to": "In Progress", "role": "meeting-action-processor", "capabilities": ["process-meeting-notes"], "note": "claim"},
+    {"flow": "Meeting Notes", "from": "In Progress", "to": "Done", "role": "meeting-action-processor", "capabilities": ["process-meeting-notes"], "note": "every required authorized output verified"},
+    {"flow": "Spike Refinement", "from": "Ready", "to": "In Progress", "role": "spike-coordinator", "capabilities": ["refine-spikes", "discovery-spike-backlog-spike-investigate"], "note": "claim, or investigation start (Flow unchanged)"},
+    {"flow": "Spike Refinement", "from": "In Progress", "to": "Done", "role": "spike-coordinator", "capabilities": ["refine-spikes"], "note": "declared research criteria met, through the bound stage adapter"},
+    {"flow": "Questions", "from": "Ready", "to": "In Progress", "role": "refinement-coordinator", "capabilities": ["answer-questions"], "note": "claim"},
+    {"flow": "Questions", "from": "In Progress", "to": "Done", "role": "refinement-coordinator", "capabilities": ["answer-questions"], "note": "answers published and read back"},
+    {"flow": "Spike Promotion", "from": "Ready", "to": "In Progress", "role": "backlog-curator", "capabilities": ["promote-spikes"], "note": "claim"},
+    {"flow": "Spike Promotion", "from": "In Progress", "to": "Done", "role": "backlog-curator", "capabilities": ["promote-spikes", "discovery-backlog-spike-promote"], "note": "every approved action has its verified artifact"},
+    {"flow": "Refinement", "from": "Ready", "to": "In Progress", "role": "refinement-coordinator", "capabilities": ["refine-backlog"], "note": "claim"},
+    {"flow": "Refinement", "from": "In Progress", "to": "Done", "role": "refinement-coordinator", "capabilities": ["refine-backlog", "discovery-po-meeting-refinement-facilitate"], "note": "facilitation summary exists and the completion state reads back"},
+    {"flow": "Technical Breakdown", "from": "Ready", "to": "In Progress", "role": "senior-developer", "capabilities": ["break-down-stories"], "note": "claim"},
+    {"flow": "Technical Breakdown", "from": "In Progress", "to": "Done", "role": "senior-developer", "capabilities": ["break-down-stories"], "note": "plan, tasks and coverage read back"},
+    {"flow": "Delivery", "from": "Ready", "to": "In Progress", "role": "senior-developer", "capabilities": ["implement-stories", "delivery-dev-story-ship"], "note": "claim; a Dev child Task starts under an admitted In Progress parent"},
+    {"flow": "Delivery", "from": "In Progress", "to": "Evaluation", "role": "senior-developer", "capabilities": ["implement-stories", "delivery-dev-story-ship"], "note": "PR verified Ready for review at the current head"},
+    {"flow": "Delivery", "from": "In Progress", "to": "Done", "role": "senior-developer", "capabilities": ["delivery-dev-story-ship", "delivery-dev-subtasks-update"], "types": ["task"], "note": "a Dev child Task completes after the verified-success PR handoff"}
+  ],
+  "composing": [
+    {"from": "Done", "to": "Ready", "note": "A move to the next Flow is the selected profile's routing Flow."},
+    {"flow": "Delivery", "from": "Evaluation", "to": "Done", "note": "Acceptance of a Story or Bug is decided by the composing process (for example its Verify Stories Flow), not by scrum-base."}
+  ],
+  "attention": "The attention gate is the binding's: an Attention field value (🔴/🟡/🟢) or a configured label, per Assistant Base tracker-needs-attention. A 🔴 or labelled item is not advanced by any transition here."
+}

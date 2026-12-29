@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "core": [
+    "agents/meeting-documentation-researcher/core.md"
+  ],
+  "modules": [
+    {
+      "id": "meeting-documentation-researcher.notes",
+      "triggers": [
+        "discovery-po-meeting-documentation-research",
+        "research.documentation.notes.requested"
+      ],
+      "resources": [
+        "agents/meeting-documentation-researcher/modules/notes.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-documentation-researcher.self-call",
+      "triggers": [
+        "research.documentation.manual.requested"
+      ],
+      "resources": [
+        "agents/meeting-documentation-researcher/modules/self-call.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-documentation-researcher.source-acquisition",
+      "triggers": [
+        "research.documentation.source.acquire"
+      ],
+      "resources": [
+        "agents/meeting-documentation-researcher/modules/source-acquisition.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-documentation-researcher.spike",
+      "triggers": [
+        "discovery-po-spike-documentation-research",
+        "research.documentation.spike.requested"
+      ],
+      "resources": [
+        "agents/meeting-documentation-researcher/modules/spike.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4608,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

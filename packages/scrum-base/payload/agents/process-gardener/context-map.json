@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "core": [
+    "agents/process-gardener/core.md"
+  ],
+  "modules": [
+    {
+      "id": "process-gardener.docs-agent-maintain",
+      "triggers": [
+        "docs-agent-maintain"
+      ],
+      "resources": [
+        "agents/process-gardener/modules/docs-agent-maintain.md"
+      ],
+      "requires": [
+        "process-gardener.docs-agent-presets"
+      ]
+    },
+    {
+      "id": "process-gardener.docs-agent-presets",
+      "triggers": [
+        "docs-agent-maintain"
+      ],
+      "resources": [
+        "agents/process-gardener/modules/docs-agent-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "process-gardener.process-routes",
+      "triggers": [
+        "process.route"
+      ],
+      "resources": [
+        "agents/process-gardener/modules/process-routes.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 3584,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

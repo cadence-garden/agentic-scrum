@@ -1,0 +1,5117 @@
+{
+  "schemaVersion": 2,
+  "name": "@cadence-garden/scrum-base",
+  "version": "0.0.0",
+  "entrypoints": {
+    "agent": "docs/scrum/entry.md",
+    "discovery": "docs/scrum/entry.md",
+    "terraforming": "docs/scrum/terraforming.md"
+  },
+  "contextualConduct": {
+    "version": 1,
+    "core": [],
+    "modules": [
+      {
+        "id": "architect.advisory-story-preset",
+        "triggers": [
+          "discovery-arch-story-comment"
+        ],
+        "resources": [
+          "agents/architect/modules/advisory-story-preset.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.direct-presets",
+        "triggers": [
+          "architect.docs-maintain.requested",
+          "architect.spike-propose.requested",
+          "architect.story-comment.requested",
+          "architect.epic-review.requested"
+        ],
+        "resources": [
+          "agents/architect/modules/direct-presets.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.docs-maintain",
+        "triggers": [
+          "arch-docs-maintain"
+        ],
+        "resources": [
+          "agents/architect/modules/docs-maintain.md"
+        ],
+        "requires": [
+          "architect.docs-role-maintain-preset"
+        ]
+      },
+      {
+        "id": "architect.docs-maintain-requested",
+        "triggers": [
+          "architect.docs-maintain.requested"
+        ],
+        "resources": [
+          "agents/architect/modules/docs-maintain-requested.md"
+        ],
+        "requires": [
+          "architect.docs-maintain",
+          "architect.direct-presets"
+        ]
+      },
+      {
+        "id": "architect.docs-role-maintain-preset",
+        "triggers": [
+          "arch-docs-maintain"
+        ],
+        "resources": [
+          "agents/architect/modules/docs-role-maintain-preset.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.epic-review",
+        "triggers": [
+          "discovery-arch-epic-review"
+        ],
+        "resources": [
+          "agents/architect/modules/epic-review.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.epic-review-requested",
+        "triggers": [
+          "architect.epic-review.requested"
+        ],
+        "resources": [
+          "agents/architect/modules/epic-review-requested.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.followup-issue-create-preset",
+        "triggers": [
+          "discovery-arch-epic-review"
+        ],
+        "resources": [
+          "agents/architect/modules/followup-issue-create-preset.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.publisher-writes-preset",
+        "triggers": [
+          "discovery-arch-spike-propose"
+        ],
+        "resources": [
+          "agents/architect/modules/publisher-writes-preset.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.question-card",
+        "triggers": [
+          "question.answer",
+          "question.escalate"
+        ],
+        "resources": [
+          "agents/architect/modules/question-card.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "architect.spike-propose",
+        "triggers": [
+          "discovery-arch-spike-propose"
+        ],
+        "resources": [
+          "agents/architect/modules/spike-propose.md"
+        ],
+        "requires": [
+          "architect.publisher-writes-preset"
+        ]
+      },
+      {
+        "id": "architect.spike-propose-requested",
+        "triggers": [
+          "architect.spike-propose.requested"
+        ],
+        "resources": [
+          "agents/architect/modules/spike-propose-requested.md"
+        ],
+        "requires": [
+          "architect.spike-propose",
+          "architect.direct-presets"
+        ]
+      },
+      {
+        "id": "architect.story-comment",
+        "triggers": [
+          "discovery-arch-story-comment"
+        ],
+        "resources": [
+          "agents/architect/modules/story-comment.md"
+        ],
+        "requires": [
+          "architect.advisory-story-preset"
+        ]
+      },
+      {
+        "id": "architect.story-comment-requested",
+        "triggers": [
+          "architect.story-comment.requested"
+        ],
+        "resources": [
+          "agents/architect/modules/story-comment-requested.md"
+        ],
+        "requires": [
+          "architect.story-comment",
+          "architect.direct-presets"
+        ]
+      },
+      {
+        "id": "backend-developer.delivery-pr",
+        "triggers": [
+          "backend-developer.delivery-pr.assigned"
+        ],
+        "resources": [
+          "agents/backend-developer/modules/delivery-pr.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backend-developer.docs-maintain",
+        "triggers": [
+          "backend-docs-maintain"
+        ],
+        "resources": [
+          "agents/backend-developer/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backend-developer.refinement-assessment",
+        "triggers": [
+          "backend-developer.refinement.requested"
+        ],
+        "resources": [
+          "agents/backend-developer/modules/refinement-assessment.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backend-developer.repository-knowledge",
+        "triggers": [
+          "backend-developer.repository-knowledge.maintain"
+        ],
+        "resources": [
+          "agents/backend-developer/modules/repository-knowledge.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backend-developer.server-assignment",
+        "triggers": [
+          "backend-developer.assignment.requested"
+        ],
+        "resources": [
+          "agents/backend-developer/modules/server-assignment.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backlog-curator.issue-create",
+        "triggers": [
+          "po-backlog-delegate-publisher-issue-create"
+        ],
+        "resources": [
+          "agents/backlog-curator/modules/issue-create.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backlog-curator.issue-update",
+        "triggers": [
+          "po-backlog-delegate-publisher-issue-update"
+        ],
+        "resources": [
+          "agents/backlog-curator/modules/issue-update.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backlog-curator.spike-promote",
+        "triggers": [
+          "discovery-backlog-spike-promote"
+        ],
+        "resources": [
+          "agents/backlog-curator/modules/spike-promote.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backlog-researcher.agenda-questions",
+        "triggers": [
+          "discovery-po-meeting-prepare-backlog-research",
+          "research.backlog.prepare.requested"
+        ],
+        "resources": [
+          "agents/backlog-researcher/modules/agenda-questions.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backlog-researcher.notes",
+        "triggers": [
+          "discovery-po-meeting-backlog-research",
+          "research.backlog.notes.requested"
+        ],
+        "resources": [
+          "agents/backlog-researcher/modules/notes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "backlog-researcher.spike",
+        "triggers": [
+          "discovery-po-spike-backlog-research",
+          "research.backlog.spike.requested"
+        ],
+        "resources": [
+          "agents/backlog-researcher/modules/spike.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "frontend-developer.delivery-pr",
+        "triggers": [
+          "frontend-developer.delivery-pr.assigned"
+        ],
+        "resources": [
+          "agents/frontend-developer/modules/delivery-pr.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "frontend-developer.docs-maintain",
+        "triggers": [
+          "frontend-docs-maintain"
+        ],
+        "resources": [
+          "agents/frontend-developer/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "frontend-developer.refinement-assessment",
+        "triggers": [
+          "frontend-developer.refinement.requested"
+        ],
+        "resources": [
+          "agents/frontend-developer/modules/refinement-assessment.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "frontend-developer.repository-knowledge",
+        "triggers": [
+          "frontend-developer.repository-knowledge.maintain"
+        ],
+        "resources": [
+          "agents/frontend-developer/modules/repository-knowledge.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "frontend-developer.ui-architecture",
+        "triggers": [
+          "frontend-developer.ui-architecture.requested"
+        ],
+        "resources": [
+          "agents/frontend-developer/modules/ui-architecture.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "frontend-developer.ui-assignment",
+        "triggers": [
+          "frontend-developer.assignment.requested"
+        ],
+        "resources": [
+          "agents/frontend-developer/modules/ui-assignment.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "fullstack-developer.cross-stack-assignment",
+        "triggers": [
+          "fullstack-developer.assignment.requested"
+        ],
+        "resources": [
+          "agents/fullstack-developer/modules/cross-stack-assignment.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "fullstack-developer.delivery-pr",
+        "triggers": [
+          "fullstack-developer.delivery-pr.assigned"
+        ],
+        "resources": [
+          "agents/fullstack-developer/modules/delivery-pr.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "fullstack-developer.docs-maintain",
+        "triggers": [
+          "fullstack-docs-maintain"
+        ],
+        "resources": [
+          "agents/fullstack-developer/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "fullstack-developer.refinement-assessment",
+        "triggers": [
+          "fullstack-developer.refinement.requested"
+        ],
+        "resources": [
+          "agents/fullstack-developer/modules/refinement-assessment.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "fullstack-developer.repository-knowledge",
+        "triggers": [
+          "fullstack-developer.repository-knowledge.maintain"
+        ],
+        "resources": [
+          "agents/fullstack-developer/modules/repository-knowledge.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "implementation-planner.docs-maintain",
+        "triggers": [
+          "planner-docs-maintain",
+          "implementation-planner.docs.requested"
+        ],
+        "resources": [
+          "agents/implementation-planner/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "implementation-planner.story-breakdown",
+        "triggers": [
+          "delivery-planner-story-breakdown",
+          "implementation-planner.breakdown.requested"
+        ],
+        "resources": [
+          "agents/implementation-planner/modules/story-breakdown.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "implementation-planner.story-estimate",
+        "triggers": [
+          "delivery-planner-story-estimate",
+          "implementation-planner.estimate.requested"
+        ],
+        "resources": [
+          "agents/implementation-planner/modules/story-estimate.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-action-processor.process-approved-actions",
+        "triggers": [
+          "process-approved-meeting-notes-actions",
+          "meeting-action-processor.action.requested"
+        ],
+        "resources": [
+          "agents/meeting-action-processor/modules/process-approved-actions.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-communications-researcher.notes",
+        "triggers": [
+          "discovery-po-meeting-communications-research",
+          "research.communications.notes.requested"
+        ],
+        "resources": [
+          "agents/meeting-communications-researcher/modules/notes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-communications-researcher.self-call",
+        "triggers": [
+          "research.communications.manual.requested"
+        ],
+        "resources": [
+          "agents/meeting-communications-researcher/modules/self-call.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-communications-researcher.source-acquisition",
+        "triggers": [
+          "research.communications.source.acquire"
+        ],
+        "resources": [
+          "agents/meeting-communications-researcher/modules/source-acquisition.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-communications-researcher.spike",
+        "triggers": [
+          "discovery-po-spike-communications-research",
+          "research.communications.spike.requested"
+        ],
+        "resources": [
+          "agents/meeting-communications-researcher/modules/spike.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-coordinator.notes-process",
+        "triggers": [
+          "discovery-meeting-notes-process",
+          "meeting-coordinator.notes.requested"
+        ],
+        "resources": [
+          "agents/meeting-coordinator/modules/notes-process.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-coordinator.notes-synthesis",
+        "triggers": [
+          "discovery-po-meeting-assessment-create"
+        ],
+        "resources": [
+          "agents/meeting-coordinator/modules/notes-synthesis.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-coordinator.profile-meeting-preparation",
+        "triggers": [
+          "meeting-coordinator.prepare.requested"
+        ],
+        "resources": [
+          "agents/meeting-coordinator/modules/profile-meeting-preparation.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-coordinator.transcript-import",
+        "triggers": [
+          "discovery-meeting-script-process"
+        ],
+        "resources": [
+          "agents/meeting-coordinator/modules/transcript-import.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-documentation-researcher.notes",
+        "triggers": [
+          "discovery-po-meeting-documentation-research",
+          "research.documentation.notes.requested"
+        ],
+        "resources": [
+          "agents/meeting-documentation-researcher/modules/notes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-documentation-researcher.self-call",
+        "triggers": [
+          "research.documentation.manual.requested"
+        ],
+        "resources": [
+          "agents/meeting-documentation-researcher/modules/self-call.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-documentation-researcher.source-acquisition",
+        "triggers": [
+          "research.documentation.source.acquire"
+        ],
+        "resources": [
+          "agents/meeting-documentation-researcher/modules/source-acquisition.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-documentation-researcher.spike",
+        "triggers": [
+          "discovery-po-spike-documentation-research",
+          "research.documentation.spike.requested"
+        ],
+        "resources": [
+          "agents/meeting-documentation-researcher/modules/spike.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-history-researcher.notes",
+        "triggers": [
+          "discovery-po-meeting-history-research",
+          "research.history.notes.requested"
+        ],
+        "resources": [
+          "agents/meeting-history-researcher/modules/notes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-history-researcher.prepare",
+        "triggers": [
+          "discovery-po-meeting-prepare-history-research",
+          "research.history.prepare.requested"
+        ],
+        "resources": [
+          "agents/meeting-history-researcher/modules/prepare.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-history-researcher.self-call",
+        "triggers": [
+          "research.history.manual.requested"
+        ],
+        "resources": [
+          "agents/meeting-history-researcher/modules/self-call.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-history-researcher.source-acquisition",
+        "triggers": [
+          "research.history.source.acquire"
+        ],
+        "resources": [
+          "agents/meeting-history-researcher/modules/source-acquisition.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "meeting-history-researcher.spike",
+        "triggers": [
+          "discovery-po-spike-history-research",
+          "research.history.spike.requested"
+        ],
+        "resources": [
+          "agents/meeting-history-researcher/modules/spike.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "po-researcher.coordinate-requested",
+        "triggers": [
+          "po-researcher.coordinate.requested"
+        ],
+        "resources": [
+          "agents/po-researcher/modules/coordinate-requested.md"
+        ],
+        "requires": [
+          "po-researcher.research-branch-preset"
+        ]
+      },
+      {
+        "id": "po-researcher.extension-requested",
+        "triggers": [
+          "po-researcher.extension.requested"
+        ],
+        "resources": [
+          "agents/po-researcher/modules/extension-requested.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "po-researcher.research-branch-preset",
+        "triggers": [
+          "po-researcher.coordinate.requested"
+        ],
+        "resources": [
+          "agents/po-researcher/modules/research-branch-preset.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "po-researcher.result-received",
+        "triggers": [
+          "po-researcher.result.received"
+        ],
+        "resources": [
+          "agents/po-researcher/modules/result-received.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "process-gardener.docs-agent-maintain",
+        "triggers": [
+          "docs-agent-maintain"
+        ],
+        "resources": [
+          "agents/process-gardener/modules/docs-agent-maintain.md"
+        ],
+        "requires": [
+          "process-gardener.docs-agent-presets"
+        ]
+      },
+      {
+        "id": "process-gardener.docs-agent-presets",
+        "triggers": [
+          "docs-agent-maintain"
+        ],
+        "resources": [
+          "agents/process-gardener/modules/docs-agent-presets.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "process-gardener.process-routes",
+        "triggers": [
+          "process.route"
+        ],
+        "resources": [
+          "agents/process-gardener/modules/process-routes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "product-owner.coordinate",
+        "triggers": [
+          "product-owner.coordinate.requested"
+        ],
+        "resources": [
+          "agents/product-owner/modules/coordinate.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "product-owner.question-card",
+        "triggers": [
+          "question.answer",
+          "question.escalate"
+        ],
+        "resources": [
+          "agents/product-owner/modules/question-card.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "product-owner.refinement-resolve",
+        "triggers": [
+          "discovery-po-meeting-refinement-resolve"
+        ],
+        "resources": [
+          "agents/product-owner/modules/refinement-resolve.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.bug-create",
+        "triggers": [
+          "validation-qa-backlog-bug-create"
+        ],
+        "resources": [
+          "agents/qa/modules/bug-create.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.bug-file",
+        "triggers": [
+          "validation-backlog-bug-file"
+        ],
+        "resources": [
+          "agents/qa/modules/bug-file.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.bug-prepare",
+        "triggers": [
+          "validation-qa-backlog-bug-prepare"
+        ],
+        "resources": [
+          "agents/qa/modules/bug-prepare.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.docs-maintain",
+        "triggers": [
+          "qa-docs-maintain"
+        ],
+        "resources": [
+          "agents/qa/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.question-card",
+        "triggers": [
+          "question.answer",
+          "question.escalate"
+        ],
+        "resources": [
+          "agents/qa/modules/question-card.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.refinement-contribution",
+        "triggers": [
+          "discovery-qa-refinement-comment"
+        ],
+        "resources": [
+          "agents/qa/modules/refinement-contribution.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.status-update",
+        "triggers": [
+          "qa-backlog-status-update"
+        ],
+        "resources": [
+          "agents/qa/modules/status-update.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.story-verify",
+        "triggers": [
+          "validation-story-qa-verify"
+        ],
+        "resources": [
+          "agents/qa/modules/story-verify.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.story-verify-helper",
+        "triggers": [
+          "validation-qa-story-verify"
+        ],
+        "resources": [
+          "agents/qa/modules/story-verify-helper.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.test-plan-update",
+        "triggers": [
+          "qa-backlog-issue-update"
+        ],
+        "resources": [
+          "agents/qa/modules/test-plan-update.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "qa.test-subtasks",
+        "triggers": [
+          "delivery-qa-subtasks-add"
+        ],
+        "resources": [
+          "agents/qa/modules/test-subtasks.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "question-router.route-open-questions",
+        "triggers": [
+          "discovery-open-questions-route",
+          "question-router.route.requested"
+        ],
+        "resources": [
+          "agents/question-router/modules/route-open-questions.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "refinement-coordinator.facilitate",
+        "triggers": [
+          "discovery-po-meeting-refinement-facilitate"
+        ],
+        "resources": [
+          "agents/refinement-coordinator/modules/facilitate.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "refinement-coordinator.questions",
+        "triggers": [
+          "discovery-backlog-questions-resolve",
+          "refinement-coordinator.questions.requested"
+        ],
+        "resources": [
+          "agents/refinement-coordinator/modules/questions.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "refinement-coordinator.refine",
+        "triggers": [
+          "discovery-meeting-refinement-hold",
+          "refinement-coordinator.refine.requested"
+        ],
+        "resources": [
+          "agents/refinement-coordinator/modules/refine.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.breakdown-plan",
+        "triggers": [
+          "delivery-dev-breakdown-plan"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/breakdown-plan.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.breakdown-record",
+        "triggers": [
+          "delivery-dev-subtasks-update"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/breakdown-record.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.bug-investigate",
+        "triggers": [
+          "delivery-dev-bug-investigate"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/bug-investigate.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.bug-repair",
+        "triggers": [
+          "senior-developer.bug-repair.requested"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/bug-repair.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.design-tokens",
+        "triggers": [
+          "delivery-dev-design-tokens"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/design-tokens.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.docs-maintain",
+        "triggers": [
+          "dev-docs-maintain"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.pr-review-respond",
+        "triggers": [
+          "delivery-dev-pr-review-respond"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/pr-review-respond.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.pr-verify",
+        "triggers": [
+          "delivery-dev-pr-verify"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/pr-verify.md"
+        ],
+        "requires": [
+          "senior-developer.verify-evidence-judgment-preset"
+        ]
+      },
+      {
+        "id": "senior-developer.question-card",
+        "triggers": [
+          "question.answer",
+          "question.escalate"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/question-card.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.refinement-comment",
+        "triggers": [
+          "discovery-dev-refinement-comment"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/refinement-comment.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.release-issues-notes",
+        "triggers": [
+          "delivery-dev-release-issues-notes"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/release-issues-notes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.release-line-port",
+        "triggers": [
+          "delivery-dev-release-line-port"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/release-line-port.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.repository-knowledge",
+        "triggers": [
+          "senior-developer.repository-knowledge.maintain"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/repository-knowledge.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.spike-contribution",
+        "triggers": [
+          "senior-developer.spike.contribution"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/spike-contribution.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.spike-poc",
+        "triggers": [
+          "discovery-dev-spike-poc"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/spike-poc.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.story-implement",
+        "triggers": [
+          "delivery-dev-story-implement"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/story-implement.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.story-ship",
+        "triggers": [
+          "delivery-dev-story-ship"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/story-ship.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.technical-breakdown",
+        "triggers": [
+          "delivery-technical-breakdown"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/technical-breakdown.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.technical-description",
+        "triggers": [
+          "discovery-dev-technical-description-draft"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/technical-description.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "senior-developer.verify-evidence-judgment-preset",
+        "triggers": [
+          "delivery-dev-pr-verify"
+        ],
+        "resources": [
+          "agents/senior-developer/modules/verify-evidence-judgment-preset.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "spike-coordinator.body-shape",
+        "triggers": [
+          "discovery-spike-backlog-body-shape"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/body-shape.md"
+        ],
+        "requires": [
+          "spike-coordinator.entry-presets"
+        ]
+      },
+      {
+        "id": "spike-coordinator.contribution-presets",
+        "triggers": [
+          "discovery-backlog-spike-refinement",
+          "discovery-spike-backlog-spike-investigate",
+          "spike-coordinator.investigate.requested"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/contribution-presets.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "spike-coordinator.docs-maintain",
+        "triggers": [
+          "spike-docs-maintain"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "spike-coordinator.entry-presets",
+        "triggers": [
+          "discovery-spike-backlog-spike-create",
+          "discovery-spike-backlog-body-shape",
+          "discovery-spike-meeting-handoff-post",
+          "spike-coordinator.shape.requested"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/entry-presets.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "spike-coordinator.followup-presets",
+        "triggers": [
+          "discovery-backlog-spike-refinement",
+          "spike-coordinator.investigate.requested"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/followup-presets.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "spike-coordinator.handoff-post",
+        "triggers": [
+          "discovery-spike-meeting-handoff-post"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/handoff-post.md"
+        ],
+        "requires": [
+          "spike-coordinator.entry-presets"
+        ]
+      },
+      {
+        "id": "spike-coordinator.investigate-requested",
+        "triggers": [
+          "spike-coordinator.investigate.requested"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/investigate-requested.md"
+        ],
+        "requires": [
+          "spike-coordinator.source-research-presets",
+          "spike-coordinator.contribution-presets",
+          "spike-coordinator.optional-action-presets",
+          "spike-coordinator.followup-presets"
+        ]
+      },
+      {
+        "id": "spike-coordinator.optional-action-presets",
+        "triggers": [
+          "discovery-backlog-spike-refinement",
+          "spike-coordinator.investigate.requested"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/optional-action-presets.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "spike-coordinator.shape-requested",
+        "triggers": [
+          "spike-coordinator.shape.requested"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/shape-requested.md"
+        ],
+        "requires": [
+          "spike-coordinator.entry-presets"
+        ]
+      },
+      {
+        "id": "spike-coordinator.source-research-presets",
+        "triggers": [
+          "discovery-backlog-spike-refinement",
+          "spike-coordinator.investigate.requested"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/source-research-presets.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "spike-coordinator.spike-create",
+        "triggers": [
+          "discovery-spike-backlog-spike-create"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/spike-create.md"
+        ],
+        "requires": [
+          "spike-coordinator.entry-presets"
+        ]
+      },
+      {
+        "id": "spike-coordinator.spike-investigate",
+        "triggers": [
+          "discovery-spike-backlog-spike-investigate"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/spike-investigate.md"
+        ],
+        "requires": [
+          "spike-coordinator.contribution-presets"
+        ]
+      },
+      {
+        "id": "spike-coordinator.spike-refinement",
+        "triggers": [
+          "discovery-backlog-spike-refinement"
+        ],
+        "resources": [
+          "agents/spike-coordinator/modules/spike-refinement.md"
+        ],
+        "requires": [
+          "spike-coordinator.source-research-presets",
+          "spike-coordinator.contribution-presets",
+          "spike-coordinator.optional-action-presets",
+          "spike-coordinator.followup-presets"
+        ]
+      },
+      {
+        "id": "technical-reviewer.approve",
+        "triggers": [
+          "delivery-reviewer-pr-approve",
+          "technical-reviewer.decision.requested"
+        ],
+        "resources": [
+          "agents/technical-reviewer/modules/approve.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "technical-reviewer.changes",
+        "triggers": [
+          "delivery-reviewer-pr-changes-request",
+          "technical-reviewer.decision.requested"
+        ],
+        "resources": [
+          "agents/technical-reviewer/modules/changes.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "technical-reviewer.docs-maintain",
+        "triggers": [
+          "reviewer-docs-maintain"
+        ],
+        "resources": [
+          "agents/technical-reviewer/modules/docs-maintain.md"
+        ],
+        "requires": []
+      },
+      {
+        "id": "technical-reviewer.review",
+        "triggers": [
+          "delivery-reviewer-pr-review",
+          "technical-reviewer.review.requested"
+        ],
+        "resources": [
+          "agents/technical-reviewer/modules/review.md"
+        ],
+        "requires": []
+      }
+    ]
+  },
+  "baseline": [],
+  "ordinaryContext": [],
+  "roles": [
+    {
+      "id": "architect",
+      "entry": "agents/architect/core.md",
+      "domain": "engineering",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/architect/interface.md"
+      ],
+      "extends": {
+        "id": "architect-profession",
+        "revision": "sha256:b0dc240f69d90cc7e0c7a2476d237592490ad13e9c761098481280d4286553d8",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-arch-story-comment",
+            "architect.docs-maintain.requested",
+            "architect.spike-propose.requested",
+            "architect.story-comment.requested",
+            "architect.epic-review.requested",
+            "arch-docs-maintain",
+            "discovery-arch-epic-review",
+            "discovery-arch-spike-propose",
+            "question.answer",
+            "question.escalate"
+          ]
+        },
+        "entry": "agents/architect/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/architect/interface.md"
+        ],
+        "contextMap": "agents/architect/context-map.json"
+      },
+      "mindset": "senior"
+    },
+    {
+      "id": "backend-developer",
+      "entry": "agents/backend-developer/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/backend-developer/interface.md"
+      ],
+      "extends": {
+        "id": "backend-dev",
+        "revision": "sha256:7de4ea44c2323c9bbc0f329500c17721d521489f2e07d64f6e351076cc0e533a",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "backend-developer.delivery-pr.assigned",
+            "backend-docs-maintain",
+            "backend-developer.refinement.requested",
+            "backend-developer.repository-knowledge.maintain",
+            "backend-developer.assignment.requested"
+          ]
+        },
+        "entry": "agents/backend-developer/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/backend-developer/interface.md"
+        ],
+        "contextMap": "agents/backend-developer/context-map.json"
+      }
+    },
+    {
+      "id": "backlog-curator",
+      "entry": "agents/backlog-curator/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/backlog-curator/interface.md"
+      ],
+      "extends": {
+        "id": "product-manager",
+        "revision": "sha256:2b3bc9c9894093b413933187f95c42c321c0630b71641eeda6068589dc01e228",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "po-backlog-delegate-publisher-issue-create",
+            "po-backlog-delegate-publisher-issue-update",
+            "discovery-backlog-spike-promote"
+          ]
+        },
+        "entry": "agents/backlog-curator/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/backlog-curator/interface.md"
+        ],
+        "contextMap": "agents/backlog-curator/context-map.json"
+      }
+    },
+    {
+      "id": "backlog-researcher",
+      "entry": "agents/backlog-researcher/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/backlog-researcher/interface.md"
+      ],
+      "extends": {
+        "id": "business-analyst",
+        "revision": "sha256:a53af59cc1e9d6c2212e3986fe53313bb51f14a67acfa95ea3df2156a6ba9d03",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-po-meeting-prepare-backlog-research",
+            "research.backlog.prepare.requested",
+            "discovery-po-meeting-backlog-research",
+            "research.backlog.notes.requested",
+            "discovery-po-spike-backlog-research",
+            "research.backlog.spike.requested"
+          ]
+        },
+        "entry": "agents/backlog-researcher/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/backlog-researcher/interface.md"
+        ],
+        "contextMap": "agents/backlog-researcher/context-map.json"
+      }
+    },
+    {
+      "id": "frontend-developer",
+      "entry": "agents/frontend-developer/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/frontend-developer/interface.md"
+      ],
+      "extends": {
+        "id": "frontend-dev",
+        "revision": "sha256:de1bc60e76aba1a83ca088186ab7606e8ccf80656bc93de061cbb95ea809d5af",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "frontend-developer.delivery-pr.assigned",
+            "frontend-docs-maintain",
+            "frontend-developer.refinement.requested",
+            "frontend-developer.repository-knowledge.maintain",
+            "frontend-developer.ui-architecture.requested",
+            "frontend-developer.assignment.requested"
+          ]
+        },
+        "entry": "agents/frontend-developer/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/frontend-developer/interface.md"
+        ],
+        "contextMap": "agents/frontend-developer/context-map.json"
+      }
+    },
+    {
+      "id": "fullstack-developer",
+      "entry": "agents/fullstack-developer/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/fullstack-developer/interface.md"
+      ],
+      "extends": {
+        "id": "developer",
+        "revision": "sha256:87d9e676a1a26d30f6b28d9268177474263d71aade4f840486bef4dba2abc00d",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "fullstack-developer.assignment.requested",
+            "fullstack-developer.delivery-pr.assigned",
+            "fullstack-docs-maintain",
+            "fullstack-developer.refinement.requested",
+            "fullstack-developer.repository-knowledge.maintain"
+          ]
+        },
+        "entry": "agents/fullstack-developer/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/fullstack-developer/interface.md"
+        ],
+        "contextMap": "agents/fullstack-developer/context-map.json"
+      }
+    },
+    {
+      "id": "implementation-planner",
+      "entry": "agents/implementation-planner/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/implementation-planner/interface.md"
+      ],
+      "extends": {
+        "id": "developer",
+        "revision": "sha256:87d9e676a1a26d30f6b28d9268177474263d71aade4f840486bef4dba2abc00d",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "planner-docs-maintain",
+            "implementation-planner.docs.requested",
+            "delivery-planner-story-breakdown",
+            "implementation-planner.breakdown.requested",
+            "delivery-planner-story-estimate",
+            "implementation-planner.estimate.requested"
+          ]
+        },
+        "entry": "agents/implementation-planner/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/implementation-planner/interface.md"
+        ],
+        "contextMap": "agents/implementation-planner/context-map.json"
+      }
+    },
+    {
+      "id": "meeting-action-processor",
+      "entry": "agents/meeting-action-processor/core.md",
+      "domain": "product",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/meeting-action-processor/interface.md"
+      ],
+      "extends": {
+        "id": "project-manager",
+        "revision": "sha256:5e50d06826d550fc94d4d569505c705d4a7e3141f541fcd35ea350fab77e1002",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "process-approved-meeting-notes-actions",
+            "meeting-action-processor.action.requested"
+          ]
+        },
+        "entry": "agents/meeting-action-processor/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/meeting-action-processor/interface.md"
+        ],
+        "contextMap": "agents/meeting-action-processor/context-map.json"
+      }
+    },
+    {
+      "id": "meeting-communications-researcher",
+      "entry": "agents/meeting-communications-researcher/core.md",
+      "domain": "product",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/meeting-communications-researcher/interface.md"
+      ],
+      "extends": {
+        "id": "business-analyst",
+        "revision": "sha256:a53af59cc1e9d6c2212e3986fe53313bb51f14a67acfa95ea3df2156a6ba9d03",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-po-meeting-communications-research",
+            "research.communications.notes.requested",
+            "research.communications.manual.requested",
+            "research.communications.source.acquire",
+            "discovery-po-spike-communications-research",
+            "research.communications.spike.requested"
+          ]
+        },
+        "entry": "agents/meeting-communications-researcher/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/meeting-communications-researcher/interface.md"
+        ],
+        "contextMap": "agents/meeting-communications-researcher/context-map.json"
+      }
+    },
+    {
+      "id": "meeting-coordinator",
+      "entry": "agents/meeting-coordinator/core.md",
+      "domain": "product",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/meeting-coordinator/interface.md"
+      ],
+      "extends": {
+        "id": "project-manager",
+        "revision": "sha256:5e50d06826d550fc94d4d569505c705d4a7e3141f541fcd35ea350fab77e1002",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-meeting-notes-process",
+            "meeting-coordinator.notes.requested",
+            "discovery-po-meeting-assessment-create",
+            "meeting-coordinator.prepare.requested",
+            "discovery-meeting-script-process"
+          ]
+        },
+        "entry": "agents/meeting-coordinator/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/meeting-coordinator/interface.md"
+        ],
+        "contextMap": "agents/meeting-coordinator/context-map.json"
+      }
+    },
+    {
+      "id": "meeting-documentation-researcher",
+      "entry": "agents/meeting-documentation-researcher/core.md",
+      "domain": "product",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/meeting-documentation-researcher/interface.md"
+      ],
+      "extends": {
+        "id": "business-analyst",
+        "revision": "sha256:a53af59cc1e9d6c2212e3986fe53313bb51f14a67acfa95ea3df2156a6ba9d03",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-po-meeting-documentation-research",
+            "research.documentation.notes.requested",
+            "research.documentation.manual.requested",
+            "research.documentation.source.acquire",
+            "discovery-po-spike-documentation-research",
+            "research.documentation.spike.requested"
+          ]
+        },
+        "entry": "agents/meeting-documentation-researcher/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/meeting-documentation-researcher/interface.md"
+        ],
+        "contextMap": "agents/meeting-documentation-researcher/context-map.json"
+      }
+    },
+    {
+      "id": "meeting-history-researcher",
+      "entry": "agents/meeting-history-researcher/core.md",
+      "domain": "product",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/meeting-history-researcher/interface.md"
+      ],
+      "extends": {
+        "id": "business-analyst",
+        "revision": "sha256:a53af59cc1e9d6c2212e3986fe53313bb51f14a67acfa95ea3df2156a6ba9d03",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-po-meeting-history-research",
+            "research.history.notes.requested",
+            "discovery-po-meeting-prepare-history-research",
+            "research.history.prepare.requested",
+            "research.history.manual.requested",
+            "research.history.source.acquire",
+            "discovery-po-spike-history-research",
+            "research.history.spike.requested"
+          ]
+        },
+        "entry": "agents/meeting-history-researcher/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/meeting-history-researcher/interface.md"
+        ],
+        "contextMap": "agents/meeting-history-researcher/context-map.json"
+      }
+    },
+    {
+      "id": "po-researcher",
+      "entry": "agents/po-researcher/core.md",
+      "domain": "product",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/po-researcher/interface.md"
+      ],
+      "extends": {
+        "id": "business-analyst",
+        "revision": "sha256:a53af59cc1e9d6c2212e3986fe53313bb51f14a67acfa95ea3df2156a6ba9d03",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "po-researcher.coordinate.requested",
+            "po-researcher.extension.requested",
+            "po-researcher.result.received"
+          ]
+        },
+        "entry": "agents/po-researcher/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/po-researcher/interface.md"
+        ],
+        "contextMap": "agents/po-researcher/context-map.json"
+      }
+    },
+    {
+      "id": "process-gardener",
+      "entry": "agents/process-gardener/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/process-gardener/interface.md"
+      ],
+      "extends": {
+        "id": "gardener",
+        "revision": "sha256:e5ede1f404ebbf37befd8e36491f30bd91d5763152f81822160495eb24195ed9",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "docs-agent-maintain"
+          ]
+        },
+        "entry": "agents/process-gardener/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/process-gardener/interface.md"
+        ],
+        "contextMap": "agents/process-gardener/context-map.json"
+      },
+      "mindset": "senior",
+      "contextMap": "layers/process-gardener.context-map.json"
+    },
+    {
+      "id": "product-owner",
+      "entry": "agents/product-owner/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/product-owner/interface.md"
+      ],
+      "extends": {
+        "id": "product-manager",
+        "revision": "sha256:2b3bc9c9894093b413933187f95c42c321c0630b71641eeda6068589dc01e228",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "product-owner.coordinate.requested",
+            "question.answer",
+            "question.escalate",
+            "discovery-po-meeting-refinement-resolve"
+          ]
+        },
+        "entry": "agents/product-owner/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/product-owner/interface.md"
+        ],
+        "contextMap": "agents/product-owner/context-map.json"
+      },
+      "mindset": "senior"
+    },
+    {
+      "id": "qa",
+      "entry": "agents/qa/core.md",
+      "domain": "qa",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/qa/interface.md"
+      ],
+      "extends": {
+        "id": "qa-engineer",
+        "revision": "sha256:a543b02f7e1b902cc8ce0039837b95e3a35e27433241b4103abfd238a48332d6",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "validation-qa-backlog-bug-create",
+            "validation-backlog-bug-file",
+            "validation-qa-backlog-bug-prepare",
+            "qa-docs-maintain",
+            "question.answer",
+            "question.escalate",
+            "discovery-qa-refinement-comment",
+            "qa-backlog-status-update",
+            "validation-story-qa-verify",
+            "validation-qa-story-verify",
+            "qa-backlog-issue-update",
+            "delivery-qa-subtasks-add"
+          ]
+        },
+        "entry": "agents/qa/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/qa/interface.md"
+        ],
+        "contextMap": "agents/qa/context-map.json"
+      },
+      "mindset": "senior"
+    },
+    {
+      "id": "question-router",
+      "entry": "agents/question-router/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/question-router/interface.md"
+      ],
+      "extends": {
+        "id": "project-manager",
+        "revision": "sha256:5e50d06826d550fc94d4d569505c705d4a7e3141f541fcd35ea350fab77e1002",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-open-questions-route",
+            "question-router.route.requested"
+          ]
+        },
+        "entry": "agents/question-router/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/question-router/interface.md"
+        ],
+        "contextMap": "agents/question-router/context-map.json"
+      }
+    },
+    {
+      "id": "refinement-coordinator",
+      "entry": "agents/refinement-coordinator/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/refinement-coordinator/interface.md"
+      ],
+      "extends": {
+        "id": "project-manager",
+        "revision": "sha256:5e50d06826d550fc94d4d569505c705d4a7e3141f541fcd35ea350fab77e1002",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-po-meeting-refinement-facilitate",
+            "discovery-backlog-questions-resolve",
+            "refinement-coordinator.questions.requested",
+            "discovery-meeting-refinement-hold",
+            "refinement-coordinator.refine.requested"
+          ]
+        },
+        "entry": "agents/refinement-coordinator/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/refinement-coordinator/interface.md"
+        ],
+        "contextMap": "agents/refinement-coordinator/context-map.json"
+      }
+    },
+    {
+      "id": "senior-developer",
+      "entry": "agents/senior-developer/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/senior-developer/interface.md"
+      ],
+      "extends": {
+        "id": "developer",
+        "revision": "sha256:87d9e676a1a26d30f6b28d9268177474263d71aade4f840486bef4dba2abc00d",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "delivery-dev-breakdown-plan",
+            "delivery-dev-subtasks-update",
+            "delivery-dev-bug-investigate",
+            "senior-developer.bug-repair.requested",
+            "delivery-dev-design-tokens",
+            "dev-docs-maintain",
+            "delivery-dev-pr-review-respond",
+            "delivery-dev-pr-verify",
+            "question.answer",
+            "question.escalate",
+            "discovery-dev-refinement-comment",
+            "delivery-dev-release-issues-notes",
+            "delivery-dev-release-line-port",
+            "senior-developer.repository-knowledge.maintain",
+            "senior-developer.spike.contribution",
+            "discovery-dev-spike-poc",
+            "delivery-dev-story-implement",
+            "delivery-dev-story-ship",
+            "delivery-technical-breakdown",
+            "discovery-dev-technical-description-draft"
+          ]
+        },
+        "entry": "agents/senior-developer/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/senior-developer/interface.md"
+        ],
+        "contextMap": "agents/senior-developer/context-map.json"
+      },
+      "mindset": "senior"
+    },
+    {
+      "id": "spike-coordinator",
+      "entry": "agents/spike-coordinator/core.md",
+      "domain": "product",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/spike-coordinator/interface.md"
+      ],
+      "extends": {
+        "id": "project-manager",
+        "revision": "sha256:5e50d06826d550fc94d4d569505c705d4a7e3141f541fcd35ea350fab77e1002",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "discovery-spike-backlog-body-shape",
+            "discovery-backlog-spike-refinement",
+            "discovery-spike-backlog-spike-investigate",
+            "spike-coordinator.investigate.requested",
+            "spike-docs-maintain",
+            "discovery-spike-backlog-spike-create",
+            "discovery-spike-meeting-handoff-post",
+            "spike-coordinator.shape.requested"
+          ]
+        },
+        "entry": "agents/spike-coordinator/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/spike-coordinator/interface.md"
+        ],
+        "contextMap": "agents/spike-coordinator/context-map.json"
+      }
+    },
+    {
+      "id": "technical-reviewer",
+      "entry": "agents/technical-reviewer/core.md",
+      "domain": "assistant",
+      "context": [],
+      "delegation": [],
+      "interface": [
+        "agents/technical-reviewer/interface.md"
+      ],
+      "extends": {
+        "id": "code-reviewer",
+        "revision": "sha256:f96771728a10062cdde79e100f3e2825648b87739bccc17cd029c75645a03d66",
+        "patterns": "installed"
+      },
+      "contextual": {
+        "when": {
+          "capabilityIds": [
+            "delivery-reviewer-pr-approve",
+            "technical-reviewer.decision.requested",
+            "delivery-reviewer-pr-changes-request",
+            "reviewer-docs-maintain",
+            "delivery-reviewer-pr-review",
+            "technical-reviewer.review.requested"
+          ]
+        },
+        "entry": "agents/technical-reviewer/core.md",
+        "context": [],
+        "delegation": [],
+        "interface": [
+          "agents/technical-reviewer/interface.md"
+        ],
+        "contextMap": "agents/technical-reviewer/context-map.json"
+      }
+    }
+  ],
+  "roleExtensions": [],
+  "capabilities": [
+    {
+      "id": "arch-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = architect: audit the documents the architect role owns and return the proposals untouched.",
+      "actor": "architect",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "architect"
+      }
+    },
+    {
+      "id": "backend-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = backend-developer: audit the documents the backend-developer role owns and return the proposals untouched.",
+      "actor": "backend-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "backend-developer"
+      }
+    },
+    {
+      "id": "dev-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = senior-developer: audit the documents the senior-developer role owns and return the proposals untouched.",
+      "actor": "senior-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "senior-developer"
+      }
+    },
+    {
+      "id": "frontend-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = frontend-developer: audit the documents the frontend-developer role owns and return the proposals untouched.",
+      "actor": "frontend-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "frontend-developer"
+      }
+    },
+    {
+      "id": "fullstack-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = fullstack-developer: audit the documents the fullstack-developer role owns and return the proposals untouched.",
+      "actor": "fullstack-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "fullstack-developer"
+      }
+    },
+    {
+      "id": "planner-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = implementation-planner: audit the documents the implementation-planner role owns and return the proposals untouched.",
+      "actor": "implementation-planner",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "implementation-planner"
+      }
+    },
+    {
+      "id": "po-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = product-owner: audit the documents the product-owner role owns and return the proposals untouched.",
+      "actor": "documentation-maintainer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "product-owner"
+      }
+    },
+    {
+      "id": "qa-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = qa: audit the documents the qa role owns and return the proposals untouched.",
+      "actor": "qa",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "qa"
+      }
+    },
+    {
+      "id": "reviewer-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = technical-reviewer: audit the documents the technical-reviewer role owns and return the proposals untouched.",
+      "actor": "technical-reviewer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "technical-reviewer"
+      }
+    },
+    {
+      "id": "spike-docs-maintain",
+      "description": "Alias of role-docs-maintain with role = spike-coordinator: audit the documents the spike-coordinator role owns and return the proposals untouched.",
+      "actor": "spike-coordinator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "role-docs-maintain",
+      "parameters": {
+        "role": "spike-coordinator"
+      }
+    },
+    {
+      "id": "crud-issue-spike",
+      "description": "Alias of crud-issue with type = spike: create, update or read one Spike issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "spike"
+      }
+    },
+    {
+      "id": "crud-issue-epic",
+      "description": "Alias of crud-issue with type = epic: create, update or read one Epic issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "epic"
+      }
+    },
+    {
+      "id": "crud-issue-story",
+      "description": "Alias of crud-issue with type = story: create, update or read one Story issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "story"
+      }
+    },
+    {
+      "id": "crud-issue-task",
+      "description": "Alias of crud-issue with type = task: create, update or read one Task issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "task"
+      }
+    },
+    {
+      "id": "crud-issue-bug",
+      "description": "Alias of crud-issue with type = bug: create, update or read one Bug issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "bug"
+      }
+    },
+    {
+      "id": "crud-issue-doc",
+      "description": "Alias of crud-issue with type = doc: create, update or read one Doc issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "doc"
+      }
+    },
+    {
+      "id": "crud-issue-meeting-notes",
+      "description": "Alias of crud-issue with type = meeting-notes: create, update or read one Meeting Notes issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "meeting-notes"
+      }
+    },
+    {
+      "id": "crud-issue-transcript",
+      "description": "Alias of crud-issue with type = transcript: create, update or read one Transcript issue from an exact caller-accepted payload, verified by read-back.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "transcript"
+      }
+    },
+    {
+      "id": "crud-issue-assistant",
+      "description": "Alias of crud-issue with type = assistant: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "assistant"
+      }
+    },
+    {
+      "id": "crud-issue-skill",
+      "description": "Alias of crud-issue with type = skill: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "skill"
+      }
+    },
+    {
+      "id": "crud-issue-flow",
+      "description": "Alias of crud-issue with type = flow: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "flow"
+      }
+    },
+    {
+      "id": "crud-issue-standard",
+      "description": "Alias of crud-issue with type = standard: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "standard"
+      }
+    },
+    {
+      "id": "crud-issue-case-record",
+      "description": "Alias of crud-issue with type = case-record: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "case-record"
+      }
+    },
+    {
+      "id": "crud-issue-resolution-loop",
+      "description": "Alias of crud-issue with type = resolution-loop: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "resolution-loop"
+      }
+    },
+    {
+      "id": "crud-issue-qa-fixture",
+      "description": "Alias of crud-issue with type = qa-fixture: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "qa-fixture"
+      }
+    },
+    {
+      "id": "crud-issue-communication-ticket",
+      "description": "Alias of crud-issue with type = communication-ticket: one issue write of a type the deployment's binding declares; without that binding row the write returns a type gap.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "type": "communication-ticket"
+      }
+    },
+    {
+      "id": "crud-issue-templates",
+      "description": "Alias of crud-issue with operation = read-type: return one type row (required headings, parent rule, exemplar) from the type table or the binding.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": [],
+      "aliasOf": "crud-issue",
+      "parameters": {
+        "operation": "read-type"
+      }
+    },
+    {
+      "id": "discovery-arch-epic-review",
+      "description": "Advisory, comment-only architecture review of one Epic; disabled in refinement until the Architect role is described and kept only as a definition for re-enablement.",
+      "actor": "architect",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/architect/discovery-arch-epic-review/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-arch-spike-propose",
+      "description": "For one item, name any material architecture unknown and propose a Spike question with its evidence target, optionally as one advisory comment through Publisher; never creates the Spike.",
+      "actor": "architect",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/architect/discovery-arch-spike-propose/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-arch-story-comment",
+      "description": "Add exactly one non-duplicated architectural perspective to one Story by forwarding `role = architect`, `artifact = story` to the shared advisory contribution procedure (planned).",
+      "actor": "architect",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/architect/discovery-arch-story-comment/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-backlog-spike-promote",
+      "description": "Carry the accepted Resolution of one source Spike into the backlog; Backlog Curator executes and verifies each human-approved create, update, link and documentation action, then completes the Spike only when every action is verified.",
+      "actor": "backlog-curator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/backlog-curator/discovery-backlog-spike-promote/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "po-backlog-delegate-publisher-issue-create",
+      "description": "Create one new backlog item, or reuse the matching one, from a single authorized request on the Create authorized issue ticket; Backlog Curator checks the request, reconciles duplicates, freezes the payload and hands it to Publisher, then verifies the read-back.",
+      "actor": "backlog-curator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/backlog-curator/po-backlog-delegate-publisher-issue-create/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "po-backlog-delegate-publisher-issue-update",
+      "description": "Apply one exact, authorized change to one existing issue (title, body or named section, field values, or one parent or blocking link) from the Update authorized issue ticket; Backlog Curator checks the revision, freezes the change, hands it to Publisher and verifies the saved revision.",
+      "actor": "backlog-curator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/backlog-curator/po-backlog-delegate-publisher-issue-update/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-po-meeting-backlog-research",
+      "description": "Backlog Researcher checks one meeting Notes topic against the backlog scope the caller delivers and returns existing Epics, related children, open Spikes, overlap, current state and comparable priority with its scale. Read-only.",
+      "actor": "backlog-researcher",
+      "status": "active",
+      "public": false,
+      "entry": "skills/backlog-researcher/discovery-po-meeting-backlog-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-meeting-prepare-backlog-research",
+      "description": "Backlog Researcher reads the ordered candidate issues a meeting-preparation caller delivers and returns the questions in them that are still unanswered, each with options, a recommendation, evidence and a sourced priority. Read-only.",
+      "actor": "backlog-researcher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/backlog-researcher/discovery-po-meeting-prepare-backlog-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-spike-backlog-research",
+      "description": "Backlog Researcher reads the backlog scope a caller delivers for one Spike question and returns related work, overlap, sourced priority and the gaps that remain, as an attributable receipt. Read-only; the caller persists.",
+      "actor": "backlog-researcher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/backlog-researcher/discovery-po-spike-backlog-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "crud-issue",
+      "description": "Create, update or read one work-item issue of a declared type from an exact caller-accepted payload: the crud-issue script checks the ticket against the type table and the target binding and plans the writes; Instance CRUD executes them for Publisher and verifies by read-back. The seventeen crud-issue-<type> IDs are aliases with the type fixed.",
+      "actor": "publisher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/crud/crud-issue/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "role-docs-maintain",
+      "description": "Audit the documents one scrum-base role owns through the shared docs-role-maintain procedure: the card names the role, Documentation Maintainer runs the audit, and the proposals return untouched to the caller. The ten per-role IDs (backend-docs-maintain, po-docs-maintain, …) are aliases of this Skill with the role fixed.",
+      "actor": "documentation-maintainer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/docs/role-docs-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "delivery-evidence-judge-assess",
+      "description": "Evidence Judge's read-only, blind judgment of one exact revision; it returns proven, not proven or contradicted for each verbatim criterion against raw captured evidence. Called by Senior Developer during pre-publication verification.",
+      "actor": "evidence-judge",
+      "status": "active",
+      "public": false,
+      "entry": "skills/evidence-judge/delivery-evidence-judge-assess/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "answer-questions",
+      "description": "Core Flow that selects up to five issues whose open question cards were escalated to the person, from the launching profile variant's board configuration, and has the Refinement Coordinator run a human-present answering session that hands each answer to the escalating top Gardener, accepting only attributable answers with publication readback.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/answer-questions/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "break-down-stories",
+      "description": "Core Flow that picks admitted Stories waiting for a technical breakdown from the launching profile variant's board configuration, sends them with a filled Technical Breakdown card to Senior Developer and moves a Story to Technical Breakdown / Done only after the returned plan, Dev Tasks and criterion coverage read back.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/break-down-stories/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "implement-stories",
+      "description": "Core Flow that selects admitted items through the launching profile variant's selection binding (default: Delivery / Ready), sends them to Senior Developer for Story delivery and records the Evaluation checkpoint only for PRs verified Ready for review at their current head.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/implement-stories/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "peer-review",
+      "description": "Core Flow that chooses a pull request ready for review (named, handed over from Delivery or found in a configured scope), sends it at its exact head with a filled Review the PR card to Technical Reviewer and accepts only a decision whose reviewed SHA equals the current head and whose receipt reads back; it never merges.",
+      "actor": "technical-reviewer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/peer-review/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "process-meeting-notes",
+      "description": "Flow that selects one reviewed Meeting Notes item with human-approved actions through the profile's selection binding (default: the Meeting Notes / Ready queue), claims it, sends a filled Process Meeting Notes card to Meeting Action Processor, verifies the returned links and alone decides its completion (default Meeting Notes / Done). Runs on a manual request or the profile's configured trigger.",
+      "actor": "meeting-action-processor",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/process-meeting-notes/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "promote-spikes",
+      "description": "Core Flow that takes one Spike with an accepted lead PO Resolution and an approved action plan through the profile's selection binding (default: the Spike Promotion queue), has the Backlog Curator carry out the approved actions and completes the source Spike only after every resulting item, document and link is verified.",
+      "actor": "backlog-curator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/flows/promote-spikes/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "refine-backlog",
+      "description": "Core Flow that selects up to five backlog items from the launching profile variant's board configuration, delegates their refinement to the Refinement Coordinator and accepts an item as refined only when every expected contributor has returned an explicit disposition and Product Owner has resolved it.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/refine-backlog/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "refine-spikes",
+      "description": "Core Flow that takes eligible Spikes one at a time through the profile's selection binding (default: the Spike Refinement queue), fills the Refine Spikes ticket and hands each to the Spike Coordinator, then accepts only a correlated, evidenced investigation result or keeps an explicit partial or blocked checkpoint.",
+      "actor": "spike-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/refine-spikes/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "summarize-transcripts",
+      "description": "Discovery Flow that selects and claims eligible meeting transcripts through the profile's selection binding (default: the board queue) and sends each one on its own Notes card to Meeting Coordinator, then accepts the verified Notes result. Run on a manual request or the configured trigger of an installed profile variant.",
+      "actor": "meeting-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/flows/summarize-transcripts/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "delivery-planner-story-breakdown",
+      "description": "Propose implementation subtasks for the one Story delivered in a filled Story breakdown ticket. Map every subtask to the acceptance criteria it serves, order the subtasks with their prerequisites, list uncovered criteria and flag an oversized Story. Advisory only; nothing is created.",
+      "actor": "implementation-planner",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/implementation-planner/delivery-planner-story-breakdown/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "delivery-planner-story-estimate",
+      "description": "Propose an estimate for the one Story or subtask delivered in a filled Story estimate ticket. Story Points on 1, 2, 3, 5, 8 only for a confirmed functional User Story, a relative effort note for a subtask, no SP for any other type, always with recorded assumptions. Advisory only; no field is written.",
+      "actor": "implementation-planner",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/implementation-planner/delivery-planner-story-estimate/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-meeting-notes-process",
+      "description": "Turn the actual transcript of one meeting into source-linked Meeting Notes and proposed actions for human review, with four owner-mediated research branches, Publisher persistence and conditional classification. Selected when a caller sends one transcript on the Summarize Transcripts card to Meeting Coordinator.",
+      "actor": "meeting-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/meetings/discovery-meeting-notes-process/SKILL.md",
+      "context": [
+        "docs/scrum/meeting-workspace.md"
+      ],
+      "prerequisites": [
+        "Selected confirmed meeting profile and proven provider capabilities for requested effects"
+      ]
+    },
+    {
+      "id": "discovery-meeting-script-process",
+      "description": "Import one ready meeting transcript verbatim from its exact configured source into the meeting's preparation document as a transcript child, with provenance and SHA-256, without producing Notes. Selected only by a direct authorized import request to Meeting Coordinator.",
+      "actor": "meeting-coordinator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/meetings/discovery-meeting-script-process/SKILL.md",
+      "context": [
+        "docs/scrum/meeting-workspace.md"
+      ],
+      "prerequisites": [
+        "Selected confirmed meeting profile and proven provider capabilities for requested effects"
+      ]
+    },
+    {
+      "id": "discovery-po-meeting-assessment-create",
+      "description": "Reconcile one meeting's transcript, topic draft and four research dispositions into one readable Meeting Notes document, preserving human edits, decisions and unresolved actions, and hand it to Publisher for the requested save. Selected by Meeting Coordinator inside the Notes Skill, or for one scoped manual assessment.",
+      "actor": "meeting-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/meetings/discovery-po-meeting-assessment-create/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "process-approved-meeting-notes-actions",
+      "description": "Execute the actions a human approved in one reviewed Meeting Notes item (agenda placements, linked-issue comments, document changes, approved Spikes) through their proper owners, and return verified links, withheld actions and the outstanding scope. Selected by a filled Process Meeting Notes card sent to Meeting Action Processor.",
+      "actor": "meeting-action-processor",
+      "status": "active",
+      "public": false,
+      "entry": "skills/meetings/process-approved-meeting-notes-actions/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "docs-agent-maintain",
+      "description": "Multi-role documentation audit. Process Gardener sends each selected role's documentation-maintenance entry its own card, joins the results, flags cross-role gaps and returns proposals only.",
+      "actor": "process-gardener",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/process-gardener/docs-agent-maintain/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-po-meeting-refinement-resolve",
+      "description": "Product Owner decides accept, revise or defer for one refined item once every expected contributor has given an explicit disposition, and composes the resolution for Publisher. Planned; not active.",
+      "actor": "product-owner",
+      "status": "active",
+      "public": false,
+      "entry": "skills/product-owner/discovery-po-meeting-refinement-resolve/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "delivery-qa-subtasks-add",
+      "description": "QA — add test subtasks and test plan outline. Context: story. Level: L3. Status: planned. No active public parent flow.",
+      "actor": "qa",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/qa/delivery-qa-subtasks-add/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md"
+      ],
+      "prerequisites": [
+        "selected project and process policy",
+        "configured capability prerequisites",
+        "actual runtime/provider access"
+      ]
+    },
+    {
+      "id": "discovery-qa-refinement-comment",
+      "description": "QA — post Refinement — QA on ready-for-refinement issues. Scenario- and journey-oriented testability. Parent: discovery-meeting-refinement-hold.",
+      "actor": "qa",
+      "status": "active",
+      "public": false,
+      "entry": "skills/qa/discovery-qa-refinement-comment/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/refinement.md",
+        "skills/qa/discovery-qa-refinement-comment/ticket.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum refinement gates and conditional estimation policy"
+      ]
+    },
+    {
+      "id": "qa-backlog-issue-update",
+      "description": "QA — update bug or story test-plan section. Contexts: bug, story. Level: L3. Status: planned.",
+      "actor": "qa",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/qa/qa-backlog-issue-update/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md"
+      ],
+      "prerequisites": [
+        "selected project and process policy",
+        "configured capability prerequisites",
+        "actual runtime/provider access"
+      ]
+    },
+    {
+      "id": "qa-backlog-status-update",
+      "description": "QA — set in qa, complete, returned on story; complete on bug. Level: L3. Status: planned. Parent flow: validation-story-qa-verify.",
+      "actor": "qa",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/qa/qa-backlog-status-update/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md"
+      ],
+      "prerequisites": [
+        "selected project and process policy",
+        "configured capability prerequisites",
+        "actual runtime/provider access"
+      ]
+    },
+    {
+      "id": "validation-backlog-bug-file",
+      "description": "QA files one bug end to end from a symptom, a link to the original report or a failed verification-run case: tracker template, duplicate check, one bug type, gate, default assignee, parent placement and verified readback. Investigation starts later, when a developer takes the Bug into Delivery. Only QA files bugs.",
+      "actor": "qa",
+      "status": "active",
+      "public": true,
+      "entry": "skills/qa/validation-backlog-bug-file/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "validation-qa-backlog-bug-create",
+      "description": "QA — create Bug only via po-backlog-delegate-publisher-issue-create. Context: bug. Level: L3. Parent flows: validation-backlog-bug-file and the validation-story-qa-verify fail path. Delegated wrapper with a required-field gate.",
+      "actor": "qa",
+      "status": "active",
+      "public": false,
+      "entry": "skills/qa/validation-qa-backlog-bug-create/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md"
+      ],
+      "prerequisites": [
+        "selected project and process policy",
+        "configured capability prerequisites",
+        "actual runtime/provider access"
+      ]
+    },
+    {
+      "id": "validation-qa-backlog-bug-prepare",
+      "description": "QA prepares an observation-based Bug report for an existing caller. Returns content and evidence only; never creates an issue: only Publisher writes, through `crud-issue`.",
+      "actor": "qa",
+      "status": "active",
+      "public": false,
+      "entry": "skills/qa/validation-qa-backlog-bug-prepare/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md"
+      ],
+      "prerequisites": [
+        "selected project and process policy",
+        "configured capability prerequisites",
+        "actual runtime/provider access"
+      ]
+    },
+    {
+      "id": "validation-qa-story-verify",
+      "description": "QA — execute Test Plan from ready for qa. Context: story. Level: L3. Status: planned. Parent flow: validation-story-qa-verify.",
+      "actor": "qa",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/qa/validation-qa-story-verify/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md"
+      ],
+      "prerequisites": [
+        "selected project and process policy",
+        "configured capability prerequisites",
+        "actual runtime/provider access"
+      ]
+    },
+    {
+      "id": "validation-story-qa-verify",
+      "description": "Execute Test Plan from ready for qa; complete or returned + bug. Planned skill. ",
+      "actor": "qa",
+      "status": "planned",
+      "public": true,
+      "entry": "skills/qa/validation-story-qa-verify/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md"
+      ],
+      "prerequisites": [
+        "selected project and process policy",
+        "configured capability prerequisites",
+        "actual runtime/provider access"
+      ]
+    },
+    {
+      "id": "discovery-open-questions-route",
+      "description": "Recommend, for each open question a caller delivers, the evidenced area owner who can answer it and the route the selected process profile allows, or return the ownership gap. Routes only; never answers or assigns.",
+      "actor": "question-router",
+      "status": "active",
+      "public": false,
+      "entry": "skills/question-router/discovery-open-questions-route/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-backlog-questions-resolve",
+      "description": "Answer the open question cards escalated to the person for the one to five issues delivered in a filled Answer Questions ticket, with the operator present. Show each card at the level the top Gardener recorded, hand every answer to that Gardener as a reply to the open card, render the recorded answers in one answers comment per issue through Publisher, and return the cards still open.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/refinement-coordinator/discovery-backlog-questions-resolve/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-meeting-refinement-hold",
+      "description": "Refine the one to five issues delivered in a filled Refinement ticket. Collect an explicit Dev and QA disposition per issue, let the Product Owner resolve complete sets, write each issue's own Refinement status through Publisher and return one result per issue to the caller.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/refinement-coordinator/discovery-meeting-refinement-hold/SKILL.md",
+      "context": [
+        "docs/scrum/tasks/refinement.md"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-po-meeting-refinement-facilitate",
+      "description": "Facilitate one admitted refinement round for the Refinement Skill. Send Dev and QA their own cards in order, record one explicit disposition each, verify the contributions and estimate eligibility, merge questions and prepare the facilitation summary the Product Owner resolves.",
+      "actor": "refinement-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/refinement-coordinator/discovery-po-meeting-refinement-facilitate/SKILL.md",
+      "context": [
+        "docs/scrum/tasks/refinement.md"
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-po-meeting-communications-research",
+      "description": "Research the permitted chat and email for one selected meeting Notes topic inside the authorized meeting-time interval and return independent, attributable channel results. Selected by a filled Notes communications research card.",
+      "actor": "meeting-communications-researcher",
+      "status": "active",
+      "public": false,
+      "entry": "skills/research/discovery-po-meeting-communications-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-meeting-documentation-research",
+      "description": "Research the permitted project documentation for one selected meeting Notes topic and return verified passages with accepted, draft and outdated requirement distinctions. Selected by a filled Notes documentation research card.",
+      "actor": "meeting-documentation-researcher",
+      "status": "active",
+      "public": false,
+      "entry": "skills/research/discovery-po-meeting-documentation-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-meeting-history-research",
+      "description": "Research the previous same-context meeting chain for one selected meeting Notes topic and return every unresolved action, annotation, assignment and hold with actual chain coverage. Selected by a filled Notes history research card.",
+      "actor": "meeting-history-researcher",
+      "status": "active",
+      "public": false,
+      "entry": "skills/research/discovery-po-meeting-history-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-meeting-prepare-history-research",
+      "description": "Read the caller-delivered previous same-context Notes chain for an upcoming meeting and carry forward every still-unanswered question with its origin, later-answer checks and lineage. Selected by a filled Prepare history research card.",
+      "actor": "meeting-history-researcher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/research/discovery-po-meeting-prepare-history-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-spike-communications-research",
+      "description": "Research the authorized communications (chat and email) for one Spike question and return attributable statements with explicit scope, coverage and uncertainty. Selected by a filled Spike communications research card.",
+      "actor": "meeting-communications-researcher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/research/discovery-po-spike-communications-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-spike-documentation-research",
+      "description": "Research the authorized project documentation for one Spike question and return the passages that support or qualify its conclusions, with contradictions and gaps. Selected by a filled Spike documentation research card.",
+      "actor": "meeting-documentation-researcher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/research/discovery-po-spike-documentation-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-po-spike-history-research",
+      "description": "Research the authorized historical records for one Spike question and separate dated, attributable prior decisions from questions that remain unresolved. Selected by a filled Spike history research card.",
+      "actor": "meeting-history-researcher",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/research/discovery-po-spike-history-research/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-breakdown-plan",
+      "description": "Build a proportional engineering plan for caller-admitted scope (targets, ordered steps, risks, acceptance checks) and state, for each proposed Dev Task, what it includes, what it excludes and which parent criteria it owns; a planning-only helper of Senior Developer, writing nothing.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-breakdown-plan/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-bug-investigate",
+      "description": "Investigate one Bug that a caller delivers, read-only, and return a source-linked findings comment (framing, likely cause with file:line evidence, minimal fix proposal, observable consequences) that Senior Developer composes and Publisher posts on the Bug.",
+      "actor": "senior-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-bug-investigate/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-design-tokens",
+      "description": "For the files a developer is changing in a product mid-way through a design-system migration, decide which token system governs each file, which tokens fit the traced role, which moves are unsafe and which missing tokens to propose to the design authority; Senior Developer returns the decision and writes nothing.",
+      "actor": "senior-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-design-tokens/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-pr-review-respond",
+      "description": "When Peer Review returns a PR, Senior Developer traces each finding to the reviewed revision, corrects or explains it, re-verifies, has Publisher republish the corrected package and thread replies, and returns the new head with per-finding dispositions to the reviewer.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-pr-review-respond/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-pr-verify",
+      "description": "Senior Developer's internal helper that runs the full Test Plan against one exact local revision before any commit or PR, captures browser and command evidence, obtains independent evidence judgments and returns revision-specific results to the calling delivery Skill.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-pr-verify/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-release-issues-notes",
+      "description": "After a release is published, trace its pull requests to the linked issues in the caller's scope and have Publisher post one \"Released in <tag>\" comment plus the advisory attention mark on each issue not yet noted, returning a run summary to the caller.",
+      "actor": "senior-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-release-issues-notes/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-release-line-port",
+      "description": "Port one change from the default branch to one maintained release line by translating it into that line's older layout, verify it with tests in the line's own working tree, and have Publisher open the pull request against the release base.",
+      "actor": "senior-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-release-line-port/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-story-implement",
+      "description": "Senior Developer's internal helper that makes one admitted change, a recorded verification repair or requested review corrections in the local checkout, adds the needed tests and runs lint/fix then format, returning an uncommitted result to the calling delivery Skill.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-story-implement/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-story-ship",
+      "description": "Take admitted delivery items to verified pull requests marked Ready for review; Senior Developer implements and checks each change locally, has Publisher publish the draft PR package, signs off the hosted PR at its current head and hands it to review, or returns the draft checkpoint with what is outstanding.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": true,
+      "entry": "skills/senior-developer/delivery-dev-story-ship/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-dev-subtasks-update",
+      "description": "Save one accepted engineering-plan task as a Dev Task (or apply one explicitly targeted edit) by composing it for Publisher, then read it back and verify scope, criteria, relation, owner, state and targets; a mechanical helper of Senior Developer that decides nothing about scope.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/senior-developer/delivery-dev-subtasks-update/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "delivery-technical-breakdown",
+      "description": "Turn a caller-delivered set of admitted Stories into an accepted, proportional implementation plan and, in persist mode, verified linked Dev Tasks plus one parent Technical Breakdown comment; executed by Senior Developer for the Break Down Stories Flow or for Senior Developer's own direct requests.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": true,
+      "entry": "skills/senior-developer/delivery-technical-breakdown/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "discovery-dev-refinement-comment",
+      "description": "Senior Developer's part of one refinement round for one admitted item; it checks feasibility, designs, risks and dependencies, has Publisher post one attributable Dev comment and always returns an explicit disposition to the Refinement Coordinator.",
+      "actor": "senior-developer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/senior-developer/discovery-dev-refinement-comment/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/refinement.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum refinement gates and conditional estimation policy"
+      ]
+    },
+    {
+      "id": "discovery-dev-spike-poc",
+      "description": "Senior Developer runs only the exact proof-of-concept experiment a human selected for a Spike, within its approved scope and finite budget, and returns the raw evidence and limitations to the caller for human review.",
+      "actor": "senior-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/senior-developer/discovery-dev-spike-poc/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "discovery-dev-technical-description-draft",
+      "description": "Drafts, as the Senior Developer, the code-grounded technical description, evidence and verification criteria for one explicit technical improvement request and returns it to Product Owner or Backlog Curator, who submit it; nothing is published here.",
+      "actor": "senior-developer",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/senior-developer/discovery-dev-technical-description-draft/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/engineering.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Configured Scrum logical type and status bindings"
+      ]
+    },
+    {
+      "id": "discovery-backlog-spike-refinement",
+      "description": "Coordinate the bounded investigation of the Spikes delivered in one Refine Spikes ticket; Spike Coordinator gathers context-ordered Designer, QA and Senior Developer contributions and any selected source lookups into one research record, hands the decision package to Product Owner for the Resolution, and keeps a proof of concept behind its own human decision.",
+      "actor": "spike-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/spike-coordinator/discovery-backlog-spike-refinement/SKILL.md",
+      "context": [
+        "docs/scrum/policy.md",
+        "docs/scrum/tasks/backlog.md"
+      ],
+      "prerequisites": [
+        "For Gardener execution: Gardener 0.1.8 or later with the selected-task context API",
+        "Confirmed Scrum backlog policy and action-specific tracker bindings"
+      ]
+    },
+    {
+      "id": "discovery-spike-backlog-body-shape",
+      "description": "Shape one approved research question into a reviewable Spike body and separate Investigation Objectives, with decision checks; writes nothing.",
+      "actor": "spike-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/spike-coordinator/discovery-spike-backlog-body-shape/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-spike-backlog-spike-create",
+      "description": "Create or reuse exactly one Spike for an approved research question, post its Investigation Objectives and link it back to its source; never starts the investigation.",
+      "actor": "spike-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/spike-coordinator/discovery-spike-backlog-spike-create/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-spike-backlog-spike-investigate",
+      "description": "Frame one approved Spike's question and hand its technical investigation to Senior Developer (refinement-spike case) on a direct request; planned / not active, routine investigation runs through Refine Spikes.",
+      "actor": "spike-coordinator",
+      "status": "planned",
+      "public": false,
+      "entry": "skills/spike-coordinator/discovery-spike-backlog-spike-investigate/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "discovery-spike-meeting-handoff-post",
+      "description": "Compose the Investigation Objectives comment for a created Spike and the return link on its source Notes, hand both to Publisher and return both links with read-back.",
+      "actor": "spike-coordinator",
+      "status": "active",
+      "public": false,
+      "entry": "skills/spike-coordinator/discovery-spike-meeting-handoff-post/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "delivery-reviewer-pr-approve",
+      "description": "Submit one approval review for exactly the PR revision the Technical Reviewer assessed under Review the PR, after re-reading the head, with nonblocking recommendations in the summary, and return the read-back approval receipt or the reason it could not be submitted.",
+      "actor": "technical-reviewer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/technical-reviewer/delivery-reviewer-pr-approve/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "delivery-reviewer-pr-changes-request",
+      "description": "Submit one change-request review for exactly the PR revision the Technical Reviewer assessed under Review the PR, with each blocking finding on a verified diff line and existing threads reused, and return the review and thread links so the PR Return can reach the author.",
+      "actor": "technical-reviewer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/technical-reviewer/delivery-reviewer-pr-changes-request/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    },
+    {
+      "id": "delivery-reviewer-pr-review",
+      "description": "Review one hosted pull request independently at the exact head SHA delivered in a filled Review the PR ticket. Assess the diff under the shared PR rules, record one approval or one change request for exactly that revision through the owned decision Skills, and return the reviewed SHA, findings, decision and continuation to the caller.",
+      "actor": "technical-reviewer",
+      "status": "active",
+      "public": false,
+      "entry": "skills/technical-reviewer/delivery-reviewer-pr-review/SKILL.md",
+      "context": [],
+      "prerequisites": []
+    }
+  ],
+  "capabilityExtensions": [
+    {
+      "id": "plant",
+      "context": [
+        "schemas/scrum-policy.schema.yaml",
+        ".cadence/scrum/presets/github-label-preset.json"
+      ],
+      "prerequisites": [
+        "Confirmed Scrum tracker, preset selection and authority for the requested setup action"
+      ]
+    },
+    {
+      "id": "plant-debug",
+      "context": [
+        "schemas/scrum-policy.schema.yaml",
+        ".cadence/scrum/presets/github-label-preset.json"
+      ],
+      "prerequisites": [
+        "Confirmed Scrum tracker, preset selection and authority for the requested setup action"
+      ]
+    }
+  ],
+  "discoveryLinks": [
+    {
+      "owner": "@cadence-garden/assistant-base",
+      "entry": "agents-library/library.schema.yaml",
+      "kind": "role-index"
+    }
+  ],
+  "files": [
+    {
+      "path": ".cadence/roles/scrum/README.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8370351facdc49970f6682030194649eac53c14096c04e571d741afc2ba615ca"
+    },
+    {
+      "path": ".cadence/scrum/presets/github-label-preset.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "cc3885be6353d3c53b7f07d59fb9e96cef57f88dcc88be509398407da4b836d3"
+    },
+    {
+      "path": "agents/architect/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f94910d17ecec45f214a85effcc176cf1e80abc478b78d10b3b7fd994ae63f55"
+    },
+    {
+      "path": "agents/architect/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3ffc35fc3c789b74942132c6b3b73c633febce832a4b53180a7b2a39ea6cc2be"
+    },
+    {
+      "path": "agents/architect/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a104df0623011720e098c12e6ee621648734b2d599064db2e28814ba9a131e95"
+    },
+    {
+      "path": "agents/architect/modules/advisory-story-preset.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "af168cf983579f9ee66f3a8759a714ec0bfe4b7df84edcca8aab90b36b396780"
+    },
+    {
+      "path": "agents/architect/modules/direct-presets.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8ddcf08557c71e041981f57b54d07da8dfa0dad543f21c47a115ca7fd97c5ce7"
+    },
+    {
+      "path": "agents/architect/modules/docs-maintain-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "538ac873ceb83c4718997c9c5f943143becf170fa93ae4077acce9e9aade9fae"
+    },
+    {
+      "path": "agents/architect/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c076782b9bf2d7b27a8c1102b5fa02bffe6d8395a44e4fb667e7a8c81b4267ab"
+    },
+    {
+      "path": "agents/architect/modules/docs-role-maintain-preset.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c9ba0002becc518aadf20e2871dcdccc142b9412a2fe51437f67cce02c127ab1"
+    },
+    {
+      "path": "agents/architect/modules/epic-review-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d5bbcf10f78fde28af9c253f7547f6dcaf4b0edbee717046bda1a016f26ed709"
+    },
+    {
+      "path": "agents/architect/modules/epic-review.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c46450f939dcbe02e4f5f0b085f74948517faf3326c689a727dea3b4ed2e2f6f"
+    },
+    {
+      "path": "agents/architect/modules/followup-issue-create-preset.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "935520697a4f315fd12e4efe5d53b78a65a3e9ffecbc14c4c46016e09d5d3f3b"
+    },
+    {
+      "path": "agents/architect/modules/publisher-writes-preset.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "2403c917fd5c71758187d5603dcf6a94c07278aebbaa34578d5ce5ef1044c758"
+    },
+    {
+      "path": "agents/architect/modules/question-card.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "84740cff65d5b968f1d6bfbcfc90e845c7058a40f937f9f2af8c00e64302d387"
+    },
+    {
+      "path": "agents/architect/modules/spike-propose-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "94fd85885247b563838cbe11cab5a39ec000b8a48d8fd4f6631fc21df885aade"
+    },
+    {
+      "path": "agents/architect/modules/spike-propose.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d3788bb141f1ef873247429c2bae0e2633de7d683e6714b76b7a61468c0bcfaa"
+    },
+    {
+      "path": "agents/architect/modules/story-comment-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4724d2f3ed915be2db0cf683b75a21b71b4011dbe3ef104d56afffafeecf1284"
+    },
+    {
+      "path": "agents/architect/modules/story-comment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bba0e25b747f2ef835bbc5c06a3070b3daff16fcd468460a1bd059091ada3529"
+    },
+    {
+      "path": "agents/backend-developer/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "31c2dcd8dc35a8e382443a39836b0026496960342b92435a69080826c34f53fd"
+    },
+    {
+      "path": "agents/backend-developer/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f4d3c5f403cce1d6c6ba5b49a317a59ff5df2746580ab4b81f139077b81df7a2"
+    },
+    {
+      "path": "agents/backend-developer/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f98069fb7ae3a435ea1c7c127a57c88cfa9a8739c8a7770db7f8e8599dde4ddb"
+    },
+    {
+      "path": "agents/backend-developer/modules/delivery-pr.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "58b6fcf54453d273acfa111398453a470864583be8941744622b3524d4df9b4d"
+    },
+    {
+      "path": "agents/backend-developer/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fd14b193f8752ef2c8448f89c2aa174c26d27ce448b731767d5f84571c64ecb4"
+    },
+    {
+      "path": "agents/backend-developer/modules/refinement-assessment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4f77de5305139084085dee8683d1e1a2a261e4c822f59144752a31ef94b1bb5e"
+    },
+    {
+      "path": "agents/backend-developer/modules/repository-knowledge.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "66b00517bbbf0c9cf19a71d4f7a2a1ec9cc1c5e8df31261e5881f43306162308"
+    },
+    {
+      "path": "agents/backend-developer/modules/server-assignment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0b3db337d6173c1029ce2c862e33660a39379df767147271451e2040eaa3fe40"
+    },
+    {
+      "path": "agents/backlog-curator/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "aa8ce40f14a0072247554401193bcf13e6facde2f380ac8dc369653bd16e6146"
+    },
+    {
+      "path": "agents/backlog-curator/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1b8f2b51618cf9c2fe12812433da9cecabe9126f0fff2b9ce91e020810040deb"
+    },
+    {
+      "path": "agents/backlog-curator/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bf7355c68b61a5d434cb61def15c31ba91a6974d691e232f972d5a3122143657"
+    },
+    {
+      "path": "agents/backlog-curator/modules/issue-create.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8bb5fc24282caaf989989c10e04d8a11ae1703b3db66c731c5551834d5e051ea"
+    },
+    {
+      "path": "agents/backlog-curator/modules/issue-update.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fd69a2e7835f78be77888e8cc7f76210503aee04285514774f1905fecc0fb350"
+    },
+    {
+      "path": "agents/backlog-curator/modules/spike-promote.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f1892e6a2767294b1b0f3d78be827d41150b8cbdc8284dd01cf452655415cb1c"
+    },
+    {
+      "path": "agents/backlog-researcher/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c5ed6d82dfa97f8be5d341366cad62efc410988fdc754c62ace3ebab162e40a3"
+    },
+    {
+      "path": "agents/backlog-researcher/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6b430984162a8ef1b85a89cdab897a747df0a10f728a401148776411dd5dc4be"
+    },
+    {
+      "path": "agents/backlog-researcher/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9e81808ac72dcb0bccc884daa72568bf689353687a518e2deabfd62920e36df8"
+    },
+    {
+      "path": "agents/backlog-researcher/modules/agenda-questions.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bb5d010c135f83d9ee20600cb2a8eb5849e2ab5958e7679c5eb993b7652ef316"
+    },
+    {
+      "path": "agents/backlog-researcher/modules/notes.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3a976cfa12bc3422ee148189aae14a1d53a62efc7c2d5c9fd631bded4b1bfd33"
+    },
+    {
+      "path": "agents/backlog-researcher/modules/spike.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3dd3ba7190bab603b73b2ee029f799586ae5e8760c885717aca441dd65dfe070"
+    },
+    {
+      "path": "agents/frontend-developer/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "61d2749813328406f1a33ad1666532a0f9b084805ea8e1897fa732e719490df8"
+    },
+    {
+      "path": "agents/frontend-developer/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "2adb6dce67c131479bd5b16c9b8d6b9fd5e30541fd7b77cb91966d4277ffa843"
+    },
+    {
+      "path": "agents/frontend-developer/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8ff0ddb1895263b74ce550f75e8dfb8d0d8116037e3588a755c34da53cfd1a9c"
+    },
+    {
+      "path": "agents/frontend-developer/modules/delivery-pr.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d77bec485aab5fdc6b50f7ae7ba7394c0105b5c8480ec3140bd5dc099e635a10"
+    },
+    {
+      "path": "agents/frontend-developer/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "62bad4bf6f7ec8733eef6e4c5160a6ced6843d64d2899f4acf614c4088d6e2c1"
+    },
+    {
+      "path": "agents/frontend-developer/modules/refinement-assessment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e41fb439323dbfa5f3c9e6bbed44fe1e3e1c496877cde4223704677ae2f75f21"
+    },
+    {
+      "path": "agents/frontend-developer/modules/repository-knowledge.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ae60068ab12ddf7b9f6b462a94d7aa818849be7d35f6978445ca02f83c19091d"
+    },
+    {
+      "path": "agents/frontend-developer/modules/ui-architecture.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f03fb9679794b08b4af261c8d6dc07f86ba4f5f836f5056dd2a8d48f985c5ea3"
+    },
+    {
+      "path": "agents/frontend-developer/modules/ui-assignment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6814dbda3ef7e41d6029b0a576bf432274c62bd80ba5823fa96a51de0fc5eaa7"
+    },
+    {
+      "path": "agents/fullstack-developer/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8d560b8e832e7cba9298e9af5108c3805c6deb52d1eee5fd3093a6bd72e14881"
+    },
+    {
+      "path": "agents/fullstack-developer/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "87b5bd581d6d2412cc576ff55887e93c1e3f34762040cbd4b027d90e98fdb5cb"
+    },
+    {
+      "path": "agents/fullstack-developer/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1b4bf1d97849513d9e4199f8ca7737de3a7a586bb18eaa49e037695fadec0a53"
+    },
+    {
+      "path": "agents/fullstack-developer/modules/cross-stack-assignment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0aed96da389172c0ba69364d6aa432c9d503dc8381ece0a8b1998ea34b676c9c"
+    },
+    {
+      "path": "agents/fullstack-developer/modules/delivery-pr.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "28c1c7bd397dd46d4de67e2246e7d862400e878876bb9ff8df986ea1647e312b"
+    },
+    {
+      "path": "agents/fullstack-developer/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "245bd11d53031511cb7a00e2d61643cf05eb27b60c679b3a9fa3d1fada11f3e2"
+    },
+    {
+      "path": "agents/fullstack-developer/modules/refinement-assessment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f7465551d8c6262f5cedd8b910b9c3437c66f1c84aba584812e703da0b64fe54"
+    },
+    {
+      "path": "agents/fullstack-developer/modules/repository-knowledge.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c9d65e424886c14a3ba3c3be17974c6db6796cf5e87e1f057022c31d3d5b06f7"
+    },
+    {
+      "path": "agents/implementation-planner/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c8d4fadb6ab218c97a5f76a2b3e917eba9da5a826dd582a8e8e59d7d6bb02fbd"
+    },
+    {
+      "path": "agents/implementation-planner/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "efcb58f0100c965418886e4d5a0e479ecd4aacc98c2c495c0d92c7ded12ceae4"
+    },
+    {
+      "path": "agents/implementation-planner/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "11a26d8a625ab5263c42f22f9ceded6db2ee039998e25d379bb1df17ee41f706"
+    },
+    {
+      "path": "agents/implementation-planner/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1e3690c99bd84acb948974f7db4f2fecc35e530264ba8dfa71c6ffe1070d121e"
+    },
+    {
+      "path": "agents/implementation-planner/modules/story-breakdown.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "24cf0da67d79e59ee10f8165fd4631eb9f4c12a35153560a06a3b445b9f22e6b"
+    },
+    {
+      "path": "agents/implementation-planner/modules/story-estimate.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ebdd9199cb5973d1e25936c5a001b4d109a6f315bab5f8f8b9f1032e73170b88"
+    },
+    {
+      "path": "agents/meeting-action-processor/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f0378040d1da01d83505659c14ec2db863441b8d530e74a7d24944d5cffe19c7"
+    },
+    {
+      "path": "agents/meeting-action-processor/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f2c4ed5ca558d63c79193df08e96fa235ed52741e46486aa8c4d1397dd58d3be"
+    },
+    {
+      "path": "agents/meeting-action-processor/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5c9fd6f57b031c402b7fe8725cd2f196a092d76927178f3fb81bdcce2ef6fe92"
+    },
+    {
+      "path": "agents/meeting-action-processor/modules/process-approved-actions.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "02ce42b4549b532fa6cb3994f4ab12de6ce3fa7483fddccab499e1be6104167b"
+    },
+    {
+      "path": "agents/meeting-communications-researcher/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "408ce083f36821adb0dd701f5c00744de6cfeb944b357362fd92e440bbe8abaa"
+    },
+    {
+      "path": "agents/meeting-communications-researcher/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9c083b68eb0cca7667310aab6d7bcfa44ad450772d4f7e8d9f855f46d8b3b2d8"
+    },
+    {
+      "path": "agents/meeting-communications-researcher/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "24ecae6f230446d0a7b7a44b2d2f9a02f4c209c62f5ae2d259d109a933e825b8"
+    },
+    {
+      "path": "agents/meeting-communications-researcher/modules/notes.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "930bbbbf998398bca5074b59fc2f2c8c0ff9dd348331275c2116500dfea107bb"
+    },
+    {
+      "path": "agents/meeting-communications-researcher/modules/self-call.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b03b9b0b1d4c0dee94223f73a82db49a4156cb5ba794e76ec29c0bf7d04cb398"
+    },
+    {
+      "path": "agents/meeting-communications-researcher/modules/source-acquisition.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "910f93da043f5c3fd971aadcc7dc3019fc8f2cc3eb16c7dcfaf5b1c1d642dc6e"
+    },
+    {
+      "path": "agents/meeting-communications-researcher/modules/spike.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4433b8cfcc79f8127438185b606f6a11e39886d16a5dca46750469d431c1a70f"
+    },
+    {
+      "path": "agents/meeting-coordinator/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ae0693fd36861beb8dd26468563cb2bf6d8216f8e8bf0ce3ab032b657f6e36dd"
+    },
+    {
+      "path": "agents/meeting-coordinator/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ac6ebd5b762c5541ec2bcd2e5be59daf572a8c394c4ad2a59fe0a1cef0d7d2e3"
+    },
+    {
+      "path": "agents/meeting-coordinator/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bbcdec7b88c6eda7cbc570a40703c9885528717b718e6e1c1d1312a485d66a78"
+    },
+    {
+      "path": "agents/meeting-coordinator/modules/notes-process.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "574bb444ba1d547a54a12f7d44b90c00702e74df172f163501ba57258387a75f"
+    },
+    {
+      "path": "agents/meeting-coordinator/modules/notes-synthesis.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6e1f550ff266d8063dad9440e84c6fb0b18ec5518f1b3f8ea71b49ecbbcaf9fc"
+    },
+    {
+      "path": "agents/meeting-coordinator/modules/profile-meeting-preparation.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b0c3207f0f1fa286f33df1c95d09dd830e2e291f1f187aadf276bd7cf7781b8a"
+    },
+    {
+      "path": "agents/meeting-coordinator/modules/transcript-import.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3126a81f9c36e6fda43221f89c2607780d14a643252a127f6f9673bed5a84c21"
+    },
+    {
+      "path": "agents/meeting-documentation-researcher/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4552d2cc00151aa6889a934753962c166010709b2d6e8d477aeee871814ca224"
+    },
+    {
+      "path": "agents/meeting-documentation-researcher/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ecca10593787a7176ddacc9ec3ea8a88728d5c5e430e4ab0c4794065c983e95d"
+    },
+    {
+      "path": "agents/meeting-documentation-researcher/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "780d0cead17eba49f6af643a2b467be076853f89ebeaa6aa2319525b8ae69b3f"
+    },
+    {
+      "path": "agents/meeting-documentation-researcher/modules/notes.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c711894a5d5cd69994131ccfb192f34bfede9e4eb5b09f4096e8a588c7edc89e"
+    },
+    {
+      "path": "agents/meeting-documentation-researcher/modules/self-call.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "eb70b950f3f25e90e742ee89455c903ddff2a82e35f8ab8dc849743e750412f1"
+    },
+    {
+      "path": "agents/meeting-documentation-researcher/modules/source-acquisition.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9bd6bda798124095a8f742e90cfc73e465fbc6bb557fd5d6863d90ecb2303dd4"
+    },
+    {
+      "path": "agents/meeting-documentation-researcher/modules/spike.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "30a7f707e5c7475694732369081af176416da4a1a02faf64454dd80684f3f5a3"
+    },
+    {
+      "path": "agents/meeting-history-researcher/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0f477446126be5836df3040e8a37602708b460c6054faa4c60cf54209970c2ca"
+    },
+    {
+      "path": "agents/meeting-history-researcher/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a30bba6df8da5d92504a9aa62fa5b62c81f45b4cd9130dbbe3070f7d8c9d06d5"
+    },
+    {
+      "path": "agents/meeting-history-researcher/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f66850b603b0a76107ea36cbd7d0e8521e845085f4cf02b4d6b6a727918066b2"
+    },
+    {
+      "path": "agents/meeting-history-researcher/modules/notes.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "52fe494f1d4a0ee04f673d55efa0a3a6bde3690fbee45733a425d12ce490b616"
+    },
+    {
+      "path": "agents/meeting-history-researcher/modules/prepare.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "59986a09c50ca10cf2bf6bb42d5bf18979cb8666b3c2f939e006ebf07790d3b4"
+    },
+    {
+      "path": "agents/meeting-history-researcher/modules/self-call.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "dd5f1f1a12fda3df5b84dd4812837f33332b756ed4c19ff725faf5a807c8ee7a"
+    },
+    {
+      "path": "agents/meeting-history-researcher/modules/source-acquisition.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a743f2ef54ca11deca1de66075dfc782a138506d5d6462a1b08bed1b67ac6d9d"
+    },
+    {
+      "path": "agents/meeting-history-researcher/modules/spike.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "24eb1aaa6d4c2b88c196aaea340db4f5a68b6bc52d27e19bc8c215e2d066094a"
+    },
+    {
+      "path": "agents/po-researcher/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1cecf7a41ca1298212c7fea47f3c487a81d43c0d9e1c947cc33227478a8ecca3"
+    },
+    {
+      "path": "agents/po-researcher/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fd0710f94e264da463b1e19eca72eb7924ec04276aa91eea4fc020d907bedb1b"
+    },
+    {
+      "path": "agents/po-researcher/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d1a2a00f8740318a8190eff65231bc9c5689ce4c25bc4fba8989c9fa5bd14595"
+    },
+    {
+      "path": "agents/po-researcher/modules/coordinate-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "168d24628a8d7032f436ffd04e7c59d7b8ffab3b3ac41210dc6382312b495c9c"
+    },
+    {
+      "path": "agents/po-researcher/modules/extension-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "51e9204a855f2ca10e55213fa5beb7833ef04e0f410feaf65b89ebec977d793e"
+    },
+    {
+      "path": "agents/po-researcher/modules/research-branch-preset.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0049e972b8037c6f0ef935fc2f9d63b06e07b689062235da2d133f1411fe2a6f"
+    },
+    {
+      "path": "agents/po-researcher/modules/result-received.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "2dcc3b1bc82e5a749519d561ae49d83beffd170c4b3ac24cb41f49f5ed2d5f96"
+    },
+    {
+      "path": "agents/process-gardener/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a05be94e6bdc60d9487e4837ccaa1d77889768bb354c125061bfd2364cac86ee"
+    },
+    {
+      "path": "agents/process-gardener/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5a03516df3125fe92815424848c30591a94b5d1b8e98fcdc77520db2cc99cfe7"
+    },
+    {
+      "path": "agents/process-gardener/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fc6bd5914363a997125af254f5d1894cc32882766139b5fb31036c723db80510"
+    },
+    {
+      "path": "agents/process-gardener/modules/docs-agent-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "7086c0cab487ff858d14f554a1d12ac2053fb476bfca1a40e893f97ef14dc11b"
+    },
+    {
+      "path": "agents/process-gardener/modules/docs-agent-presets.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c0d4a505c5d881710b3be36b2ff4aaeda804e67b4ff8e58b200557abea3c8063"
+    },
+    {
+      "path": "agents/process-gardener/modules/process-routes.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4e25096481939b0c4c12598673dd5f189f519af72e28cfcbef98a3619a8a1e36"
+    },
+    {
+      "path": "agents/product-owner/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5ab80ef6e21938edbb77d52c255f6c27821b312725d46b434abbc0e2a18a73b4"
+    },
+    {
+      "path": "agents/product-owner/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "cb4dde63120c68702f1948964845515afa97ba457257225a3ce3656e65200075"
+    },
+    {
+      "path": "agents/product-owner/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9677882c68ce6b98f7249c4d5bc6d6c1e5a4054f300f3bfa999f10723607bb21"
+    },
+    {
+      "path": "agents/product-owner/modules/coordinate.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "512df39d3f972144d7914ef060906f72e3b1b47d6372614cec26341c61d70e70"
+    },
+    {
+      "path": "agents/product-owner/modules/question-card.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "73f650a7a88b84d8c45a4d5b97bcac7706dac1afa39555835c6fb2c6c38d22fa"
+    },
+    {
+      "path": "agents/product-owner/modules/refinement-resolve.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "db273f00a5d4f74b60449f2a9cdf82bf0e548a1164a82125b67d8372e2a66a42"
+    },
+    {
+      "path": "agents/qa/cases/bug.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4f701d1e9b6593b2b43b925e571c4945edf3cf9b84ad74932a4a1ff14721b36e"
+    },
+    {
+      "path": "agents/qa/cases/design-specifications.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "04cc213957209413ca13584e0f0384194cb871d3103f002cd57732e7976eb79d"
+    },
+    {
+      "path": "agents/qa/cases/epic.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "da5698a8fda7fd3baafa8a97ecfdbbfb8ef5bb25e49f0bee78bda21c838b4d11"
+    },
+    {
+      "path": "agents/qa/cases/refinement.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "30011f3f1a0965fc62c062faf28b3695b374fbb08506cfd1b0f88c2508a35f8a"
+    },
+    {
+      "path": "agents/qa/cases/release.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f6a82d0e046667085cb0ae79088a59c5a4bfd3835dbfd61784d7cc19f1090660"
+    },
+    {
+      "path": "agents/qa/cases/spike.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f536438a1252c247b8fc33ab8ab7afd9f07fbbecc0fcc63cc8a9a6f964609513"
+    },
+    {
+      "path": "agents/qa/cases/verification.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "be6cc7abe052e6557896fc8fb9a450965fd915e813903fd40768f65fbdc1f304"
+    },
+    {
+      "path": "agents/qa/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b592e9735a2a45923d7a6cf9fb28cef65d10086ec1e8a5c19426a2aa16989955"
+    },
+    {
+      "path": "agents/qa/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0b2d1173abe675b059fbe3757f1aea91735d1c2adceea63457c91554e9b393ae"
+    },
+    {
+      "path": "agents/qa/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "04640c545888646061b2ba43e4d74e47406ddc6d355e3acdc9223fd19109b675"
+    },
+    {
+      "path": "agents/qa/modules/bug-create.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "10019067b652c55ee1e82eeab6bbbf3d538a4518a9a9523075d3b1d282ed521e"
+    },
+    {
+      "path": "agents/qa/modules/bug-file.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "95d9457730c420a57985ef52fa65f5d099124562c0efc238ecec78590ab1a832"
+    },
+    {
+      "path": "agents/qa/modules/bug-prepare.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "28350d871dabe76f94a4c3f79346c7166db2408eeef5725f0c0cb4a692ea790b"
+    },
+    {
+      "path": "agents/qa/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "154d6ffbccdcdc7c600f3d5a153704fa571e60677dc610e3b617df01b0174b0b"
+    },
+    {
+      "path": "agents/qa/modules/question-card.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "91bd6a3adcd11d18182b3f4ccb2899e21c0dd5bb000226489c8ad80db10bd72f"
+    },
+    {
+      "path": "agents/qa/modules/refinement-contribution.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "484620eb8963723f93c7e34d4553d5e3b5f302e7edf415a3315e0036d945643b"
+    },
+    {
+      "path": "agents/qa/modules/status-update.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "25dfb7673edaed73a49988d7e853241a45be545abd0bc5a8f7fa2bd76002f355"
+    },
+    {
+      "path": "agents/qa/modules/story-verify-helper.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1979fc47093161880b7f77d010ee5ee5f2e0b7a09a45f6757d35e7e290d19272"
+    },
+    {
+      "path": "agents/qa/modules/story-verify.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "cbb32c65cf299e1aa39a9627e7f9a7ef05e430e6959aa9a4b761f21758a2914e"
+    },
+    {
+      "path": "agents/qa/modules/test-plan-update.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "398250f4aafec3748701d46424eacdd967048d362c105b33769678f855c3e08a"
+    },
+    {
+      "path": "agents/qa/modules/test-subtasks.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "451a8783eef0bbff08b73679bcb45f2fc522dae6d794b7688ece746a05aabccf"
+    },
+    {
+      "path": "agents/qa/templates/behavior-specification.template.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d3b0b4c9d55b9467a2d5b6e3c64e2309a29befeb58348e27b49a039d985564b6"
+    },
+    {
+      "path": "agents/question-router/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "baa7b9b87b0eae5b0327d28ec023136de96c300ac1cc888af122efee9ea65719"
+    },
+    {
+      "path": "agents/question-router/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "25d9f4b7c68ff725206ad737a5e7f6a6910d9cb4aa6beb63c5d4ed4fa3d3f877"
+    },
+    {
+      "path": "agents/question-router/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e893942234dfc1d33bd591f6b563849eca52e3fb7b7c54adc75e0d54fc966088"
+    },
+    {
+      "path": "agents/question-router/modules/route-open-questions.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "73b947b5ac3c4d8aad091f72ec212faf3c36af79a6e71a2443538091f36738b3"
+    },
+    {
+      "path": "agents/refinement-coordinator/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e6875f4dae7a25cf6a81a356fe489ab8aa79aa1bdf89b242dc614dcbced72dd2"
+    },
+    {
+      "path": "agents/refinement-coordinator/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a560e7466db03a48110e3ac9c84c11fbc55b7af6486695bf0dec00561f82a5cd"
+    },
+    {
+      "path": "agents/refinement-coordinator/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "952465d79817546950e036e0b9c6a0c355260789a8d1869d22662293454099d7"
+    },
+    {
+      "path": "agents/refinement-coordinator/modules/facilitate.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "90a290a561aa7fca29a3dcbf40faaecd30b0381841bf4f2409828c7437434121"
+    },
+    {
+      "path": "agents/refinement-coordinator/modules/questions.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1b140b6b915c59555c6b06b64faeb766b4de1e831f43e5c5616633217e50ee4e"
+    },
+    {
+      "path": "agents/refinement-coordinator/modules/refine.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "28fe3674c6679b082dc8573457de2dcfc3fa2a862aaa527186405c5c1ff0e46f"
+    },
+    {
+      "path": "agents/senior-developer/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3596016f71f9331f1607eea93a5b5f4b8aa1021f71c2d72fa93a5f8dc8a48fe5"
+    },
+    {
+      "path": "agents/senior-developer/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "24a3f362ec4ae9f5e3a1690ba765b97453a5a7f0cc15514712acb977a5ca8b87"
+    },
+    {
+      "path": "agents/senior-developer/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c90a128a8f5b347a2a81ceaf32b170ba69d69d2c42a658577301e4a575906315"
+    },
+    {
+      "path": "agents/senior-developer/modules/breakdown-plan.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a51cb487c987ecfe50794453506e5f5ce5aa7841e9078bbb85d9476c8672aa01"
+    },
+    {
+      "path": "agents/senior-developer/modules/breakdown-record.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "181a4b071d929592f68b280198e9919d29c2017bad906eda7c3edec9d128f0e4"
+    },
+    {
+      "path": "agents/senior-developer/modules/bug-investigate.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0ed33a54cd5535ba5a6a58177f0f0693283595a948949747f815e25f54c07e2b"
+    },
+    {
+      "path": "agents/senior-developer/modules/bug-repair.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9c689d055de8107e083d7c2ed8b00a664bf32b085ed7e7aaf148e5c5759715a6"
+    },
+    {
+      "path": "agents/senior-developer/modules/design-tokens.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "210ae81b4f944a264c4af0ed8c52d52bac8af476409c65e07e32d7d91374ca1a"
+    },
+    {
+      "path": "agents/senior-developer/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "709e0a83aaf732277483d5fe1d69816390e5406bb586ce68089f7581c94760fe"
+    },
+    {
+      "path": "agents/senior-developer/modules/pr-review-respond.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6997364278a5293d69a1ea08de9448b8faca2f0cc026ee3d01c2d6039bc36420"
+    },
+    {
+      "path": "agents/senior-developer/modules/pr-verify.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9242fbd2b63368d5dccee5a0f66474d0a26a3e4668af342e7615bf60834e6a47"
+    },
+    {
+      "path": "agents/senior-developer/modules/question-card.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "25a0b98effed008d66253c77ef6f3caa6d59e3c6865d7523b8d17076cbb075d3"
+    },
+    {
+      "path": "agents/senior-developer/modules/refinement-comment.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fc50dfebc6ee048d8486e9108f4097b7c9a311edafadc82665a44420df5d4a2b"
+    },
+    {
+      "path": "agents/senior-developer/modules/release-issues-notes.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e5c79808e093c818c0b0f329c42eb32d5e0ad7b25fcca5822d7c3ff399ab0bc0"
+    },
+    {
+      "path": "agents/senior-developer/modules/release-line-port.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e6c26b469bc4212f7fca027b2c1357ef2aba036e7a2e043afb77a43760419daa"
+    },
+    {
+      "path": "agents/senior-developer/modules/repository-knowledge.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8cc00df14ced277378729391c96066f79f573117795fdaee875f4fc91e966853"
+    },
+    {
+      "path": "agents/senior-developer/modules/spike-contribution.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8ec442cfa1a44e2c77dfcefae967b9819924ca556ffc54e685c1a8c77e20f6fd"
+    },
+    {
+      "path": "agents/senior-developer/modules/spike-poc.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bd38a2cf57b6dbb28dc40b5eac71b270705f8ab0091d83c7e19e7217ccbf2291"
+    },
+    {
+      "path": "agents/senior-developer/modules/story-implement.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "2bbdcede23602b9d6aecfc843ce51add4acf99d2283303bbcae11e749d8ce833"
+    },
+    {
+      "path": "agents/senior-developer/modules/story-ship.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d9b3870b873a4a769e63d967872f90da71185383f13b8ea08047944317faec97"
+    },
+    {
+      "path": "agents/senior-developer/modules/technical-breakdown.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "19d19803ab321054d4598cb92e89f797a4fc5cc33d1c58e9e90968b458759004"
+    },
+    {
+      "path": "agents/senior-developer/modules/technical-description.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "23de2398554f2f93d265b5b6b4c89cca359c144712e661a7f4a60600bf2d9b03"
+    },
+    {
+      "path": "agents/senior-developer/modules/verify-evidence-judgment-preset.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "acebe5689aaaf1877611477c6fc68fe012dda59027bc8106d67dc17624e72e35"
+    },
+    {
+      "path": "agents/spike-coordinator/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5f19d731906e84dfa12e33b3a0a5d4636c3dae458feb6de2f45a7c12272be8ea"
+    },
+    {
+      "path": "agents/spike-coordinator/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9cd9b5315a77f12002be7efe094bb1ff90368950f368e93fb789e319f93f26f2"
+    },
+    {
+      "path": "agents/spike-coordinator/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0b722ee375b9658162e90976c8cb4e20c7599073fa364d81aa42c67724919be1"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/body-shape.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4fa1f52d3e94428c73f15a073afc285d69b947a5161da9122f2975173c53b6bb"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/contribution-presets.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "de1c5d5e2ce9828b0183f149ea415da009f49cfc58ce3ceb9a180baeaacb8f2c"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "abac9762c39cdf3e001e27538fec1e46566b372cd515618944733587d19f48bd"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/entry-presets.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b297322ec51876753e47355587203b11f3f3964cd333b375ee834b11ddffd630"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/followup-presets.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "da05db87335f2bb54933d06f6b05f64e0100a5e279fe7bbc0626380d0cc5579d"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/handoff-post.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1e787f589f0e82dacf847785ca97b91c45dca2a98d7130d987e5f4395451e83b"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/investigate-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fdcade499870f95c310e10c774d6b6eb57406bc61c941e718a5c584dd18b2c64"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/optional-action-presets.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8069418bb970ac24a1899b8ceeb4f57104e64fa26165cbaeff389260e4928310"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/shape-requested.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1dece798b93017204141cb9898653ca8cc74e080709b8a7474d0de87ed914497"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/source-research-presets.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a376240d77676d5c7cca7bcf24818c32e6dca1b37b0df4fc3f21532c5be56069"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/spike-create.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9b43f08b5bfcb75266d3947ca29b1a68a18156e1da1b527f3c1af6ec2ee076e4"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/spike-investigate.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fc0a3e1284e31394c1ad56625b7c4174a12931f04528c97fa90f3ea9caf6f8c0"
+    },
+    {
+      "path": "agents/spike-coordinator/modules/spike-refinement.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5dc37b2eed62ba236852a515cde3b4eeeeade2ff5957b57b42cde0d6ac988879"
+    },
+    {
+      "path": "agents/technical-reviewer/context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "54c12b6fa74445af6c1a320c4f85f6c0ae70130f6304b4e814df72ce20dd93d8"
+    },
+    {
+      "path": "agents/technical-reviewer/core.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "16f2489346a412b4127e195e78f0a182198e032422f217feb4362829696ab1ef"
+    },
+    {
+      "path": "agents/technical-reviewer/interface.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f2cac5001fd4caddf12945381afa857ca4fb75371e77af8a0e18d6f0324f278a"
+    },
+    {
+      "path": "agents/technical-reviewer/modules/approve.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "714b5ccaa9eeacb72857ae7cc3a99311013e065dd4b9c693f00e2a21dbfc011b"
+    },
+    {
+      "path": "agents/technical-reviewer/modules/changes.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c85d837389ecc3b9ac5a40838a1c98d9ca25f3ba00d1314e06aee4790f8f28a3"
+    },
+    {
+      "path": "agents/technical-reviewer/modules/docs-maintain.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "19ddbf8fb0a18fba21885074dfa62bc653622846c71da0902c9d9012234efffa"
+    },
+    {
+      "path": "agents/technical-reviewer/modules/review.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bf49aefc87759838c3211b0ce264c054ee409cb10d92fb4395bb627f9f6b29f2"
+    },
+    {
+      "path": "docs/scrum/entry.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "71bb8772e94743ddebd141850f4833765c675ed2ab887f4e8e55d0f8768e60ff"
+    },
+    {
+      "path": "docs/scrum/meeting-provider-evidence.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "7ac5c98c70e6eb1c128c9409208a615037e7bc7817b34e3d319daa015360cb99"
+    },
+    {
+      "path": "docs/scrum/meeting-workspace.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9c84de304e15d83827e179eae4c1e8a504c7f8f6c91c38777cacbfad3f2291ba"
+    },
+    {
+      "path": "docs/scrum/platform/agent-roster-matrix.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a1e3b260b6e3bbc76072e03a05070682ea23219c09f51a318c2cae16b87ebca6"
+    },
+    {
+      "path": "docs/scrum/platform/definition-of-done.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c94e85e5fa8f24fbdeacb9bdeb26a95db2a155ce537bbca5ac90b52651ea1e4c"
+    },
+    {
+      "path": "docs/scrum/platform/github-taxonomy.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bdbc8689da9b1eaee57ef349362abb74915c22da9ef253a23946479e52e238e0"
+    },
+    {
+      "path": "docs/scrum/policy.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "446a1bba3d78ebfdb92a1e5a7f679095698a1dc4c01afe24d077cf3f893d8d19"
+    },
+    {
+      "path": "docs/scrum/process/agent-status-permissions.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "85ff6ab0aee7e5ffabae535d29781d187afe0ba26289a4c93f26df95e1a15290"
+    },
+    {
+      "path": "docs/scrum/process/backlog-issue-flow.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "97970c1d832d213c865a7bd7b4d66dc2cfe568d79d70ecf9e0702a26eea5232a"
+    },
+    {
+      "path": "docs/scrum/process/gates/gates-index.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "838b65efffc5191501af60eda6bd9e899d6eb61838f8113e6a4caae0f10fd9e6"
+    },
+    {
+      "path": "docs/scrum/process/issue-taxonomy.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3f88bdac60a5b5184d87ed6d33a1ce4e9e98815c6e823beea60afcf4576abb04"
+    },
+    {
+      "path": "docs/scrum/process/meetings/dev-planning-meeting.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e94afe5e8595d15e727216931b9c076c0fe94bc3f1464ccfa3bd0e558d160049"
+    },
+    {
+      "path": "docs/scrum/process/meetings/discovery-meeting.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d03adb1e22651c65bc8c78dad1fa9fa01cab5c0c00f2ab60d55941407fd5eae7"
+    },
+    {
+      "path": "docs/scrum/process/meetings/meeting-definition.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "eb240a7d3f15bda0086d0bc13e40dc92cfd188e0690fcc5066c7ce493beb8ade"
+    },
+    {
+      "path": "docs/scrum/process/meetings/stakeholder-sync.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "90c19d35fbb9ee2caf418e39f147bee56ebc49177209161a38199246924073c7"
+    },
+    {
+      "path": "docs/scrum/process/phases/delivery.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0a3489c0cb7336a791f942a496026f84d1d363ed3995b4da0676c08668e033e9"
+    },
+    {
+      "path": "docs/scrum/process/phases/discovery.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "094f797bf9622623e6cc78fffb4892f1725e9ef7f54f3b883c59b60db1b83686"
+    },
+    {
+      "path": "docs/scrum/process/phases/ideation.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "49afd9c5c0cc9a9bcf0fc02b963db79c47d837932e294e3b8598e315d6126f81"
+    },
+    {
+      "path": "docs/scrum/process/phases/phase-definition.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6637dceb88a29a4872a58ceac064400059fda65c5960547f884bb5071e1de65d"
+    },
+    {
+      "path": "docs/scrum/process/phases/validation.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "37523ed15d18ec31ac94fd0924d43d714862896652d9dd470247907fb2f96ae3"
+    },
+    {
+      "path": "docs/scrum/process/process-definition.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "48fe62333d252587e0393f71fa416b8024319b0834f2635381120a5a3e3109eb"
+    },
+    {
+      "path": "docs/scrum/process/status-workflow.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bd7d756be5b6ecd506b9ed4608926ee9c54beb8e1a70630e3077ba6f61c149f9"
+    },
+    {
+      "path": "docs/scrum/tasks/backlog.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c877b440dfa5483a1363d58802820fbd6965e5abfc36e6b5eff778da86ee479c"
+    },
+    {
+      "path": "docs/scrum/tasks/engineering.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4831081357652f00f1d9486c93f67b75c2664de3cbd22a0a4ed4ed92eba3a6ed"
+    },
+    {
+      "path": "docs/scrum/tasks/refinement.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "2c8955d215303142aa4f83d138f16245716b185450c84f35ac5837e27e4f6295"
+    },
+    {
+      "path": "docs/scrum/terraforming.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ef018c6ba7c6a0b07f2ccb2c19985d72e5851329a604687d1d5cd081aa9c2e65"
+    },
+    {
+      "path": "layers/process-gardener.context-map.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "2870d5beecf011e75a4d3de75edbd0bcd305c4a9dbc58ecd15f91790bb0bc1bf"
+    },
+    {
+      "path": "schemas/board-states.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d314e990a2087738e456d714ed100c8184db45ae8cdde3347c2190d78f41c1f0"
+    },
+    {
+      "path": "schemas/discovery-po-meeting-assessment-create.ticket.schema.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d18d082ef025155007f7df72b09375dfcfa355fa68cefeb76f6a3440f3229bf8"
+    },
+    {
+      "path": "schemas/issue-types.json",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ca96a2d43e53fe42e58901eec37dd54a8e85713491206ef2138bf8e46c90da23"
+    },
+    {
+      "path": "schemas/scrum-policy.schema.yaml",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e7eb2f49d22f869f0eb6e6b8e1ed708b20fa25778b2e233fbb1402a466e30005"
+    },
+    {
+      "path": "scripts/scrum/board-states.cjs",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "dc59aae0d9c40284804f9ba4294f346b65c82ec5af52676431b83257fd0f558a"
+    },
+    {
+      "path": "scripts/scrum/crud-issue.cjs",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "077f1b3b9e1665e9bc703f82d5f94df67537cc1566578ac8b7dbb82ca8127427"
+    },
+    {
+      "path": "scripts/scrum/github-label-preset.cjs",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f6d60e4982eabe82c62ad97db0f837700f7b84315a977c55b913a8e321f133a9"
+    },
+    {
+      "path": "scripts/scrum/meeting-action-plan.cjs",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1b862916db3f03a58384197e958c5409edfcb00e4e64328742c2ad731915644a"
+    },
+    {
+      "path": "scripts/scrum/meeting-evidence.cjs",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d4fba37c5e02e719026fa543cf449abde326fbf6f9672c10697893a8ef2119b8"
+    },
+    {
+      "path": "scripts/scrum/meeting-workspace.cjs",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6563755002fe75b2c2bcdf3df22a8bf73a732d37afc8f12a3eafac0e5cd6a791"
+    },
+    {
+      "path": "skills/architect/discovery-arch-epic-review/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "cd2903d720250e0ca433ec1c3e76a70c6d4e2b15a638a3e2abbefea88f1892ff"
+    },
+    {
+      "path": "skills/architect/discovery-arch-epic-review/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "04c1a1e4908f2c96103ca097c8ee346f392fbe299246ba51226f5bdf9662bd8d"
+    },
+    {
+      "path": "skills/architect/discovery-arch-spike-propose/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0d53500d5c7d012571e03b8d2d43dece85497159d3a05b7f3d22674c316cd081"
+    },
+    {
+      "path": "skills/architect/discovery-arch-spike-propose/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "7f22d54faafc95a3e8df64aecd5ca2fbab1acf6dd6e476c1b641846c9c311b28"
+    },
+    {
+      "path": "skills/architect/discovery-arch-story-comment/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "562be2e90982c8e551a39b2f3f66481f07f15a887255919c535e888daf2d47fd"
+    },
+    {
+      "path": "skills/architect/discovery-arch-story-comment/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "72e5256a0407d7d6bf8f7b0e5699d09e0ff3bed2938404484cf6f0f7ae1906d7"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-backlog-spike-promote/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b439aa9a121f13c567a04165c4d051d55d1e7bf173a9e7799c2c0d7a394f55b4"
+    },
+    {
+      "path": "skills/backlog-curator/discovery-backlog-spike-promote/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "831d33b9ddd5d8c475616c14c62f01c91ce15bc96119d1b3afaab0906d8710dd"
+    },
+    {
+      "path": "skills/backlog-curator/po-backlog-delegate-publisher-issue-create/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "af5226585209d1a0f9787a7e0cc192038ca080bc158d821e32dafe2594ed25ae"
+    },
+    {
+      "path": "skills/backlog-curator/po-backlog-delegate-publisher-issue-create/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "231f11fc9c4a6c806bb8310792cc7f3be5577e7c3b29fd9c646ed946f1942f8f"
+    },
+    {
+      "path": "skills/backlog-curator/po-backlog-delegate-publisher-issue-update/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0b3e982cce3a59aec9f2abacd5324f0cc55a86feb2392a6dd5c8d21e5a521922"
+    },
+    {
+      "path": "skills/backlog-curator/po-backlog-delegate-publisher-issue-update/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d10fc008f70389c91f3e32f10eb185d4623f0368c7579ed60a25a28ea7f56465"
+    },
+    {
+      "path": "skills/backlog-researcher/discovery-po-meeting-backlog-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b2ed3a6ea7b6149b343c250d01a16fa1c2b28a3cb7a59d58fa121f0900e30876"
+    },
+    {
+      "path": "skills/backlog-researcher/discovery-po-meeting-backlog-research/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "348d085197da173952a2c0c93dd128724c63550145f6dd8c11ab25e8ebd89a03"
+    },
+    {
+      "path": "skills/backlog-researcher/discovery-po-meeting-prepare-backlog-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0c957d439fe80aaabd3f79c11ede63e8458b45e6a5c08c85dcc19b36ca1f026a"
+    },
+    {
+      "path": "skills/backlog-researcher/discovery-po-meeting-prepare-backlog-research/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "002026da1849490cc05399fda49ae17d785d425005b65ab07ed9e1e2bb356bf2"
+    },
+    {
+      "path": "skills/backlog-researcher/discovery-po-spike-backlog-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5a2e7d12ebf697ada7450e4e0d39a1be78063a5486715ca454c7e5362fefb767"
+    },
+    {
+      "path": "skills/backlog-researcher/discovery-po-spike-backlog-research/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "fb5e2f09ced74b0f1dcb496c372a9067b714b9c7a9ddc7a17905f24c41a85252"
+    },
+    {
+      "path": "skills/crud/crud-issue/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3b1d8566f59cd8ac58ec33dd4b1b9209e1da31ff86586b02278e850d86e2351e"
+    },
+    {
+      "path": "skills/crud/crud-issue/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1be9d8ce5eaa1215131d3f1aee96ca96b011d306767a2ca01a269a748ff6f85b"
+    },
+    {
+      "path": "skills/docs/role-docs-maintain/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5abdc1f26383d4fdbcacbeeabfb92053116c14a6221303736ca03ca3c755456d"
+    },
+    {
+      "path": "skills/docs/role-docs-maintain/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "dc0164bb2adef92468c84d79c9d403948e8e990eda765e3fccb3b944d6f8faa0"
+    },
+    {
+      "path": "skills/evidence-judge/delivery-evidence-judge-assess/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "501ec8e45b1ade21103f749cf56094dfbbdbf34cca3df5037c36aa017008d048"
+    },
+    {
+      "path": "skills/evidence-judge/delivery-evidence-judge-assess/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a46de59ce26a59f35082811520b71cdb18647528276d9942ab3b19fbf9cb1759"
+    },
+    {
+      "path": "skills/flows/answer-questions/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f7f0a9f20cf9a24bad689b11f8525b7471d62f9a11f72e77a95efd5ea3910c0e"
+    },
+    {
+      "path": "skills/flows/break-down-stories/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5e7588a45e01c62bd7a6930103f0350e2629143f8355c34edcce12b5c7ec69aa"
+    },
+    {
+      "path": "skills/flows/implement-stories/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c450f5477b5d9623d8c32f0b253fad8e53b523584e20a6148a94b2a9147c5d55"
+    },
+    {
+      "path": "skills/flows/peer-review/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d431b2d605f7317f15b7f071f369b859ce4749da593c41ce3f7632a2e529687b"
+    },
+    {
+      "path": "skills/flows/process-meeting-notes/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "237d465e009247b30feeb1ea5a87f13b411f26ed20e1b86e0065d3c516a79f01"
+    },
+    {
+      "path": "skills/flows/promote-spikes/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c7db2ff6b5057b4decc0b78872f1d6c1c5acdf65b86f7871056ef7dcaf37f214"
+    },
+    {
+      "path": "skills/flows/refine-backlog/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a1721fe3d39c71fcadbb6233340179b75c0d6f0a94d4bf457e126170cd6becee"
+    },
+    {
+      "path": "skills/flows/refine-spikes/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5b180b6d779e64d2bd4261bf5f62ba1abb463fcda451c7154748353822a5c085"
+    },
+    {
+      "path": "skills/flows/summarize-transcripts/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4884867a413efec6c85df3bb148f0773592abeba2b815d7a397913a436669447"
+    },
+    {
+      "path": "skills/implementation-planner/delivery-planner-story-breakdown/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c874dc1f5b441135c6bfc665b2dc223d22e28a4206320b055ef6f63e85825d7c"
+    },
+    {
+      "path": "skills/implementation-planner/delivery-planner-story-breakdown/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "84f0aed0634d06e662d62d99287876bf98c8eaa0bb385a2ac9f1b68a69df4a55"
+    },
+    {
+      "path": "skills/implementation-planner/delivery-planner-story-estimate/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bb1a92b0808f54620094dbc7f6b61e87e1be180fe8c97047090a4f1fc2a8a781"
+    },
+    {
+      "path": "skills/implementation-planner/delivery-planner-story-estimate/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "157bee86c6cd697e369a0b35b5a2b0b77a56438224278d47d3c47f2ce9141a5d"
+    },
+    {
+      "path": "skills/meetings/discovery-meeting-notes-process/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8a154ec688c61d294b5d134b78b29c0f100dca5f5f959545b109538829476c8b"
+    },
+    {
+      "path": "skills/meetings/discovery-meeting-notes-process/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "be0af723f998ce3c5970ddfaf9e31486a52f4ae656c50bdbd6460e38cd65d2c5"
+    },
+    {
+      "path": "skills/meetings/discovery-meeting-script-process/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "12c27199126d270716655d9deaada0ba64843e95d9ab52cfc44bcc103f294220"
+    },
+    {
+      "path": "skills/meetings/discovery-po-meeting-assessment-create/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "18605f776761b97d78bf8d13f55ec38f747da682f555e3716f66aebd3a33dfa4"
+    },
+    {
+      "path": "skills/meetings/discovery-po-meeting-assessment-create/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "77f6ec27703521c0c962b7769b94f30e0aa26771e58ed7613dd0c0a3c124356c"
+    },
+    {
+      "path": "skills/meetings/process-approved-meeting-notes-actions/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "595cc09a07deb2f95d215ca80b679c05cdcbfed181716f3709ba50f8ac9df971"
+    },
+    {
+      "path": "skills/meetings/process-approved-meeting-notes-actions/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c2e51de253e6ea3b720ddd341e2747e916af98c597292729ff7ae68883d95145"
+    },
+    {
+      "path": "skills/process-gardener/docs-agent-maintain/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6f9e4425e33b083bcb2e670ec9786605f43cd6294b171ed359f38d94e8962bb8"
+    },
+    {
+      "path": "skills/process-gardener/docs-agent-maintain/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "de92eb07243ed098584dc30900485f0cb640444a684728f1ee685c53afffd6be"
+    },
+    {
+      "path": "skills/product-owner/discovery-po-meeting-refinement-resolve/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0a59646ada10a7cd1203edde66626776a4e322860d2d98c797e576a143eca26a"
+    },
+    {
+      "path": "skills/product-owner/discovery-po-meeting-refinement-resolve/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d6dc4714f2dcdab1a9010102cd1b51685f071cbc4bad14d93a39a64a72f1bdc2"
+    },
+    {
+      "path": "skills/qa/delivery-qa-subtasks-add/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "39c20d0ca10c456810531d758615dd099ad7b4540d5be6da7ed6b908a9e2334b"
+    },
+    {
+      "path": "skills/qa/discovery-qa-refinement-comment/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "580102f1367f0536ef7e58f660a19327fbc1d0a65894e2c20a85e77efd99fa8f"
+    },
+    {
+      "path": "skills/qa/discovery-qa-refinement-comment/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "806b3160d34427991dcb88d85c8976d23200dd98ef43e02c0276f392696eb313"
+    },
+    {
+      "path": "skills/qa/qa-backlog-issue-update/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "31a05e36cccc9759917ccdb317d1c977ba00f184da2a4e7f4e57fb8fef6f8878"
+    },
+    {
+      "path": "skills/qa/qa-backlog-status-update/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "00c669f2f5a312053dfc4905134d1bf5df20fe4b85eed0a4e2b49ab64da9b5f1"
+    },
+    {
+      "path": "skills/qa/validation-backlog-bug-file/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "307630b297eed2299346e09b69740f3ade21b106167b4ed8d01e22088e03ae6f"
+    },
+    {
+      "path": "skills/qa/validation-qa-backlog-bug-create/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0e3f8717d52e3ec0155edb5a20f0be1fa512a6f0bb0578d7b1cc39993627de06"
+    },
+    {
+      "path": "skills/qa/validation-qa-backlog-bug-prepare/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "e3d070c03df22a59731ad1c7c3e99481baa5ae047dcf07d1a4ca7627cc606ddd"
+    },
+    {
+      "path": "skills/qa/validation-qa-story-verify/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "57d8ec23c894233502bf770a347e68267080f5bfc621ed7f0a422eaeee3f2e5b"
+    },
+    {
+      "path": "skills/qa/validation-story-qa-verify/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "22288ac1f1546e2fdef10ff104a5f0f8e73769098e59d9c82bc6a16c326f3252"
+    },
+    {
+      "path": "skills/question-router/discovery-open-questions-route/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "faedcb5ad6a78c5952dc3cd4283a76049372b2f6a400a789534d24fb42e66faa"
+    },
+    {
+      "path": "skills/question-router/discovery-open-questions-route/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "56d37b5ba8d79c25e526032ffbb7228dd71d6eb76e96d16fd61198538926b59b"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-backlog-questions-resolve/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0f86473546847663867acb7fd6056ebceeb568090fe6af1bfc53af965430bd23"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-backlog-questions-resolve/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9b058ffe684851fc7af7473e13e703163ee3fed57bbd1695ef4e0686247abb83"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-meeting-refinement-hold/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "41eede5f5ab45f64ca3e53a1a879895a59fcfebe81a32f478c1f3473dc76996d"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-meeting-refinement-hold/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "217d0c10da01eb1bda922b7f92ad947537cd98e451b5b72355e0c30e41d65a79"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-po-meeting-refinement-facilitate/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "48159434c0d796d2275ee3e5dd3dd4420fed60ecc555d818a03522466cf61349"
+    },
+    {
+      "path": "skills/refinement-coordinator/discovery-po-meeting-refinement-facilitate/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a8f86dffd1355d78c593000de3eb32b88d9c9d8cdf7bbacafd163a9dbdcc1ccc"
+    },
+    {
+      "path": "skills/research/discovery-po-meeting-communications-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bcb4a541ef65f585d63db19c6c6e8d445d74c5108b89c3f63229da29a0a58eea"
+    },
+    {
+      "path": "skills/research/discovery-po-meeting-communications-research/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "11bffd8c8aa38ef4d8508755268160c74c83f10a7ce637b15e3138bf1a1f7f51"
+    },
+    {
+      "path": "skills/research/discovery-po-meeting-documentation-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3fe4065e2010ca2051265ed9375692d70a9cdb4235b27673409a5b50327857de"
+    },
+    {
+      "path": "skills/research/discovery-po-meeting-documentation-research/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5786ff42fed216280a7ec434d621fa12760665be7dba6cc63fc7fc2135564e46"
+    },
+    {
+      "path": "skills/research/discovery-po-meeting-history-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "623b5b519dc4fe3255736308165cb26da015f38c31981ca63bc7043c1b1cbf16"
+    },
+    {
+      "path": "skills/research/discovery-po-meeting-history-research/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "2fcc70334262e741469d9aa019d9e1ac4714a813a4db678c433612c6d3ccc175"
+    },
+    {
+      "path": "skills/research/discovery-po-meeting-prepare-history-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b5343f88e95673b2f137774f2d91171b6060da4e448fec1680a3d69b45169810"
+    },
+    {
+      "path": "skills/research/discovery-po-spike-communications-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4e0fee3e216c350cc8aed8213c6f25b86baa1d20a94f3dff4715bc705af90051"
+    },
+    {
+      "path": "skills/research/discovery-po-spike-documentation-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c4e4c5c98c8002fbf20158b3e0eae4bc687d23ca3f40239a2de9e03ffa7e07fc"
+    },
+    {
+      "path": "skills/research/discovery-po-spike-history-research/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "f9840ef2e71e66d07a57a842b1a96ebd6b5d75ddc75669e6b2c3edfd12c15a40"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-breakdown-plan/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b3004986bf8d84f12302265779846ea78f429d988291043809793cb30eda5c70"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-breakdown-plan/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "099f7ba064e1d3ca89e61cac1fcc85b288efc7f77fc7f17603d14af80ee64ef7"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-bug-investigate/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "99e9f862acf81bc991a56b7c849ab28a9fd8a3a458b4ab6a9a0a2d98e6978252"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-bug-investigate/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "0c105ca4d902ba697cc736e2e9a5447765c98ce9e37a255b4eca202b201879e0"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-design-tokens/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "36e3fda579a62dbfedcaecbe05d678b1bfa8f982f53f377d34789f79d4e47a74"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-design-tokens/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "73b8e94ffae9dfec9b346da8b98ede25aeb4b1314877430fce8a2fa7e57ca9b6"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-pr-review-respond/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "6a3131136864893dd6a36d7ede4d42463b2fe4d566285021e0b0812defb758e8"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-pr-review-respond/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "4ef402b2d84bcbb2a056d9468823f84c79f69ce755472844e242bba5efd5321b"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-pr-verify/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "83b72d168fc076f8f85af6a50bdecaa16f87f9a834678881fa1ad533b8d45e1f"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-pr-verify/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "33b9c4aacf4c3aca01423af833d0596c108a99de036edd785e8471a1af218bad"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-release-issues-notes/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "edd273a3de58191bdf482e1c91981b528f5b814a28431584d85e255aff222eac"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-release-issues-notes/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1aa235e0921f3c9cd410b6d38cc002bd820ab1fd64b420a9647b382a23f2d9e4"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-release-line-port/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3518f8cd5abaf4e0609f787c6b1ef17690e0d23f312a8466b598e675023c6438"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-release-line-port/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bcf9c0f1d52b692b1b1bdb9d0491ebb0e1bb12c118555748515f2f070926a2f2"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-story-implement/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "c109918dd5b97062ee6faf4b6e1d7b9320aa47821cfdfc3a7d980f8fcaec9f09"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-story-implement/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1421eb81cdcd2645b05aa29281f3fa90604cd93baccdacea5288aeb9cd6fdea1"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-story-ship/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5ff2456b0a81c9d72e76e68bd29c626cf19191cb15e374367c24bafc698c6ebd"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-story-ship/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "7cbbd95728a0d98b9acf659bccd3a3b69029070cda93001b53426bb4f1c738c0"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-subtasks-update/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "eb9894c768e25fd90f917190633874cd25d2a496b1a673a393d21edebed068cb"
+    },
+    {
+      "path": "skills/senior-developer/delivery-dev-subtasks-update/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1464766c78e8faf0290355c2cf85d93b5af0ab52ca8fce615cfcf1a11ac94dc6"
+    },
+    {
+      "path": "skills/senior-developer/delivery-technical-breakdown/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a59113bf06d6732056537f37ba107e81a7fb0c2226650d38a5dc6e1088c1efe0"
+    },
+    {
+      "path": "skills/senior-developer/delivery-technical-breakdown/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ec12043ef479778984656d7165b3e051eaf975c304a9e1ad9e72645d9e930dad"
+    },
+    {
+      "path": "skills/senior-developer/discovery-dev-refinement-comment/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "d1ff0c0eed17009b58ed6d461dcc8eba7c1e57b3d51d0063d01869353b124eae"
+    },
+    {
+      "path": "skills/senior-developer/discovery-dev-refinement-comment/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "58abb48c643cf3190c76ed1dc235dcb2c97cbbad2cde94dbe054d10cc385deae"
+    },
+    {
+      "path": "skills/senior-developer/discovery-dev-spike-poc/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "db6e4d815ce1a3010acaa5ee1038c5c5ec3e1434462bbfb650e7b43e77718e3b"
+    },
+    {
+      "path": "skills/senior-developer/discovery-dev-spike-poc/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "bc746a7c297deb2571a8155885af6c9ccb92358035143aba8e710a602a90dcef"
+    },
+    {
+      "path": "skills/senior-developer/discovery-dev-technical-description-draft/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ff9fcd40db542470fa5ecb723f0f766ade10c3e57e3e3d6e0d351ad5a29d0fc8"
+    },
+    {
+      "path": "skills/senior-developer/discovery-dev-technical-description-draft/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "09a095ede47fcc86dc74306d5c623cad669ede9535bcb36d94d8af2df96902f6"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-backlog-spike-refinement/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3eb2acd282c96bb84bc011948d482ef44126f45940006b36264a42860022c2bb"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-backlog-spike-refinement/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "de3e86e77e5c1a18c8f88366fdaa366a73c2001785bd6a747ddd76e78c71220b"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-backlog-body-shape/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "36abed9f5501c8e54ed6d00ffe8ac932d5ee42d5b535b469fed0a8d6650bc205"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-backlog-body-shape/spike-issue-template.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5b354a115f130de15a2623db88c62d7291fe74f9cc69795eef3b34cf2cdc802b"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-backlog-body-shape/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5f18ced3cef94506033dc4cad613abc677893ae43ffe68464cb20f523f9d7740"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-backlog-spike-create/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "13383decb4b26c4546c6ad3924da1506ac212c16d9267f928ae62bd5742112af"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-backlog-spike-create/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b5f0a63627d98a49f5948ee6d9e08eb3b490db654075047c1823204af47ce47f"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-backlog-spike-investigate/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "ea8571d7b8370b20a91818a22c39d6cab9b016b75068d28ad822d68e13ae2bdc"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-backlog-spike-investigate/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3e4c5872ffaeaf5817abcba96a53b67f57fd4244bd3dfceebea4fc08623d8a23"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-meeting-handoff-post/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "b0a437e3d071bfda2e9d1dabbafac0a4e4fd8f558ec6a2a689c09d6bd826478b"
+    },
+    {
+      "path": "skills/spike-coordinator/discovery-spike-meeting-handoff-post/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "5e6df86b16339f3d5151d28e227852de5ef503ac05806acd3315839c9d24c041"
+    },
+    {
+      "path": "skills/technical-reviewer/delivery-reviewer-pr-approve/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "3dff461b465f57b68dd427c16cd8d7fa32222e0e155e90d4e4ea5726145337b0"
+    },
+    {
+      "path": "skills/technical-reviewer/delivery-reviewer-pr-approve/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "1a5c522e6791e9f5c30b8b6eca405f7775adf6b004bc2317437a841066d0b23f"
+    },
+    {
+      "path": "skills/technical-reviewer/delivery-reviewer-pr-changes-request/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "9f396fa4a112181db0bc250b1f4e08207431f6a7d0fdff3fea78036069e0bde3"
+    },
+    {
+      "path": "skills/technical-reviewer/delivery-reviewer-pr-changes-request/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "a3355a0fff51393d86d8feaf2be6bd67cfd4176f23b24f1bf6f3f100ccbdae27"
+    },
+    {
+      "path": "skills/technical-reviewer/delivery-reviewer-pr-review/SKILL.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "7fbf18defb52d85a3528ceb3f817e35b5285ce604955d88bec22f1d6d2fc1de3"
+    },
+    {
+      "path": "skills/technical-reviewer/delivery-reviewer-pr-review/ticket.md",
+      "owner": "@cadence-garden/scrum-base",
+      "sha256": "8622789341419d498fc4b279aea52b554745955bcaf47a6417b15a52a65cc4dc"
+    }
+  ]
+}

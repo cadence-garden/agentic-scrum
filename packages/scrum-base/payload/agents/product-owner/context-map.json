@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "core": [
+    "agents/product-owner/core.md"
+  ],
+  "modules": [
+    {
+      "id": "product-owner.coordinate",
+      "triggers": [
+        "product-owner.coordinate.requested"
+      ],
+      "resources": [
+        "agents/product-owner/modules/coordinate.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "product-owner.question-card",
+      "triggers": [
+        "question.answer",
+        "question.escalate"
+      ],
+      "resources": [
+        "agents/product-owner/modules/question-card.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "product-owner.refinement-resolve",
+      "triggers": [
+        "discovery-po-meeting-refinement-resolve"
+      ],
+      "resources": [
+        "agents/product-owner/modules/refinement-resolve.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

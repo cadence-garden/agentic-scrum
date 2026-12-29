@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "core": [
+    "agents/process-gardener/core.md"
+  ],
+  "modules": [
+    {
+      "id": "process-gardener.docs-agent-maintain",
+      "triggers": [
+        "docs-agent-maintain"
+      ],
+      "resources": [
+        "agents/process-gardener/modules/docs-agent-maintain.md"
+      ],
+      "requires": [
+        "process-gardener.docs-agent-presets"
+      ]
+    },
+    {
+      "id": "process-gardener.docs-agent-presets",
+      "triggers": [
+        "docs-agent-maintain"
+      ],
+      "resources": [
+        "agents/process-gardener/modules/docs-agent-presets.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "process-gardener.process-routes",
+      "triggers": [
+        "process.route"
+      ],
+      "resources": [
+        "agents/process-gardener/modules/process-routes.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 3584,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  },
+  "layer": {
+    "id": "process-gardener",
+    "definition": {
+      "source": "cadence-garden/agentic-scrum",
+      "revision": "sha256:b7941c82029ee00f9a887f92f8523039a57a7210912052c576207f1eceb4e561"
+    },
+    "priorRevisions": [
+      {
+        "revision": "sha256:593e109088ddded077a5ccc33cc2618f9e1b0f9ab3d4678146635978dbd6f347"
+      },
+      {
+        "revision": "sha256:871c5b39ee0f47761982cf3e66d752f705af30e4270cdb2bb904cb71b2af8d9a"
+      },
+      {
+        "revision": "sha256:13f54feb79fd0dbce9af94a4a42bb6b6db4619246d25f131be37307e66409ddf"
+      },
+      {
+        "revision": "sha256:520f1a6099bd0fb496d705a0b21a919d660bc893bf3f77220aa6ca25aa8302dd"
+      },
+      {
+        "revision": "sha256:ad0336ca55187ce96edbbf6b5cd2b4fd9b88747bbd29930016d96e7ce0ccd88e"
+      },
+      {
+        "revision": "sha256:96167cba7ceab66091abf8dfe6323813d2d6214715d003dab2af1b69f8945c72"
+      }
+    ]
+  }
+}

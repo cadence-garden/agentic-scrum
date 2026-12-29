@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "core": [
+    "agents/qa/core.md"
+  ],
+  "modules": [
+    {
+      "id": "qa.bug-create",
+      "triggers": [
+        "validation-qa-backlog-bug-create"
+      ],
+      "resources": [
+        "agents/qa/modules/bug-create.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.bug-file",
+      "triggers": [
+        "validation-backlog-bug-file"
+      ],
+      "resources": [
+        "agents/qa/modules/bug-file.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.bug-prepare",
+      "triggers": [
+        "validation-qa-backlog-bug-prepare"
+      ],
+      "resources": [
+        "agents/qa/modules/bug-prepare.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.docs-maintain",
+      "triggers": [
+        "qa-docs-maintain"
+      ],
+      "resources": [
+        "agents/qa/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.question-card",
+      "triggers": [
+        "question.answer",
+        "question.escalate"
+      ],
+      "resources": [
+        "agents/qa/modules/question-card.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.refinement-contribution",
+      "triggers": [
+        "discovery-qa-refinement-comment"
+      ],
+      "resources": [
+        "agents/qa/modules/refinement-contribution.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.status-update",
+      "triggers": [
+        "qa-backlog-status-update"
+      ],
+      "resources": [
+        "agents/qa/modules/status-update.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.story-verify",
+      "triggers": [
+        "validation-story-qa-verify"
+      ],
+      "resources": [
+        "agents/qa/modules/story-verify.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.story-verify-helper",
+      "triggers": [
+        "validation-qa-story-verify"
+      ],
+      "resources": [
+        "agents/qa/modules/story-verify-helper.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.test-plan-update",
+      "triggers": [
+        "qa-backlog-issue-update"
+      ],
+      "resources": [
+        "agents/qa/modules/test-plan-update.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "qa.test-subtasks",
+      "triggers": [
+        "delivery-qa-subtasks-add"
+      ],
+      "resources": [
+        "agents/qa/modules/test-subtasks.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "@cadence-garden/sprintless-scrum",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Sprintless Scrum: a Scrum team of AI assistants without Sprints, part of Cadence. It has no Flows of its own yet.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cadence-garden/agentic-scrum.git",
+    "directory": "packages/sprintless-scrum"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "index.cjs",
+  "files": [
+    "index.cjs",
+    "payload/",
+    "scrum-base/",
+    "package-manifest.json",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "peerDependencies": {
+    "@cadence-garden/assistant-base": "^0.3.1",
+    "@cadence-garden/gardener": "^0.1.30",
+    "@cadence-garden/architect": "^0.1.0",
+    "@cadence-garden/backend-dev": "^0.1.0",
+    "@cadence-garden/business-analyst": "^0.1.0",
+    "@cadence-garden/code-reviewer": "^0.1.0",
+    "@cadence-garden/developer": "^0.1.0",
+    "@cadence-garden/frontend-dev": "^0.1.0",
+    "@cadence-garden/product-manager": "^0.1.0",
+    "@cadence-garden/project-manager": "^0.1.0",
+    "@cadence-garden/qa-engineer": "^0.1.0"
+  },
+  "exports": {
+    ".": "./index.cjs",
+    "./package.json": "./package.json",
+    "./scrum-base": "./scrum-base/index.cjs",
+    "./manifest": "./package-manifest.json"
+  },
+  "cadence": {
+    "process": "sprintless",
+    "gardener": {
+      "minimumVersion": "0.1.8",
+      "requiredCapabilities": [
+        "composed-capability-discovery",
+        "selected-task-context"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/rehash.cjs"
+  }
+}

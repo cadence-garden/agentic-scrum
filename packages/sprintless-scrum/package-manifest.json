@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "name": "@cadence-garden/sprintless-scrum",
+  "version": "0.0.0",
+  "entrypoints": {
+    "agent": "docs/sprintless-scrum/entry.md",
+    "discovery": "docs/sprintless-scrum/entry.md"
+  },
+  "contextualConduct": {
+    "version": 1,
+    "core": [],
+    "modules": []
+  },
+  "baseline": [],
+  "ordinaryContext": [],
+  "roles": [],
+  "roleExtensions": [],
+  "capabilities": [],
+  "capabilityExtensions": [],
+  "discoveryLinks": [],
+  "files": [
+    {
+      "path": "docs/sprintless-scrum/entry.md",
+      "owner": "@cadence-garden/sprintless-scrum",
+      "sha256": "214a7bad2e094843afa19b80a256ecf78536b6b3a67d8a66c80a66f6c1352767"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "core": [
+    "agents/implementation-planner/core.md"
+  ],
+  "modules": [
+    {
+      "id": "implementation-planner.docs-maintain",
+      "triggers": [
+        "planner-docs-maintain",
+        "implementation-planner.docs.requested"
+      ],
+      "resources": [
+        "agents/implementation-planner/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "implementation-planner.story-breakdown",
+      "triggers": [
+        "delivery-planner-story-breakdown",
+        "implementation-planner.breakdown.requested"
+      ],
+      "resources": [
+        "agents/implementation-planner/modules/story-breakdown.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "implementation-planner.story-estimate",
+      "triggers": [
+        "delivery-planner-story-estimate",
+        "implementation-planner.estimate.requested"
+      ],
+      "resources": [
+        "agents/implementation-planner/modules/story-estimate.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 5120,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

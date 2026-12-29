@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "core": [
+    "agents/frontend-developer/core.md"
+  ],
+  "modules": [
+    {
+      "id": "frontend-developer.delivery-pr",
+      "triggers": [
+        "frontend-developer.delivery-pr.assigned"
+      ],
+      "resources": [
+        "agents/frontend-developer/modules/delivery-pr.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "frontend-developer.docs-maintain",
+      "triggers": [
+        "frontend-docs-maintain"
+      ],
+      "resources": [
+        "agents/frontend-developer/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "frontend-developer.refinement-assessment",
+      "triggers": [
+        "frontend-developer.refinement.requested"
+      ],
+      "resources": [
+        "agents/frontend-developer/modules/refinement-assessment.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "frontend-developer.repository-knowledge",
+      "triggers": [
+        "frontend-developer.repository-knowledge.maintain"
+      ],
+      "resources": [
+        "agents/frontend-developer/modules/repository-knowledge.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "frontend-developer.ui-architecture",
+      "triggers": [
+        "frontend-developer.ui-architecture.requested"
+      ],
+      "resources": [
+        "agents/frontend-developer/modules/ui-architecture.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "frontend-developer.ui-assignment",
+      "triggers": [
+        "frontend-developer.assignment.requested"
+      ],
+      "resources": [
+        "agents/frontend-developer/modules/ui-assignment.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 3584,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

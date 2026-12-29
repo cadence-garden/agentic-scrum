@@ -1,0 +1,270 @@
+{
+  "note": "The instruction texts each role loads at its start in the released packages named here, in their order. Template texts come on top. Change a list only when the role is meant to load other texts.",
+  "released": {
+    "assistant-base": "0.3.0",
+    "gardener": "0.1.29",
+    "scrum-core": "0.1.14",
+    "agentic-scrum": "0.1.16"
+  },
+  "roles": {
+    "architect": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/architect/core.md"
+    ],
+    "backend-developer": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/backend-developer/core.md"
+    ],
+    "backlog-curator": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/backlog-curator/core.md"
+    ],
+    "backlog-researcher": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/backlog-researcher/core.md"
+    ],
+    "frontend-developer": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/frontend-developer/core.md"
+    ],
+    "fullstack-developer": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/fullstack-developer/core.md"
+    ],
+    "implementation-planner": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/implementation-planner/core.md"
+    ],
+    "meeting-action-processor": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/meeting-action-processor/core.md"
+    ],
+    "meeting-communications-researcher": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/meeting-communications-researcher/core.md"
+    ],
+    "meeting-coordinator": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/meeting-coordinator/core.md"
+    ],
+    "meeting-documentation-researcher": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/meeting-documentation-researcher/core.md"
+    ],
+    "meeting-history-researcher": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/meeting-history-researcher/core.md"
+    ],
+    "po-researcher": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/po-researcher/core.md"
+    ],
+    "process-gardener": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/gardener/core.md",
+      "layers/gardener.context-map.json",
+      "agents/process-gardener/core.md"
+    ],
+    "product-owner": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/product-owner/core.md"
+    ],
+    "qa": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/qa/core.md"
+    ],
+    "question-router": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/question-router/core.md"
+    ],
+    "refinement-coordinator": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/refinement-coordinator/core.md"
+    ],
+    "scrum-gardener": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/gardener/core.md",
+      "layers/gardener.context-map.json",
+      "agents/process-gardener/core.md",
+      "layers/process-gardener.context-map.json",
+      "agents/scrum-gardener/core.md"
+    ],
+    "scrum-master-assistant": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents-library/operations/scrum-master-assistant.md"
+    ],
+    "senior-developer": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/senior-developer/core.md"
+    ],
+    "spike-coordinator": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/spike-coordinator/core.md"
+    ],
+    "technical-reviewer": [
+      "instructions/assistant-core.md",
+      "agents/base-assistant/core.md",
+      "agents/base-assistant/context-map.json",
+      "agents/base-assistant/modules/startup-and-rollout.md",
+      "cadence-patterns/concepts/assistant.md",
+      "cadence-patterns/templates/assistant.md",
+      "cadence-patterns/patterns/19-ask-only-what-the-human-holds.md",
+      "cadence-patterns/patterns/20-question-climbs-the-owner-chain.md",
+      "agents/technical-reviewer/core.md"
+    ]
+  }
+}

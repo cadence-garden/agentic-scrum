@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "core": [
+    "agents/refinement-coordinator/core.md"
+  ],
+  "modules": [
+    {
+      "id": "refinement-coordinator.facilitate",
+      "triggers": [
+        "discovery-po-meeting-refinement-facilitate"
+      ],
+      "resources": [
+        "agents/refinement-coordinator/modules/facilitate.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "refinement-coordinator.questions",
+      "triggers": [
+        "discovery-backlog-questions-resolve",
+        "refinement-coordinator.questions.requested"
+      ],
+      "resources": [
+        "agents/refinement-coordinator/modules/questions.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "refinement-coordinator.refine",
+      "triggers": [
+        "discovery-meeting-refinement-hold",
+        "refinement-coordinator.refine.requested"
+      ],
+      "resources": [
+        "agents/refinement-coordinator/modules/refine.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

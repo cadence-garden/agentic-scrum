@@ -5,27 +5,38 @@ and is licensed under Apache-2.0. Contributions are accepted under the same lice
 
 ## Layout
 
-- `payload/` holds the assistant content: roles (`agents/`), skills, docs and
-  scripts. It is the source; edit it directly.
-- `package-manifest.json` holds the catalog (roles, capabilities, contextual modules)
-  and the sha256 of every payload file. The catalog is edited by hand. The file list is
-  generated.
-- The Scrum Gardener layer (`payload/agents/scrum-gardener/`) extends Process Gardener
-  from Scrum Core, which extends the Gardener role from `@cadence-garden/gardener`.
+- `packages/scrum-base/` holds the shared roles, Skills and process resources. Its
+  [own page](packages/scrum-base/CONTRIBUTING.md) explains its inside. It is not published
+  on its own: `scripts/embed-base.cjs` copies it to `scrum-base/` in each process package.
+  Git ignores these copies; edit only the source.
+- `packages/agentic-scrum/` holds the process with Sprints. Its
+  [own page](packages/agentic-scrum/CONTRIBUTING.md) explains its inside.
+- `packages/sprintless-scrum/` holds the process without Sprints. It is `private` and its
+  release is refused until it has Flows of its own.
+- `profession-parents.json` maps each library package to the roles that extend its
+  template. `scripts/library-peers.cjs` compares it with the peers of both process packages.
+- `scripts/` holds the checks of the whole repository, `tests/` the tests of the
+  packages together.
 
 ## Build and test
 
+Use Node.js 22 and Python 3, with a matching checkout of
+[Cadence Assistants](https://github.com/cadence-garden/assistants) beside this one, in a
+folder called `assistants`. In a clean checkout, at the top of the repository:
+
 ```
-npm run build   # regenerate the generated parts (manifest file hashes)
-npm test        # distribution, packaging and package tests
-npm pack        # the exact tarball that is published
+npm run build                                       # generated parts and the copies of Scrum Base
+node ../assistants/scripts/ci-prepare.cjs --scrum   # install the packed sources for the tests
+npm test                                            # all package tests, parent pins, inheritance
 ```
 
-CI runs `npm test` on every pull request. Once the Cadence repositories are public it
-also packs all four packages from source, installs them into a fresh project with no
-registry token and runs `scripts/compose-check.cjs` (see `.github/workflows/ci.yml`).
+The second command makes the link `node_modules` and stops if it is there. The tests load the
+other packages from that packed installation. After a change in one of them, remove the link and
+run the command again. After a change in Scrum Base, `npm run build` is enough.
 
-The deterministic smoke tests live in `tests/smoke/`.
+CI runs these tests on every pull request, on Linux and Windows. It also checks
+identity, licences, checksums and the packed content, and runs the smoke tests of the
+installed Scrum team (see `.github/workflows/ci.yml`).
 
 ## Conventions
 
@@ -34,4 +45,8 @@ The deterministic smoke tests live in `tests/smoke/`.
   presets by their ids instead. A test enforces this.
 - Role pins (`extends.revision`) must stay current: when a parent role changes, its
   children are re-pinned in the same release.
-- Releases are published from CI with npm trusted publishing and provenance.
+- Each process package has its own version and its own release tag, such as
+  `agentic-scrum-v0.2.0`. Releases are published from CI with npm trusted publishing and
+  provenance. The library packages and Gardener it names as peers are released first.
+- The version stands in `package.json` and in the install lines of the README; a test
+  compares them.

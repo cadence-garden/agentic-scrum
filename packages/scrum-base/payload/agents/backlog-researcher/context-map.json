@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "core": [
+    "agents/backlog-researcher/core.md"
+  ],
+  "modules": [
+    {
+      "id": "backlog-researcher.agenda-questions",
+      "triggers": [
+        "discovery-po-meeting-prepare-backlog-research",
+        "research.backlog.prepare.requested"
+      ],
+      "resources": [
+        "agents/backlog-researcher/modules/agenda-questions.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backlog-researcher.notes",
+      "triggers": [
+        "discovery-po-meeting-backlog-research",
+        "research.backlog.notes.requested"
+      ],
+      "resources": [
+        "agents/backlog-researcher/modules/notes.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "backlog-researcher.spike",
+      "triggers": [
+        "discovery-po-spike-backlog-research",
+        "research.backlog.spike.requested"
+      ],
+      "resources": [
+        "agents/backlog-researcher/modules/spike.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 3584,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

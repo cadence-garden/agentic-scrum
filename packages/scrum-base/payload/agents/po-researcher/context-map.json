@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "core": [
+    "agents/po-researcher/core.md"
+  ],
+  "modules": [
+    {
+      "id": "po-researcher.coordinate-requested",
+      "triggers": [
+        "po-researcher.coordinate.requested"
+      ],
+      "resources": [
+        "agents/po-researcher/modules/coordinate-requested.md"
+      ],
+      "requires": [
+        "po-researcher.research-branch-preset"
+      ]
+    },
+    {
+      "id": "po-researcher.extension-requested",
+      "triggers": [
+        "po-researcher.extension.requested"
+      ],
+      "resources": [
+        "agents/po-researcher/modules/extension-requested.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "po-researcher.research-branch-preset",
+      "triggers": [
+        "po-researcher.coordinate.requested"
+      ],
+      "resources": [
+        "agents/po-researcher/modules/research-branch-preset.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "po-researcher.result-received",
+      "triggers": [
+        "po-researcher.result.received"
+      ],
+      "resources": [
+        "agents/po-researcher/modules/result-received.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 3584,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

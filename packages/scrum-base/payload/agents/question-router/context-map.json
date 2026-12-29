@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "core": [
+    "agents/question-router/core.md"
+  ],
+  "modules": [
+    {
+      "id": "question-router.route-open-questions",
+      "triggers": [
+        "discovery-open-questions-route",
+        "question-router.route.requested"
+      ],
+      "resources": [
+        "agents/question-router/modules/route-open-questions.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 4096,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

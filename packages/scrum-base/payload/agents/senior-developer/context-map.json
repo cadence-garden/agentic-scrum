@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "core": [
+    "agents/senior-developer/core.md"
+  ],
+  "modules": [
+    {
+      "id": "senior-developer.breakdown-plan",
+      "triggers": [
+        "delivery-dev-breakdown-plan"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/breakdown-plan.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.breakdown-record",
+      "triggers": [
+        "delivery-dev-subtasks-update"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/breakdown-record.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.bug-investigate",
+      "triggers": [
+        "delivery-dev-bug-investigate"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/bug-investigate.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.bug-repair",
+      "triggers": [
+        "senior-developer.bug-repair.requested"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/bug-repair.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.design-tokens",
+      "triggers": [
+        "delivery-dev-design-tokens"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/design-tokens.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.docs-maintain",
+      "triggers": [
+        "dev-docs-maintain"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/docs-maintain.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.pr-review-respond",
+      "triggers": [
+        "delivery-dev-pr-review-respond"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/pr-review-respond.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.pr-verify",
+      "triggers": [
+        "delivery-dev-pr-verify"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/pr-verify.md"
+      ],
+      "requires": [
+        "senior-developer.verify-evidence-judgment-preset"
+      ]
+    },
+    {
+      "id": "senior-developer.question-card",
+      "triggers": [
+        "question.answer",
+        "question.escalate"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/question-card.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.refinement-comment",
+      "triggers": [
+        "discovery-dev-refinement-comment"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/refinement-comment.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.release-issues-notes",
+      "triggers": [
+        "delivery-dev-release-issues-notes"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/release-issues-notes.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.release-line-port",
+      "triggers": [
+        "delivery-dev-release-line-port"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/release-line-port.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.repository-knowledge",
+      "triggers": [
+        "senior-developer.repository-knowledge.maintain"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/repository-knowledge.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.spike-contribution",
+      "triggers": [
+        "senior-developer.spike.contribution"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/spike-contribution.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.spike-poc",
+      "triggers": [
+        "discovery-dev-spike-poc"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/spike-poc.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.story-implement",
+      "triggers": [
+        "delivery-dev-story-implement"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/story-implement.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.story-ship",
+      "triggers": [
+        "delivery-dev-story-ship"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/story-ship.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.technical-breakdown",
+      "triggers": [
+        "delivery-technical-breakdown"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/technical-breakdown.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.technical-description",
+      "triggers": [
+        "discovery-dev-technical-description-draft"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/technical-description.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "senior-developer.verify-evidence-judgment-preset",
+      "triggers": [
+        "delivery-dev-pr-verify"
+      ],
+      "resources": [
+        "agents/senior-developer/modules/verify-evidence-judgment-preset.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 5120,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}

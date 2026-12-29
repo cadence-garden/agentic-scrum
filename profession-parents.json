@@ -1,0 +1,41 @@
+{
+  "architect": [
+    "architect"
+  ],
+  "backend-dev": [
+    "backend-developer"
+  ],
+  "business-analyst": [
+    "backlog-researcher",
+    "meeting-communications-researcher",
+    "meeting-documentation-researcher",
+    "meeting-history-researcher",
+    "po-researcher"
+  ],
+  "code-reviewer": [
+    "technical-reviewer"
+  ],
+  "developer": [
+    "fullstack-developer",
+    "implementation-planner",
+    "senior-developer"
+  ],
+  "frontend-dev": [
+    "frontend-developer"
+  ],
+  "product-manager": [
+    "backlog-curator",
+    "product-owner"
+  ],
+  "project-manager": [
+    "meeting-action-processor",
+    "meeting-coordinator",
+    "question-router",
+    "refinement-coordinator",
+    "scrum-master-assistant",
+    "spike-coordinator"
+  ],
+  "qa-engineer": [
+    "qa"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "core": [
+    "agents/meeting-coordinator/core.md"
+  ],
+  "modules": [
+    {
+      "id": "meeting-coordinator.notes-process",
+      "triggers": [
+        "discovery-meeting-notes-process",
+        "meeting-coordinator.notes.requested"
+      ],
+      "resources": [
+        "agents/meeting-coordinator/modules/notes-process.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-coordinator.notes-synthesis",
+      "triggers": [
+        "discovery-po-meeting-assessment-create"
+      ],
+      "resources": [
+        "agents/meeting-coordinator/modules/notes-synthesis.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-coordinator.profile-meeting-preparation",
+      "triggers": [
+        "meeting-coordinator.prepare.requested"
+      ],
+      "resources": [
+        "agents/meeting-coordinator/modules/profile-meeting-preparation.md"
+      ],
+      "requires": []
+    },
+    {
+      "id": "meeting-coordinator.transcript-import",
+      "triggers": [
+        "discovery-meeting-script-process"
+      ],
+      "resources": [
+        "agents/meeting-coordinator/modules/transcript-import.md"
+      ],
+      "requires": []
+    }
+  ],
+  "budget": {
+    "maxCoreBytes": 5632,
+    "maxCoreResources": 1,
+    "maxModuleBytes": 4096
+  }
+}
