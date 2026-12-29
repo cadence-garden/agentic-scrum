@@ -12,7 +12,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -40,7 +40,7 @@ jobs:
           if [ -n "$HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/cadence-garden/assistants.git "refs/heads/$HEAD_REF" >/dev/null; then ref="$HEAD_REF"; fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
           echo "Cadence Assistants: $ref"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cadence-garden/assistants
           ref: ${{ steps.library.outputs.ref }}
@@ -60,7 +60,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tests"
           echo "TEMP=$RUNNER_TEMP\\tests" >> "$GITHUB_ENV"
           echo "TMP=$RUNNER_TEMP\\tests" >> "$GITHUB_ENV"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -81,7 +81,7 @@ jobs:
           if [ -n "$HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/cadence-garden/assistants.git "refs/heads/$HEAD_REF" >/dev/null; then ref="$HEAD_REF"; fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
           echo "Cadence Assistants: $ref"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cadence-garden/assistants
           ref: ${{ steps.library.outputs.ref }}
@@ -94,7 +94,7 @@ jobs:
   composition:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -114,7 +114,7 @@ jobs:
           if [ -n "$HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/cadence-garden/assistants.git "refs/heads/$HEAD_REF" >/dev/null; then ref="$HEAD_REF"; fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
           echo "Cadence Assistants: $ref"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cadence-garden/assistants
           ref: ${{ steps.library.outputs.ref }}
