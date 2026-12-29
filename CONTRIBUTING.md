@@ -38,6 +38,11 @@ CI runs these tests on every pull request, on Linux and Windows. It also checks
 identity, licences, checksums and the packed content, and runs the smoke tests of the
 installed Scrum team (see `.github/workflows/ci.yml`).
 
+## Work with the Gardener
+
+`npm ci` at the top installs the released Gardener for work in this repository. It is not the code
+under test. The tests above need a clean checkout: run them in a second one, or leave them to CI.
+
 ## Conventions
 
 - English only. No machine-specific paths, credentials or tokens in any file.

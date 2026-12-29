@@ -3,15 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
-  "workspaces": [
-    "packages/*"
-  ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "gardener": "cadence-gardener",
     "build": "node scripts/check-workspace.cjs build",
     "test": "node scripts/check-workspace.cjs test",
     "test:integration": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "@cadence-garden/gardener": "0.2.0"
   }
 }
