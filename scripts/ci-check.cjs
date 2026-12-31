@@ -38,18 +38,20 @@ function target(ref, tag, packages = names.map(pkg)) {
   return p.name.slice(scope.length);
 }
 
+// The rehearsal of a release has a registry of its own, and there nothing arrives late.
+const rehearsal = process.env.CADENCE_REHEARSAL_REGISTRY, registry = rehearsal || 'https://registry.npmjs.org/', attempts = rehearsal ? 1 : 60;
 async function waitForDependencies(name) {
   for (const [dep, range] of Object.entries(pkg(name).peerDependencies)) {
     if (!dep.startsWith(scope)) continue;
     assert.match(range, /^\^\d+\.\d+\.\d+$/);
     const version = range.slice(1);
-    const url = 'https://registry.npmjs.org/' + dep + '/-/' + dep.slice(scope.length) + '-' + version + '.tgz';
+    const url = registry + dep + '/-/' + dep.slice(scope.length) + '-' + version + '.tgz';
     for (let attempt = 1; ; attempt++) {
       try {
         const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
         if (response.ok && (await response.arrayBuffer()).byteLength) break;
       } catch { /* The registry may still be propagating the tarball. */ }
-      assert(attempt < 60, dep + '@' + version + ' is not downloadable');
+      assert(attempt < attempts, dep + '@' + version + ' is not downloadable');
       await new Promise(resolve => setTimeout(resolve, 10000));
     }
     console.log(dep + '@' + version + ' is downloadable');

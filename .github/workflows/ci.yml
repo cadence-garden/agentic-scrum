@@ -9,9 +9,51 @@ env:
   CADENCE_REQUIRE_BASE: '1'
 
 jobs:
-  test:
+  # A pull request runs the jobs that its changes touch; main runs all. If the choice fails, composition is red.
+  # The rule of main asks for test and composition. These two always run; composition stands for the jobs that
+  # the plan may leave out.
+  plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      pair: ${{ steps.pair.outputs.commit }}
+      test-windows: ${{ steps.plan.outputs.test-windows }}
+      smoke-linux: ${{ steps.plan.outputs.smoke-linux }}
+      smoke-windows: ${{ steps.plan.outputs.smoke-windows }}
+      release-rehearsal: ${{ steps.plan.outputs.release-rehearsal }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Choose the jobs and name what is left out
+        id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then node scripts/ci-plan.cjs since "$BASE"; else node scripts/ci-plan.cjs all; fi
+      # A coordinated change uses one branch name in both repositories; else main.
+      - name: Pick the matching commit of Cadence Assistants
+        id: pair
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: node scripts/pick-pair.cjs cadence-garden/assistants
+
+  # It waits for the commit of the plan. Without that commit it is red, never skipped.
+  test:
+    needs: plan
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Stop without a commit of Cadence Assistants
+        env:
+          PAIR: ${{ needs.plan.outputs.pair }}
+        run: test -n "$PAIR"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
@@ -29,21 +71,10 @@ jobs:
         run: node scripts/ci-check.cjs
       - name: Copy Scrum Base into the process packages
         run: node scripts/embed-base.cjs
-      # A coordinated change uses one branch name in both repositories; else main.
-      - name: Pick the matching branch of Cadence Assistants
-        id: library
-        shell: bash
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          ref=main
-          if [ -n "$HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/cadence-garden/assistants.git "refs/heads/$HEAD_REF" >/dev/null; then ref="$HEAD_REF"; fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-          echo "Cadence Assistants: $ref"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: cadence-garden/assistants
-          ref: ${{ steps.library.outputs.ref }}
+          ref: ${{ needs.plan.outputs.pair }}
           path: peers/assistants
           persist-credentials: false
       - name: Install dependencies from the packed sources
@@ -51,15 +82,18 @@ jobs:
       - run: npm test
 
   test-windows:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.test-windows != 'false' }}
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       # The default TEMP holds a short name (RUNNER~1), and tests compare full paths.
       - name: Use a temporary folder with its full name
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/tests"
-          echo "TEMP=$RUNNER_TEMP\\tests" >> "$GITHUB_ENV"
-          echo "TMP=$RUNNER_TEMP\\tests" >> "$GITHUB_ENV"
+          mkdir -p /c/cadence-tests
+          echo 'TEMP=C:\cadence-tests' >> "$GITHUB_ENV"
+          echo 'TMP=C:\cadence-tests' >> "$GITHUB_ENV"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
@@ -70,29 +104,21 @@ jobs:
       - run: python -m pip install --disable-pip-version-check pyyaml==6.0.3
       - name: Copy Scrum Base into the process packages
         run: node scripts/embed-base.cjs
-      # A coordinated change uses one branch name in both repositories; else main.
-      - name: Pick the matching branch of Cadence Assistants
-        id: library
-        shell: bash
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          ref=main
-          if [ -n "$HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/cadence-garden/assistants.git "refs/heads/$HEAD_REF" >/dev/null; then ref="$HEAD_REF"; fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-          echo "Cadence Assistants: $ref"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: cadence-garden/assistants
-          ref: ${{ steps.library.outputs.ref }}
+          ref: ${{ needs.plan.outputs.pair }}
           path: peers/assistants
           persist-credentials: false
       - name: Install dependencies from the packed sources
         run: node peers/assistants/scripts/ci-prepare.cjs --scrum
       - run: npm test
 
-  composition:
+  smoke-linux:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.smoke-linux != 'false' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -103,22 +129,92 @@ jobs:
           node-version: 22
       - name: Copy Scrum Base into the process packages
         run: node scripts/embed-base.cjs
-      # A coordinated change uses one branch name in both repositories; else main.
-      - name: Pick the matching branch of Cadence Assistants
-        id: library
-        shell: bash
-        env:
-          HEAD_REF: ${{ github.head_ref }}
-        run: |
-          ref=main
-          if [ -n "$HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/cadence-garden/assistants.git "refs/heads/$HEAD_REF" >/dev/null; then ref="$HEAD_REF"; fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-          echo "Cadence Assistants: $ref"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: cadence-garden/assistants
-          ref: ${{ steps.library.outputs.ref }}
+          ref: ${{ needs.plan.outputs.pair }}
           path: peers/assistants
           persist-credentials: false
       - name: Check the installed Scrum team and run both smoke suites
         run: node peers/assistants/scripts/ci-prepare.cjs --scrum --composition
+
+  # In parts side by side, because Windows takes about ten minutes for the whole. Node gives each test file to one
+  # part. The number of parts is the length of the list.
+  smoke-windows:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.smoke-windows != 'false' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      # The default TEMP holds a short name (RUNNER~1), and tests compare full paths.
+      - name: Use a temporary folder with its full name
+        shell: bash
+        run: |
+          mkdir -p /c/cadence-tests
+          echo 'TEMP=C:\cadence-tests' >> "$GITHUB_ENV"
+          echo 'TMP=C:\cadence-tests' >> "$GITHUB_ENV"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: python -m pip install --disable-pip-version-check pyyaml==6.0.3
+      - name: Copy Scrum Base into the process packages
+        run: node scripts/embed-base.cjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: cadence-garden/assistants
+          ref: ${{ needs.plan.outputs.pair }}
+          path: peers/assistants
+          persist-credentials: false
+      - name: Check the installed Scrum team and run this part of both smoke suites
+        env:
+          NODE_OPTIONS: --test-shard=${{ matrix.part }}/${{ strategy.job-total }}
+        run: node peers/assistants/scripts/ci-prepare.cjs --scrum --composition
+
+  # Before a release: its whole way, into a registry on the runner. Nothing is published.
+  release-rehearsal:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.release-rehearsal != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Copy Scrum Base into the process packages
+        run: node scripts/embed-base.cjs
+      - name: Check the packed copy of Scrum Base against its source
+        run: node scripts/embed-base.cjs --packed
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: cadence-garden/assistants
+          ref: ${{ needs.plan.outputs.pair }}
+          path: peers/assistants
+          persist-credentials: false
+      - run: node scripts/release-rehearsal.cjs peers/assistants
+
+  composition:
+    needs: [plan, test-windows, smoke-linux, smoke-windows, release-rehearsal]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Every planned job is green
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/ci-gate.cjs

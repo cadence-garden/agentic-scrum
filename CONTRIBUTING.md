@@ -34,9 +34,15 @@ The second command makes the link `node_modules` and stops if it is there. The t
 other packages from that packed installation. After a change in one of them, remove the link and
 run the command again. After a change in Scrum Base, `npm run build` is enough.
 
-CI runs these tests on every pull request, on Linux and Windows. It also checks
-identity, licences, checksums and the packed content, and runs the smoke tests of the
-installed Scrum team (see `.github/workflows/ci.yml`).
+CI checks identity, licences, checksums and the packed content and runs these tests on every
+pull request. On Windows it runs them too, and on both systems the smoke tests of the installed
+Scrum team; it also rehearses a release into a registry on the runner, where nothing is
+published. A pull request leaves out what its changes do not touch and names it on the page of
+the run; `main` runs everything. See `.github/workflows/ci.yml` and `scripts/ci-plan.cjs`.
+
+A change that needs both repositories uses one branch name in both, a fresh one for each change.
+`scripts/pick-pair.cjs` then tests the two branches together. Cadence Assistants merges first,
+this repository right after; keep a merged branch until the other side is merged too.
 
 ## Work with the Gardener
 
