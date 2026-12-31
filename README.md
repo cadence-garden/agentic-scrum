@@ -4,7 +4,7 @@ Agentic Scrum: a full Scrum team of AI assistants, part of [Cadence](https://git
 In `packages/` lie [Agentic Scrum](packages/agentic-scrum/README.md), [Sprintless Scrum](packages/sprintless-scrum/README.md), which is not released yet, and [Scrum Base](packages/scrum-base/README.md), the part that both carry inside.
 
 ```
-npx -y @cadence-garden/gardener@latest prepare --dest my-garden --create --plant 0.2.0 --plant-package @cadence-garden/agentic-scrum --install
+npx -y @cadence-garden/gardener@latest prepare --dest my-garden --create --plant 0.3.0 --plant-package @cadence-garden/agentic-scrum --install
 ```
 
 ## Licence

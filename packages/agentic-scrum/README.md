@@ -16,7 +16,7 @@ you.
 Start with Agentic Scrum in one step:
 
 ```
-npx -y @cadence-garden/gardener@latest prepare --dest my-garden --create --plant 0.2.0 --plant-package @cadence-garden/agentic-scrum --install
+npx -y @cadence-garden/gardener@latest prepare --dest my-garden --create --plant 0.3.0 --plant-package @cadence-garden/agentic-scrum --install
 cd my-garden
 npx cadence-gardener bootstrap
 npx cadence-gardener doctor
@@ -47,7 +47,7 @@ needs a process Plant, so in that path it runs after `add`.
 The Assistant Base and the profession templates that the Scrum roles extend are installed
 with it. No registry token is needed, and every package is public.
 
-### Update from 0.1
+### Update from an earlier version
 
 If a daily update has written exact versions into the `overrides` of your `package.json`, npm
 stops the change with `EOVERRIDE`. Take these entries out first; your own entries stay:
@@ -61,7 +61,7 @@ install the three packages together, with their new versions:
 
 ```
 npm uninstall @cadence-garden/agentic-scrum @cadence-garden/scrum-core
-npm install --save-exact @cadence-garden/agentic-scrum@0.2.0 @cadence-garden/assistant-base@0.4.0 @cadence-garden/gardener@0.2.0
+npm install --save-exact @cadence-garden/agentic-scrum@0.3.0 @cadence-garden/assistant-base@0.5.0 @cadence-garden/gardener@0.2.1
 npx cadence-gardener doctor
 ```
 
