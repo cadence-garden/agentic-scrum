@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 
-const JOBS = ['test-windows', 'smoke-linux', 'smoke-windows', 'release-rehearsal'];
+const JOBS = ['test-windows', 'smoke-linux', 'smoke-windows', 'complete-answers', 'release-rehearsal'];
 // The first line that fits a changed file counts. A file that no line names needs everything.
 const NEEDS = [
   [/^packages\/[^/]+\/CONTRIBUTING\.md$/, []],

@@ -21,10 +21,13 @@ test('the plan and ci.yml name the same jobs, and composition stands for each of
   for (const name of ['test', 'composition']) assert(jobs.get(name).includes('\n    if: ${{ always() }}\n'), name);
   assert.deepEqual(/\n {4}needs: \[plan, (.*)\]\n/.exec(jobs.get('composition'))[1].split(', ').sort(), [...JOBS].sort());
 });
-test('the parts of the Windows smoke tests are counted from 1 without a gap', () => {
-  const job = jobsOf('ci.yml').get('smoke-windows'), parts = JSON.parse(/\n {8}part: (\[.*\])\n/.exec(job)[1]);
-  assert.deepEqual(parts, parts.map((_, i) => i + 1));
-  assert(job.includes('\n          NODE_OPTIONS: --test-shard=${{ matrix.part }}/${{ strategy.job-total }}\n'));
+test('the parts of a job are counted from 1 without a gap', () => {
+  const jobs = jobsOf('ci.yml');
+  for (const [name, variable] of [['smoke-windows', 'CADENCE_SMOKE_PART'], ['complete-answers', 'CADENCE_COMPLETE_PART']]) {
+    const job = jobs.get(name), parts = JSON.parse(/\n {8}part: (\[.*\])\n/.exec(job)[1]);
+    assert.deepEqual(parts, parts.map((_, i) => i + 1), name);
+    assert(job.includes(`\n          ${variable}: \${{ matrix.part }}/\${{ strategy.job-total }}\n`), name);
+  }
 });
 test('every job has a time limit', () => {
   for (const file of ['ci.yml', 'publish.yml']) for (const [name, job] of jobsOf(file)) assert.match(job, /\n {4}timeout-minutes: \d+\n/, file + ' ' + name);

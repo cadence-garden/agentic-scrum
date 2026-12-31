@@ -20,6 +20,7 @@ jobs:
       test-windows: ${{ steps.plan.outputs.test-windows }}
       smoke-linux: ${{ steps.plan.outputs.smoke-linux }}
       smoke-windows: ${{ steps.plan.outputs.smoke-windows }}
+      complete-answers: ${{ steps.plan.outputs.complete-answers }}
       release-rehearsal: ${{ steps.plan.outputs.release-rehearsal }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -138,15 +139,15 @@ jobs:
       - name: Check the installed Scrum team and run both smoke suites
         run: node peers/assistants/scripts/ci-prepare.cjs --scrum --composition
 
-  # In parts side by side, because Windows takes about ten minutes for the whole. Node gives each test file to one
-  # part. The number of parts is the length of the list.
+  # In parts side by side, because Windows takes about ten minutes for the whole. Each test file belongs to exactly
+  # one part. The number of parts is the length of the list.
   smoke-windows:
     needs: plan
     if: ${{ !cancelled() && needs.plan.outputs.smoke-windows != 'false' }}
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4, 5, 6]
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -175,8 +176,39 @@ jobs:
           persist-credentials: false
       - name: Check the installed Scrum team and run this part of both smoke suites
         env:
-          NODE_OPTIONS: --test-shard=${{ matrix.part }}/${{ strategy.job-total }}
+          CADENCE_SMOKE_PART: ${{ matrix.part }}/${{ strategy.job-total }}
         run: node peers/assistants/scripts/ci-prepare.cjs --scrum --composition
+
+  # The full form of the test of complete answers. The smoke tests run only its short form.
+  complete-answers:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.complete-answers != 'false' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Copy Scrum Base into the process packages
+        run: node scripts/embed-base.cjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: cadence-garden/assistants
+          ref: ${{ needs.plan.outputs.pair }}
+          path: peers/assistants
+          persist-credentials: false
+      - name: Walk every task, moment and context of this part
+        env:
+          CADENCE_COMPLETE_PART: ${{ matrix.part }}/${{ strategy.job-total }}
+        run: node peers/assistants/scripts/ci-prepare.cjs --scrum --complete
 
   # Before a release: its whole way, into a registry on the runner. Nothing is published.
   release-rehearsal:
@@ -205,7 +237,7 @@ jobs:
       - run: node scripts/release-rehearsal.cjs peers/assistants
 
   composition:
-    needs: [plan, test-windows, smoke-linux, smoke-windows, release-rehearsal]
+    needs: [plan, test-windows, smoke-linux, smoke-windows, complete-answers, release-rehearsal]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
