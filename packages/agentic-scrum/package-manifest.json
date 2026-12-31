@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "@cadence-garden/agentic-scrum",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "entrypoints": {
     "agent": "docs/scrum/sprints/entry.md",
     "discovery": "docs/scrum/sprints/entry.md",

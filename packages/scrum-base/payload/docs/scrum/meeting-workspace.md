@@ -28,7 +28,7 @@ explicit profile change; never pretend text is a native control.
 After PO accepts the complete current preimage and planned result, dispatch the
 existing Publisher at the selected existing document site with an immutable
 `document-batch-persistence` assignment and a separately trusted digest. Load its
-[document-persist skill](cadence-resource:@cadence-garden/assistant-base/toolshed:skills/publisher/document-persist/SKILL.md),
+[document-persist skill](cadence-resource:@cadence-garden/publisher:skills/publisher/document-persist/SKILL.md),
 which selects `persistDocumentBatches` for this assignment. Publisher translates
 fresh positions and persists exact accepted results; it does not run the semantic
 meeting planner or synthesize a new result. `saveMeetingDocument` is only an alias

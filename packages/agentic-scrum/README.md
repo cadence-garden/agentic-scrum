@@ -16,7 +16,7 @@ you.
 Start with Agentic Scrum in one step:
 
 ```
-npx -y @cadence-garden/gardener@latest prepare --dest my-garden --create --plant 0.3.0 --plant-package @cadence-garden/agentic-scrum --install
+npx -y @cadence-garden/gardener@latest prepare --dest my-garden --create --plant 0.4.0 --plant-package @cadence-garden/agentic-scrum --install
 cd my-garden
 npx cadence-gardener bootstrap
 npx cadence-gardener doctor
@@ -44,8 +44,8 @@ needs a process Plant, so in that path it runs after `add`.
 `add` first shows what it would download and installs only when you run it again with
 `--yes`. Then open the folder with your AI coding assistant and talk to Gardener.
 
-The Assistant Base and the profession templates that the Scrum roles extend are installed
-with it. No registry token is needed, and every package is public.
+The Assistant Base, the Publisher and the profession templates that the Scrum roles extend are
+installed with it. No registry token is needed, and every package is public.
 
 ### Update from an earlier version
 
@@ -57,11 +57,11 @@ npm pkg delete "overrides[@cadence-garden/agentic-scrum]" "overrides[@cadence-ga
 ```
 
 Then remove the old process packages, because they do not accept the new Assistant Base, and
-install the three packages together, with their new versions:
+install the four packages together, with their new versions:
 
 ```
 npm uninstall @cadence-garden/agentic-scrum @cadence-garden/scrum-core
-npm install --save-exact @cadence-garden/agentic-scrum@0.3.0 @cadence-garden/assistant-base@0.5.0 @cadence-garden/gardener@0.2.1
+npm install --save-exact @cadence-garden/agentic-scrum@0.4.0 @cadence-garden/assistant-base@0.6.0 @cadence-garden/gardener@0.3.0 @cadence-garden/publisher@0.2.0
 npx cadence-gardener doctor
 ```
 
@@ -101,7 +101,7 @@ Everything else, including the wording of assistant instructions and internal fi
 layout, may change in any release.
 
 **How a plant fits with the Gardener.** A plant such as this one declares the Gardener,
-the Assistant Base and the profession templates it uses as peer dependencies, never as its own dependencies, so a garden
+the Assistant Base, the Publisher and the profession templates it uses as peer dependencies, never as its own dependencies, so a garden
 always has exactly one copy of each. The range goes from the oldest release the plant
 works with to the last minor version it was tested with. The exact ranges stand under
 `peerDependencies` in `package.json`.

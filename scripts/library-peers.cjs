@@ -1,11 +1,11 @@
 'use strict';
-// The library packages that a process needs: exactly those whose template is the parent of one of its roles.
+// The library packages that a process needs: the common ones, and exactly those whose template is the parent of one of its roles.
 // profession-parents.json maps each package (without the scope) to the roles that extend its template.
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const scope = '@cadence-garden/';
-const common = ['assistant-base', 'gardener'];
+const common = ['assistant-base', 'gardener', 'publisher'];
 const read = (at, ...file) => JSON.parse(fs.readFileSync(path.join(at, ...file), 'utf8'));
 
 // Every process holds Scrum Base, so the roles of Scrum Base count for each of them.

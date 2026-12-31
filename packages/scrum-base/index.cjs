@@ -1,15 +1,17 @@
 'use strict';
 // The library packages whose templates the roles extend; `developer` first, because others build on it.
 const LIBRARY = ['developer', 'architect', 'backend-dev', 'business-analyst', 'code-reviewer', 'frontend-dev', 'product-manager', 'project-manager', 'qa-engineer'];
-const library = LIBRARY.map(name => {
+function load(name, reason) {
   const pack = '@cadence-garden/' + name;
   try { return require(pack); }
   catch (error) {
     if (error.code !== 'MODULE_NOT_FOUND' || !error.message.startsWith(`Cannot find module '${pack}'`)) throw error;
-    throw Error(`The package ${pack} is missing. Scrum roles extend its template, so none of them can start. Install it: npm install ${pack}`);
+    throw Error(`The package ${pack} is missing. ${reason} Install it: npm install ${pack}`);
   }
-});
-const sdk = require('@cadence-garden/assistant-base/resources').createPackage({directory: __dirname, dependencies: [...library, require('@cadence-garden/assistant-base/toolshed'), require('@cadence-garden/gardener/layer')]});
+}
+const library = LIBRARY.map(name => load(name, 'Scrum roles extend its template, so none of them can start.'));
+const publisher = load('publisher', 'Scrum roles hand it every write outside of the project, so none of them can start.');
+const sdk = require('@cadence-garden/assistant-base/resources').createPackage({directory: __dirname, dependencies: [...library, require('@cadence-garden/assistant-base/toolshed'), publisher, require('@cadence-garden/gardener/layer')]});
 function assertDirectContext({profile = 'legacy'} = {}) {
   if (!['legacy', 'contextual'].includes(profile)) throw Error('Unsupported context profile: ' + profile);
   const required = ['roles', 'resolveConduct', 'resolveContext', 'resolveRole', 'effectiveCapabilities', 'renderHostAdapters', 'planRetirement', 'applyRetirement'];

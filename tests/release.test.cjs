@@ -27,6 +27,7 @@ for (const name of ['agentic-scrum', 'sprintless-scrum']) test(name + ' has exac
   assert.deepEqual(peerProblems(name, peers(p => { p['@cadence-garden/devops-engineer'] = '^0.1.0'; })), [name + ': the peer @cadence-garden/devops-engineer is one too many; no role extends its template']);
   assert.deepEqual(peerProblems(name, peers(p => { delete p['@cadence-garden/qa-engineer']; })), [name + ': the peer @cadence-garden/qa-engineer is missing, but roles extend its template']);
   assert.deepEqual(peerProblems(name, peers(p => { delete p['@cadence-garden/gardener']; })), [name + ': the peer @cadence-garden/gardener is missing']);
+  assert.deepEqual(peerProblems(name, peers(p => { delete p['@cadence-garden/publisher']; })), [name + ': the peer @cadence-garden/publisher is missing']);
   assert.match(peerProblems(name, peers(p => { p['@cadence-garden/developer'] = '*'; })).join(), /needs a minimum version/);
 });
 
@@ -63,4 +64,17 @@ test('a missing template stops with its name and the way out', () => {
   const r = spawnSync(process.execPath, ['-e', 'require(process.argv[1])', path.join(at, 'packages/scrum-base/index.cjs')], {encoding: 'utf8', env: {...process.env, NODE_PATH: ''}});
   assert.equal(r.status, 1);
   assert.match(r.stderr, /Error: The package @cadence-garden\/developer is missing\. .*Install it: npm install @cadence-garden\/developer/);
+});
+
+test('a missing Publisher stops with its name and the way out', () => {
+  const at = copy((at, put) => {
+    fs.copyFileSync(path.join(root, 'packages/scrum-base/index.cjs'), path.join(at, 'packages/scrum-base/index.cjs'));
+    for (const name of Object.keys(read('profession-parents.json'))) {
+      put(`node_modules/@cadence-garden/${name}/package.json`, {main: 'index.json'});
+      put(`node_modules/@cadence-garden/${name}/index.json`, {});
+    }
+  });
+  const r = spawnSync(process.execPath, ['-e', 'require(process.argv[1])', path.join(at, 'packages/scrum-base/index.cjs')], {encoding: 'utf8', env: {...process.env, NODE_PATH: ''}});
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /Error: The package @cadence-garden\/publisher is missing\. .*Install it: npm install @cadence-garden\/publisher/);
 });

@@ -1,6 +1,6 @@
 {
   "name": "@cadence-garden/agentic-scrum",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Agentic Scrum: a full Scrum team of AI assistants, part of Cadence.",
   "license": "Apache-2.0",
   "engines": {
@@ -36,17 +36,18 @@
     "NOTICE"
   ],
   "peerDependencies": {
-    "@cadence-garden/assistant-base": "^0.5.0",
-    "@cadence-garden/gardener": "^0.2.1",
-    "@cadence-garden/architect": "^0.2.0",
-    "@cadence-garden/backend-dev": "^0.2.0",
-    "@cadence-garden/business-analyst": "^0.2.0",
-    "@cadence-garden/code-reviewer": "^0.2.0",
-    "@cadence-garden/developer": "^0.2.0",
-    "@cadence-garden/frontend-dev": "^0.2.0",
-    "@cadence-garden/product-manager": "^0.2.0",
-    "@cadence-garden/project-manager": "^0.2.0",
-    "@cadence-garden/qa-engineer": "^0.2.0"
+    "@cadence-garden/assistant-base": "^0.6.0",
+    "@cadence-garden/gardener": "^0.3.0",
+    "@cadence-garden/publisher": "^0.2.0",
+    "@cadence-garden/architect": "^0.3.0",
+    "@cadence-garden/backend-dev": "^0.3.0",
+    "@cadence-garden/business-analyst": "^0.3.0",
+    "@cadence-garden/code-reviewer": "^0.3.0",
+    "@cadence-garden/developer": "^0.3.0",
+    "@cadence-garden/frontend-dev": "^0.3.0",
+    "@cadence-garden/product-manager": "^0.3.0",
+    "@cadence-garden/project-manager": "^0.3.0",
+    "@cadence-garden/qa-engineer": "^0.3.0"
   },
   "cadence": {
     "process": "agentic",
