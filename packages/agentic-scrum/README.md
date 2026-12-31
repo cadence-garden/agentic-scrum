@@ -53,24 +53,41 @@ If a daily update has written exact versions into the `overrides` of your `packa
 stops the change with `EOVERRIDE`. Take these entries out first; your own entries stay:
 
 ```
-npm pkg delete "overrides[@cadence-garden/agentic-scrum]" "overrides[@cadence-garden/assistant-base]" "overrides[@cadence-garden/gardener]" "overrides[@cadence-garden/scrum-core]"
+npm pkg delete "overrides[@cadence-garden/agentic-scrum]" "overrides[@cadence-garden/assistant-base]" "overrides[@cadence-garden/gardener]" "overrides[@cadence-garden/publisher]" "overrides[@cadence-garden/architect]" "overrides[@cadence-garden/backend-dev]" "overrides[@cadence-garden/business-analyst]" "overrides[@cadence-garden/code-reviewer]" "overrides[@cadence-garden/developer]" "overrides[@cadence-garden/frontend-dev]" "overrides[@cadence-garden/product-manager]" "overrides[@cadence-garden/project-manager]" "overrides[@cadence-garden/qa-engineer]" "overrides[@cadence-garden/scrum-core]"
 ```
 
-Then remove the old process packages, because they do not accept the new Assistant Base, and
-install the four packages together, with their new versions:
+**From 0.2.0 or later,** install the four packages together, with their new versions. npm brings
+the profession templates:
 
 ```
-npm uninstall @cadence-garden/agentic-scrum @cadence-garden/scrum-core
 npm install --save-exact @cadence-garden/agentic-scrum@0.4.0 @cadence-garden/assistant-base@0.6.0 @cadence-garden/gardener@0.3.0 @cadence-garden/publisher@0.2.0
 npx cadence-gardener doctor
 ```
 
-Without `npm uninstall` npm stops with `ERESOLVE` and changes nothing. The shared roles and
-Skills are now inside this package, so `@cadence-garden/scrum-core` is not needed any more.
+**From 0.1,** remove the old process packages before these two commands, because they do not
+accept the new Assistant Base; otherwise npm stops with `ERESOLVE` and changes nothing:
 
-A file of your own that holds an address `cadence-resource:@cadence-garden/scrum-core:...` stops after the
-update with "Unknown resource owner". Write `cadence-resource:@cadence-garden/agentic-scrum/scrum-base:...`
-in its place; the part after the last colon stays the same.
+```
+npm uninstall @cadence-garden/agentic-scrum @cadence-garden/scrum-core
+```
+
+The shared roles and Skills are now inside this package, so `@cadence-garden/scrum-core` is not
+needed any more. If you have roles or rules of your own, search them for
+`cadence-resource:@cadence-garden/scrum-core:...` and write
+`cadence-resource:@cadence-garden/agentic-scrum/scrum-base:...` in its place; the part after the
+last colon stays the same. An old address stops with "Unknown resource owner", or the role opens
+with a dead link and no message.
+
+### Go back to 0.3.0
+
+Take the entries out of `overrides` as above. Then remove the new packages before you install the
+old ones, or npm stops with `ERESOLVE`:
+
+```
+npm uninstall @cadence-garden/agentic-scrum @cadence-garden/publisher @cadence-garden/gardener @cadence-garden/assistant-base
+npm install --save-exact @cadence-garden/agentic-scrum@0.3.0 @cadence-garden/assistant-base@0.5.1 @cadence-garden/gardener@0.2.3
+npx cadence-gardener doctor
+```
 
 ## Testing
 
